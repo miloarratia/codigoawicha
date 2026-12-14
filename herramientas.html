@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herramientas | Código Awicha</title>
+<meta name="description" content="Juegos y herramientas de Código Awicha para aprender a cuidarte en internet.">
+<link rel="icon" type="image/png" href="assets/iso-color.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --violeta:#1B1626; --violeta2:#251E33; --violeta3:#30273F;
+  --morado:#C084FC; --turquesa:#2DD4BF; --texto:#EDE7F6; --suave:#B3A8C4;
+  --magenta:#C2185B; --oro:#E0A100; --teal:#12857A; --crema:#FBF6EC;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins',system-ui,sans-serif;background:var(--violeta);color:var(--texto);line-height:1.55;min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit}
+
+.ca-topbar{background:#120E1A;color:var(--suave);font-family:'Orbitron',monospace;font-size:.72rem;letter-spacing:.04em}
+.ca-topbar .in{max-width:1100px;margin:0 auto;padding:.4rem 1.2rem;display:flex;justify-content:space-between;gap:1rem}
+.ca-topbar b{color:var(--turquesa);font-weight:600}
+.ca-nav{border-bottom:1px solid var(--violeta3);position:sticky;top:0;background:rgba(27,22,38,.92);backdrop-filter:blur(8px);z-index:10}
+.ca-nav .in{max-width:1100px;margin:0 auto;padding:.7rem 1.2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.ca-nav .logo img{height:54px;width:auto;display:block}
+.ca-nav .logo .txt{font-family:'Orbitron',sans-serif;font-weight:800;text-decoration:none;font-size:1rem}
+.ca-menu{list-style:none;display:flex;gap:1.2rem;flex-wrap:wrap}
+.ca-menu a{text-decoration:none;font-weight:500;font-size:14px;color:var(--suave);transition:color .2s}
+.ca-menu a:hover,.ca-menu a.activo{color:var(--turquesa)}
+
+main{flex:1;width:100%;max-width:1100px;margin:0 auto;padding:3rem 1.2rem 4rem}
+.eyebrow{font-family:'Orbitron',monospace;font-size:.78rem;letter-spacing:.14em;color:var(--turquesa);margin-bottom:.6rem}
+h1{font-family:'Orbitron',sans-serif;font-weight:800;font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.05;margin-bottom:1rem}
+h1 span{color:var(--morado)}
+.lead{font-size:clamp(1.02rem,2vw,1.2rem);color:var(--suave);max-width:680px;margin-bottom:2.6rem}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.6rem}
+.tool{display:flex;flex-direction:column;background:var(--violeta2);border:1px solid var(--violeta3);border-radius:22px;overflow:hidden;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+.tool:hover{transform:translateY(-6px);border-color:var(--morado);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.portada{position:relative;height:170px;display:flex;align-items:flex-end;padding:1.1rem 1.3rem;overflow:hidden}
+.portada img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.portada .velo{position:absolute;inset:0;background:linear-gradient(to top,rgba(27,22,38,.9),rgba(27,22,38,0) 75%)}
+.portada .big{position:relative;font-family:'Orbitron',sans-serif;font-weight:800;font-size:1.6rem;line-height:1.05}
+.portada .emoji{position:absolute;right:1rem;top:.8rem;font-size:2.6rem;opacity:.95}
+.p-auditor{background:linear-gradient(135deg,#2DD4BF,#1B6F8A)}
+.p-real{background:var(--crema);color:#2A1E2E}
+.p-real .big span{color:var(--magenta)}
+.p-harias{background:linear-gradient(135deg,var(--magenta),#7B1FA2)}
+.franjita{height:8px;background:repeating-linear-gradient(90deg,var(--magenta) 0 30px,var(--oro) 30px 52px,var(--teal) 52px 82px,#2A1E2E 82px 90px,var(--morado) 90px 112px)}
+.cuerpo{padding:1.3rem 1.3rem 1.5rem;display:flex;flex-direction:column;flex:1}
+.tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.7rem}
+.tag{font-size:.74rem;font-weight:700;padding:.2rem .65rem;border-radius:99px;background:var(--violeta3);color:var(--suave)}
+.tag.tipo{background:rgba(45,212,191,.15);color:var(--turquesa)}
+.tool h2{font-family:'Orbitron',sans-serif;font-size:1.15rem;margin-bottom:.4rem}
+.tool p{color:var(--suave);font-size:.95rem;flex:1;margin-bottom:1.2rem}
+.ir{align-self:flex-start;font-weight:700;font-size:.95rem;background:var(--morado);color:var(--violeta);padding:.55rem 1.3rem;border-radius:99px}
+.tool:hover .ir{background:var(--turquesa)}
+
+.nota{margin-top:3rem;padding:1.3rem 1.5rem;border:1px dashed var(--violeta3);border-radius:18px;color:var(--suave);font-size:.95rem}
+.nota b{color:var(--texto)}
+
+.ca-footer{background:#120E1A;color:var(--suave)}
+.ca-footer .in{max-width:1100px;margin:0 auto;padding:1.4rem 1.2rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;font-size:.88rem}
+.ca-footer .fLogo img{height:30px;display:block;margin-bottom:.3rem}
+.ca-footer .social a{color:var(--turquesa);margin-left:1rem;text-decoration:none;font-weight:600}
+@media (max-width:600px){.ca-topbar .in span:last-child{display:none}}
+</style>
+</head>
+<body>
+<div class="ca-topbar"><div class="in"><span>awicha@codigo:~$ <b>dos saberes, una mirada</b></span><span>La Paz &middot; Bolivia</span></div></div>
+<nav class="ca-nav"><div class="in">
+<a href="index.html" class="logo"><img src="assets/logo-blanco.png" alt="Código Awicha" onerror="this.outerHTML='<span class=&quot;txt&quot;>Código Awicha</span>'"></a>
+<ul class="ca-menu"><li><a href="index.html">Inicio</a></li><li><a href="index.html#secciones">Secciones</a></li><li><a href="herramientas.html" class="activo">Herramientas</a></li><li><a href="index.html#ultimosvideos">Videos</a></li><li><a href="index.html#blog">Blog</a></li><li><a href="quien.html">Qui&eacute;n est&aacute; detr&aacute;s</a></li></ul>
+</div></nav>
+
+<main>
+  <div class="eyebrow">// 02 · PARA PRACTICAR</div>
+  <h1>Juega y <span>aprende</span> a cuidarte</h1>
+  <p class="lead">Juegos y herramientas para practicar lo que hablamos en Código Awicha. Puedes usarlos solo, con tus amigos o en un taller.</p>
+
+  <div class="grid">
+
+    <a class="tool" href="auditor-contrasenas.html">
+      <div class="portada p-auditor">
+        <img src="assets/auditor-banner.jpg" alt="" onerror="this.nextElementSibling.remove();this.remove()"><span class="velo" aria-hidden="true"></span>
+        <span class="emoji" aria-hidden="true">🔐</span>
+        <div class="big">Auditor de<br>contraseñas</div>
+      </div>
+      <div class="cuerpo">
+        <div class="tags"><span class="tag tipo">Herramienta</span><span class="tag">Contraseñas</span></div>
+        <h2>Auditor de contraseñas seguras</h2>
+        <p>Escribe una contraseña y mira cuánto tardarían en adivinarla. Todo pasa en tu navegador, nada se envía a ningún lado.</p>
+        <span class="ir">Usar →</span>
+      </div>
+    </a>
+
+    <a class="tool" href="real-o-trampa.html">
+      <div class="portada p-real">
+        <span class="emoji" aria-hidden="true">📩</span>
+        <div class="big">¿Real o<br><span>trampa?</span></div>
+      </div>
+      <div class="franjita" aria-hidden="true"></div>
+      <div class="cuerpo">
+        <div class="tags"><span class="tag tipo">Juego</span><span class="tag">Estafas</span></div>
+        <h2>¿Real o trampa?</h2>
+        <p>Seis mensajes de correo y WhatsApp. Decide si son reales o intentos de engaño, y aprende a reconocer las señales.</p>
+        <span class="ir">Jugar →</span>
+      </div>
+    </a>
+
+    <a class="tool" href="que-harias-tu.html">
+      <div class="portada p-harias">
+        <span class="emoji" aria-hidden="true">🤔</span>
+        <div class="big">¿Qué harías<br>tú?</div>
+      </div>
+      <div class="cuerpo">
+        <div class="tags"><span class="tag tipo">Juego</span><span class="tag">Privacidad</span><span class="tag">Para grupos</span></div>
+        <h2>¿Qué harías tú?</h2>
+        <p>Cinco situaciones del día a día sobre tus datos y tu privacidad. Vota y conversa con tu grupo.</p>
+        <span class="ir">Jugar →</span>
+      </div>
+    </a>
+
+  </div>
+
+  <div class="nota"><b>¿Das talleres?</b> Todos los juegos se pueden proyectar en pantalla y jugar en grupo.</div>
+</main>
+
+<footer class="ca-footer"><div class="in">
+<div><div class="fLogo"><img src="assets/logo-blanco.png" alt="Código Awicha" onerror="this.remove()"></div><p>Detrás está Camilo Arratia Toledo &middot; La Paz, Bolivia</p></div>
+<div class="social"><a href="https://www.instagram.com/codigoawicha" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@codigoawicha" target="_blank" rel="noopener">TikTok</a></div>
+</div></footer>
+</body>
+</html>

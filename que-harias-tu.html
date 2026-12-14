@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Qué harías tú? | Código Awicha</title>
+<meta name="description" content="Juego de privacidad y derechos digitales: cinco situaciones del día a día. ¿Qué harías tú? Un juego de Código Awicha.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --crema:#FBF6EC; --crema2:#F3EAD8; --tinta:#2A1E2E; --gris:#6B5E6E;
+  --magenta:#C2185B; --oro:#E0A100; --teal:#12857A; --rojo:#C0392B;
+  --morado:#C084FC; --turquesa:#2DD4BF; --violeta:#1B1626;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',system-ui,sans-serif;background:var(--crema);color:var(--tinta);line-height:1.5;min-height:100vh;display:flex;flex-direction:column}
+button{font-family:inherit;cursor:pointer}
+
+/* Barra y menu Codigo Awicha */
+.ca-topbar{background:var(--violeta);color:#cfc6dc;font-family:'Orbitron',monospace;font-size:.72rem;letter-spacing:.04em}
+.ca-topbar .in{max-width:1100px;margin:0 auto;padding:.4rem 1.2rem;display:flex;justify-content:space-between;gap:1rem}
+.ca-topbar b{color:var(--turquesa);font-weight:600}
+.ca-nav{background:#fff;border-bottom:1px solid var(--crema2)}
+.ca-nav .in{max-width:1100px;margin:0 auto;padding:.6rem 1.2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.ca-nav .logo img{height:38px;display:block}
+.ca-nav .logo .txt{font-family:'Orbitron',sans-serif;font-weight:800;color:var(--tinta);text-decoration:none;font-size:1rem}
+.ca-menu{list-style:none;display:flex;gap:1.2rem;flex-wrap:wrap}
+.ca-menu a{color:var(--tinta);text-decoration:none;font-weight:600;font-size:.9rem}
+.ca-menu a:hover{color:var(--magenta)}
+.franja{height:10px;background:repeating-linear-gradient(90deg,var(--magenta) 0 40px,var(--oro) 40px 70px,var(--teal) 70px 110px,var(--tinta) 110px 120px,var(--morado) 120px 150px)}
+
+main{flex:1;width:100%;max-width:1000px;margin:0 auto;padding:2rem 1.2rem 3rem}
+section{display:none;animation:entra .35s ease}
+section.activa{display:block}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.ca-eyebrow{font-family:'Orbitron',monospace;font-size:.75rem;letter-spacing:.12em;color:var(--teal);margin-bottom:.4rem}
+.marca{display:inline-block;background:var(--tinta);color:var(--crema);font-weight:700;font-size:.8rem;padding:.25rem .7rem;border-radius:99px;margin-bottom:1rem}
+h1{font-family:'Orbitron',sans-serif;font-weight:800;font-size:clamp(2.4rem,7vw,4.6rem);line-height:1.05;margin-bottom:1rem}
+h1 span,h2 span{color:var(--magenta)}
+h2{font-family:'Orbitron',sans-serif;font-weight:800;font-size:clamp(1.8rem,4.5vw,3rem);line-height:1.1;margin-bottom:1rem}
+.lead{font-size:clamp(1.05rem,2.2vw,1.35rem);max-width:720px;margin-bottom:1.6rem}
+
+.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:2rem}
+.paso{background:#fff;border-radius:16px;padding:1.1rem 1.2rem;border-left:6px solid var(--oro);box-shadow:0 2px 0 var(--crema2)}
+.paso:nth-child(2){border-color:var(--magenta)}
+.paso:nth-child(3){border-color:var(--teal)}
+.paso b{font-family:'Orbitron',sans-serif;font-size:1.6rem;display:block;color:var(--gris)}
+.paso p{font-size:1.02rem;font-weight:600}
+
+.btn{border:none;border-radius:99px;padding:.9rem 2rem;font-weight:700;font-size:1.1rem;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primario{background:var(--magenta);color:#fff;box-shadow:0 4px 0 #8e1043}
+.btn.secundario{background:#fff;color:var(--tinta);border:2px solid var(--tinta)}
+.btn:focus-visible,.op:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+
+/* Juego */
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1rem;flex-wrap:wrap}
+.progreso{display:flex;gap:.4rem}
+.progreso i{width:34px;height:8px;border-radius:99px;background:var(--crema2)}
+.progreso i.hecho{background:var(--teal)}
+.progreso i.ahora{background:var(--magenta)}
+.contador{font-family:'Orbitron',monospace;font-size:.85rem;color:var(--gris)}
+.derecho{display:inline-block;background:var(--teal);color:#fff;font-weight:700;font-size:.85rem;padding:.3rem .8rem;border-radius:99px;margin-bottom:.8rem}
+.titulo{font-family:'Orbitron',sans-serif;font-weight:800;font-size:clamp(1.5rem,3.6vw,2.3rem);line-height:1.15;margin-bottom:.8rem}
+.situacion{background:#fff;border-radius:20px;padding:1.4rem 1.5rem;font-size:clamp(1.15rem,2.5vw,1.5rem);font-weight:600;border:3px solid var(--tinta);box-shadow:6px 6px 0 var(--oro);margin-bottom:1.4rem}
+.pregunta{font-family:'Orbitron',sans-serif;font-weight:800;font-size:1.1rem;margin-bottom:.8rem}
+.pregunta span{color:var(--magenta)}
+
+.ops{display:grid;gap:.8rem;margin-bottom:1.2rem}
+.op{display:flex;gap:1rem;align-items:flex-start;text-align:left;width:100%;background:#fff;border:3px solid var(--crema2);border-radius:18px;padding:1rem 1.2rem;font-size:clamp(1.02rem,2.2vw,1.25rem);font-weight:600;color:var(--tinta);transition:border-color .15s,transform .15s}
+.op:hover:not([disabled]){border-color:var(--tinta);transform:translateX(4px)}
+.op .num{flex:0 0 auto;width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center;font-family:'Orbitron',sans-serif;font-weight:800;color:#fff;background:var(--tinta)}
+.op:nth-child(1) .num{background:var(--magenta)}
+.op:nth-child(2) .num{background:var(--oro)}
+.op:nth-child(3) .num{background:var(--teal)}
+.op .cuerpo{flex:1}
+.op .veredicto{display:none;margin-top:.6rem;font-size:.98rem;font-weight:400;line-height:1.45}
+.op .veredicto b{display:inline-block;font-weight:800;padding:.1rem .6rem;border-radius:99px;margin-right:.4rem;color:#fff}
+.op[disabled]{cursor:default}
+.ops.revelado .op .veredicto{display:block}
+.ops.revelado .op{opacity:.75}
+.ops.revelado .op.elegida{opacity:1;border-color:var(--tinta);box-shadow:4px 4px 0 var(--tinta)}
+.ops.revelado .op.mejor{opacity:1;border-color:var(--teal);background:#eefaf7}
+.v-bien{background:var(--teal)}
+.v-casi{background:var(--oro)}
+.v-ojo{background:var(--rojo)}
+.v-extremo{background:#7B5EA7}
+
+.despues{display:none}
+.despues.ver{display:block;animation:entra .35s ease}
+.awicha{display:flex;gap:1rem;align-items:flex-start;background:var(--tinta);color:var(--crema);border-radius:20px;padding:1.2rem 1.4rem;margin-bottom:1rem}
+.awicha .icono{flex:0 0 auto;width:3rem;height:3rem;border-radius:50%;background:var(--oro);display:grid;place-items:center;font-size:1.6rem}
+.awicha small{display:block;font-family:'Orbitron',monospace;font-size:.72rem;letter-spacing:.1em;color:var(--turquesa);margin-bottom:.2rem}
+.awicha p{font-size:clamp(1.05rem,2.2vw,1.3rem);font-weight:600;font-style:italic}
+.charla{background:#fff;border:2px dashed var(--magenta);border-radius:16px;padding:1rem 1.2rem;margin-bottom:1.4rem;font-size:1.08rem}
+.charla b{color:var(--magenta)}
+.acciones{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}
+.ayuda{font-size:.82rem;color:var(--gris);margin-top:1rem}
+
+/* Cierre */
+.ideas{display:grid;gap:.9rem;margin:1.4rem 0}
+.idea{display:flex;gap:1rem;align-items:center;background:#fff;border-radius:16px;padding:1rem 1.2rem;font-size:clamp(1.05rem,2.3vw,1.35rem);font-weight:700}
+.idea span{flex:0 0 auto;width:2.6rem;height:2.6rem;border-radius:12px;display:grid;place-items:center;color:#fff;font-family:'Orbitron',sans-serif}
+.idea:nth-child(1) span{background:var(--magenta)}
+.idea:nth-child(2) span{background:var(--oro)}
+.idea:nth-child(3) span{background:var(--teal)}
+.resultado{font-family:'Orbitron',sans-serif;font-weight:600;color:var(--gris);margin-bottom:1rem}
+.mas{margin-top:2rem;padding-top:1.2rem;border-top:2px solid var(--crema2)}
+.mas p{font-weight:700;margin-bottom:.6rem}
+.mas a{display:inline-block;margin:0 .6rem .6rem 0;color:var(--magenta);font-weight:700;text-decoration:none;border-bottom:2px solid var(--magenta)}
+
+.ca-footer{background:var(--violeta);color:#cfc6dc}
+.ca-footer .in{max-width:1100px;margin:0 auto;padding:1.4rem 1.2rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;font-size:.88rem}
+.ca-footer .fLogo img{height:30px;display:block;margin-bottom:.3rem}
+.ca-footer .social a{color:var(--turquesa);margin-left:1rem;text-decoration:none;font-weight:600}
+
+@media (max-width:600px){
+  .ca-topbar .in span:last-child{display:none}
+  .op{padding:.9rem}
+  .op .num{width:2rem;height:2rem}
+}
+</style>
+</head>
+<body>
+<div class="ca-topbar"><div class="in"><span>awicha@codigo:~$ <b>dos saberes, una mirada</b></span><span>La Paz &middot; Bolivia</span></div></div>
+<nav class="ca-nav"><div class="in">
+<a href="index.html" class="logo"><img src="assets/logo-color.png" alt="Código Awicha" onerror="this.outerHTML='<span class=&quot;txt&quot;>Código Awicha</span>'"></a>
+<ul class="ca-menu"><li><a href="index.html">Inicio</a></li><li><a href="index.html#secciones">Secciones</a></li><li><a href="herramientas.html">Herramientas</a></li><li><a href="dice-mi-awicha.html">Dice mi awicha</a></li></ul>
+</div></nav>
+<div class="franja" aria-hidden="true"></div>
+
+<main>
+
+  <!-- INICIO -->
+  <section id="inicio" class="activa">
+    <div class="ca-eyebrow">// JUEGO · DICE MI AWICHA</div>
+    <div class="marca">Juego de privacidad y derechos digitales</div>
+    <h1>¿Qué harías <span>tú?</span></h1>
+    <p class="lead">Cinco situaciones que pasan todos los días en el celu. Aquí no hay trampa: piensa qué harías de verdad, vota y veamos qué dice la awicha.</p>
+    <div class="pasos">
+      <div class="paso"><b>01</b><p>Leemos la situación en voz alta.</p></div>
+      <div class="paso"><b>02</b><p>Votas con los dedos: 1, 2 o 3.</p></div>
+      <div class="paso"><b>03</b><p>Revelamos la respuesta y conversamos.</p></div>
+    </div>
+    <button class="btn primario" id="empezar">Empezar</button>
+  </section>
+
+  <!-- JUEGO -->
+  <section id="juego">
+    <div class="top">
+      <div class="progreso" id="progreso"></div>
+      <div class="contador" id="contador"></div>
+    </div>
+    <div class="derecho" id="derecho"></div>
+    <div class="titulo" id="titulo"></div>
+    <div class="situacion" id="situacion"></div>
+    <div class="pregunta">¿Qué harías <span>tú?</span></div>
+    <div class="ops" id="ops"></div>
+    <div class="despues" id="despues">
+      <div class="awicha"><div class="icono" aria-hidden="true">👵🏽</div><div><small>DICE MI AWICHA</small><p id="awicha"></p></div></div>
+      <div class="charla"><b>Para conversar:</b> <span id="charla"></span></div>
+      <div class="acciones"><button class="btn primario" id="siguiente">Siguiente situación</button><button class="btn secundario" id="repetir">↺ Repetir esta situación</button></div>
+    </div>
+    <p class="ayuda">Atajos: teclas 1, 2 o 3 para elegir · Enter para seguir · R para repetir</p>
+  </section>
+
+  <!-- CIERRE -->
+  <section id="cierre">
+    <div class="ca-eyebrow">// CIERRE</div>
+    <h2>Tus datos, <span>tu decisión</span></h2>
+    <p class="resultado" id="resultado"></p>
+    <div class="ideas">
+      <div class="idea"><span>1</span>Tú decides qué muestras y a quién.</div>
+      <div class="idea"><span>2</span>Tus datos son tuyos, y los de tus amigos son de ellos.</div>
+      <div class="idea"><span>3</span>No es tenerle miedo a la tecnología, es usarla a tu manera.</div>
+    </div>
+    <div class="awicha"><div class="icono" aria-hidden="true">👵🏽</div><div><small>DICE MI AWICHA</small><p>Cuidar tus datos no es tener algo que esconder. Es decidir tú quién sabe qué de tu vida.</p></div></div>
+    <button class="btn primario" id="otraVez">Jugar de nuevo</button>
+    <div class="mas">
+      <p>¿Quieres seguir jugando?</p>
+      <a href="herramientas.html">Ver todas las herramientas</a>
+      <a href="real-o-trampa.html">¿Real o trampa?</a>
+      <a href="auditor-contrasenas.html">Auditor de contraseñas</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="ca-footer"><div class="in">
+<div><div class="fLogo"><img src="assets/logo-blanco.png" alt="Código Awicha" onerror="this.remove()"></div><p>Detrás está Camilo Arratia Toledo &middot; La Paz, Bolivia</p></div>
+<div class="social"><a href="https://www.instagram.com/codigoawicha" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@codigoawicha" target="_blank" rel="noopener">TikTok</a></div>
+</div></footer>
+
+<script>
+const ETIQUETA = {
+  bien:   ['v-bien','¡Esa es!'],
+  casi:   ['v-casi','Casi'],
+  ojo:    ['v-ojo','Ojo'],
+  extremo:['v-extremo','Muy extremo']
+};
+
+const SITUACIONES = [
+  {
+    derecho: 'Tu derecho: tu privacidad',
+    titulo: 'La historia del cole',
+    texto: 'Sales del cole con tus amigas/os y quieres subir una historia. En la foto se ve el uniforme con el nombre del colegio y tienes la ubicación activada.',
+    ops: [
+      {t:'La subo nomás, total solo la ven mis seguidores.', v:'ojo',
+       f:'Entre tus seguidores puede haber gente que no conoces en persona. Con el uniforme y la ubicación, cualquiera sabe dónde estás todos los días a esa hora.'},
+      {t:'Le quito la ubicación y la subo cuando ya estoy en casa, o solo para mejores amigos.', v:'bien',
+       f:'Sigues compartiendo tu momento, pero tú decides quién sabe dónde estás y cuándo.'},
+      {t:'Mejor ya no subo fotos nunca.', v:'extremo',
+       f:'No se trata de desaparecer de internet. Se trata de compartir sabiendo qué muestras.'}
+    ],
+    awicha: 'Dice mi awicha que no le cuentes a cualquiera por dónde caminas. En internet, la ubicación lo cuenta por ti.',
+    charla: '¿Qué otras cosas de una foto pueden decir dónde vives o dónde estudias?'
+  },
+  {
+    derecho: 'Tu derecho: decidir sobre tus datos',
+    titulo: 'El test que pide todo',
+    texto: 'Está de moda un \"trend\" de \"¿Qué personaje de anime eres?\". Para jugar te pide acceso a tus contactos, tu micrófono y tu ubicación.',
+    ops: [
+      {t:'Acepto todo, si no, no funciona.', v:'ojo',
+       f:'Un test de personajes no necesita tus contactos ni tu micrófono. Y cuando entregas tus contactos, también entregas los datos de tus amigos.'},
+      {t:'Me pregunto para qué necesita cada permiso y niego los que no tienen sentido.', v:'bien',
+       f:'Los permisos se pueden negar, y también cambiar después desde la configuración del celu. Tus datos, tu decisión.'},
+      {t:'La instalo, mi amigo ya la tiene y no le pasó nada.', v:'casi',
+       f:'Que no se vea ningún problema no significa que la app no esté guardando datos. Mejor revisarlo tú.'}
+    ],
+    awicha: 'Mi awicha dice que a la casa entra solo quien uno/a conoce. Con los permisos de las apps es igual.',
+    charla: '¿Alguna vez revisaron qué permisos tienen sus apps? ¿Alguno les sorprendió?'
+  },
+  {
+    derecho: 'Tu derecho: tu privacidad',
+    titulo: 'Pásame tu contraseña',
+    texto: 'Tu mejor amigo/a te pide tu contraseña de TikTok "para ayudarte a subir seguidores". Te dice: "Si no me la das, es porque no confías en mí".',
+    ops: [
+      {t:'Se la doy, es mi mejor amigo.', v:'ojo',
+       f:'Con tu contraseña puede publicar, leer tus mensajes y cambiar tu cuenta. Aunque sea de confianza, basta una pelea o un descuido para que pierdas el control.'},
+      {t:'Le doy una contraseña falsa para que no se enoje.', v:'casi',
+       f:'Te salvas hoy, pero no dices lo importante: que tu cuenta es tuya. Decirlo claro también es cuidarse.'},
+      {t:'Le digo que confío en él, pero que mi contraseña es solo mía.', v:'bien',
+       f:'Confiar en alguien no significa darle tus llaves. Cuidar tu contraseña no es desconfiar, es cuidarte.'}
+    ],
+    awicha: 'Dice mi awicha: la llave de la casa no se presta, aunque sea al vecino de toda la vida.',
+    charla: '¿Cómo le dirían que no a un amigo sin pelearse?'
+  },
+  {
+    derecho: 'El derecho de los demás: su imagen',
+    titulo: 'La foto del compañero',
+    texto: 'Sacaste una foto chistosa de un compañero dormido en clase. En el grupo todos te dicen: "¡Súbela, súbela!".',
+    ops: [
+      {t:'Primero le pregunto a él. Si no quiere, no se sube.', v:'bien',
+       f:'Su cara es suya. Así como tú decides sobre tu imagen, él decide sobre la suya.'},
+      {t:'La subo, es solo una broma.', v:'ojo',
+       f:'Lo que para ti es broma, para él puede ser una vergüenza. Y cuando ya circula, no se puede borrar de todos los celulares.'},
+      {t:'Solo la mando al grupo, no la publico.', v:'casi',
+       f:'Un grupo también es público: alguien saca captura y en segundos la foto sale de ahí.'}
+    ],
+    awicha: 'La awicha siempre dice: no hagas lo que no quieres que te hagan. En el mundo digital también.',
+    charla: '¿Cómo se sentirían si les pasara a ustedes?'
+  },
+  {
+    derecho: 'Tu derecho: decidir sobre tus datos',
+    titulo: 'Hazme una caricatura con todo lo que sabes de mí',
+    texto: 'Ves un trend donde la gente le pide a la IA: "Dibújame con todo lo que sabes de mí". La pruebas y te sale con tu cole, tu perro y hasta tus problemas con mate.',
+    ops: [
+      {t:'¡Qué chistoso! La subo a mis historias.', v:'ojo',
+       f:'Esa imagen muestra todo lo que le contaste a la IA. Subirla es contárselo también a tus seguidores.'},
+      {t:'Me asusto y borro la app.', v:'extremo',
+       f:'Puedes seguir usándola. Lo útil es saber que te está recordando.'},
+      {t:'Me doy cuenta de que la IA recuerda lo que le cuento, y reviso si puedo borrar esa memoria.', v:'bien',
+       f:'Muchas IA guardan lo que les cuentas entre conversaciones. En la configuración casi siempre se puede ver y borrar.'}
+    ],
+    awicha: 'Dice mi awicha que todo camino deja huella. Lo que le cuentas a la IA también.',
+    charla: '¿Qué creen que sabe la IA de ustedes?'
+  }
+];
+
+const $ = id => document.getElementById(id);
+let actual = 0, aciertos = 0, respondida = false, sumoAcierto = false;
+
+function mostrar(id){
+  document.querySelectorAll('section').forEach(s => s.classList.toggle('activa', s.id === id));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function pintarProgreso(){
+  $('progreso').innerHTML = SITUACIONES.map((_,i) =>
+    `<i class="${i < actual ? 'hecho' : i === actual ? 'ahora' : ''}"></i>`).join('');
+  $('contador').textContent = `Situación ${actual + 1} de ${SITUACIONES.length}`;
+}
+
+function cargar(){
+  const s = SITUACIONES[actual];
+  respondida = false;
+  sumoAcierto = false;
+  pintarProgreso();
+  $('derecho').textContent = s.derecho;
+  $('titulo').textContent = s.titulo;
+  $('situacion').textContent = s.texto;
+  $('ops').className = 'ops';
+  $('ops').innerHTML = s.ops.map((o,i) => `
+    <button class="op" data-i="${i}">
+      <span class="num">${i + 1}</span>
+      <span class="cuerpo">${o.t}
+        <span class="veredicto"><b class="${ETIQUETA[o.v][0]}">${ETIQUETA[o.v][1]}</b>${o.f}</span>
+      </span>
+    </button>`).join('');
+  $('ops').querySelectorAll('.op').forEach(b => b.addEventListener('click', () => elegir(+b.dataset.i)));
+  $('despues').classList.remove('ver');
+  $('siguiente').textContent = actual === SITUACIONES.length - 1 ? 'Ver cierre' : 'Siguiente situación';
+}
+
+function elegir(i){
+  if (respondida) return;
+  respondida = true;
+  const s = SITUACIONES[actual];
+  if (s.ops[i].v === 'bien'){ aciertos++; sumoAcierto = true; }
+  const botones = $('ops').querySelectorAll('.op');
+  botones.forEach((b,j) => {
+    b.disabled = true;
+    if (j === i) b.classList.add('elegida');
+    if (s.ops[j].v === 'bien') b.classList.add('mejor');
+  });
+  $('ops').classList.add('revelado');
+  $('awicha').textContent = s.awicha;
+  $('charla').textContent = s.charla;
+  $('despues').classList.add('ver');
+  setTimeout(() => $('despues').scrollIntoView({behavior:'smooth', block:'nearest'}), 150);
+}
+
+function siguiente(){
+  actual++;
+  if (actual < SITUACIONES.length){ cargar(); window.scrollTo({top:0, behavior:'smooth'}); }
+  else {
+    $('resultado').textContent = `La sala eligió la mejor opción en ${aciertos} de ${SITUACIONES.length} situaciones.`;
+    mostrar('cierre');
+  }
+}
+
+function repetir(){
+  if (sumoAcierto) aciertos--;
+  cargar();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function empezar(){ actual = 0; aciertos = 0; cargar(); mostrar('juego'); }
+
+$('empezar').addEventListener('click', empezar);
+$('otraVez').addEventListener('click', empezar);
+$('siguiente').addEventListener('click', siguiente);
+$('repetir').addEventListener('click', repetir);
+
+document.addEventListener('keydown', e => {
+  const enJuego = $('juego').classList.contains('activa');
+  if (enJuego && !respondida && ['1','2','3'].includes(e.key)) elegir(+e.key - 1);
+  else if (enJuego && respondida && (e.key === 'r' || e.key === 'R')) repetir();
+  else if (e.key === 'Enter' || e.key === 'ArrowRight'){
+    if ($('inicio').classList.contains('activa')) empezar();
+    else if (enJuego && respondida){ e.preventDefault(); siguiente(); }
+  }
+});
+</script>
+</body>
+</html>
