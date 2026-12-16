@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desconexión moral en la tecnología · Código Awicha</title>
+<meta name="description" content="Cómo gente decente participa en tecnologías que causan daño sin dejar de sentirse buena. Un mapa interactivo de los ocho mecanismos de Albert Bandura, con casos reales.">
+<link rel="icon" type="image/png" href="assets/iso-color.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--morado:#c084fc;--morado-hondo:#9d5be0;--turquesa:#2dd4bf;--tinta:#1b1626;--tinta-soft:#241d33;--tinta-alta:#2d2440;--texto:#f2edfb;--muted:#a99cc4;--linea:#3a2f52}
+*{margin:0;padding:0;box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{background:var(--tinta);color:var(--texto);font-family:'Poppins',system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+a{color:var(--turquesa)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--turquesa);outline-offset:2px}
+
+/* barra de lectura */
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--morado),var(--turquesa));z-index:20}
+
+/* topbar, nav y footer del sitio */
+.topbar{background:#140f1e;border-bottom:1px solid var(--linea);font-family:'Orbitron',sans-serif;font-size:12px;letter-spacing:.06em;color:var(--muted);padding:11px 0}
+.topbar .in{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topbar b{color:var(--turquesa);font-weight:700}
+nav{border-bottom:1px solid var(--linea);position:sticky;top:0;background:rgba(27,22,38,.92);backdrop-filter:blur(8px);z-index:10}
+nav .in{max-width:1100px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+nav .logo{text-decoration:none}
+nav .logo img{height:54px;width:auto;display:block}
+nav .logo .txt{font-family:'Orbitron',sans-serif;font-weight:900;color:var(--texto);font-size:18px;letter-spacing:.04em}
+.menu{display:flex;gap:24px;list-style:none;font-size:14px;font-weight:500;flex-wrap:wrap}
+.menu a{text-decoration:none;color:var(--muted);transition:color .2s}
+.menu a:hover,.menu a.activo{color:var(--turquesa)}
+footer{background:#140f1e;border-top:1px solid var(--linea);padding:44px 0}
+footer .in{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer .fLogo img{height:74px;width:auto;margin-bottom:10px}
+footer p{color:var(--muted);font-size:13px}
+footer .social{display:flex;gap:18px;font-size:14px}
+footer .social a{color:var(--turquesa);text-decoration:none;font-weight:500}
+@media(max-width:600px){.topbar .in span:last-child{display:none}}
+
+/* cabecera del artículo */
+.head{padding:60px 0 44px;border-bottom:1px solid var(--linea);background:radial-gradient(ellipse at 85% 0%,rgba(192,132,252,.14),transparent 60%)}
+.head .cat{font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:.1em;color:var(--morado);font-weight:700}
+.head .cat a{color:inherit;text-decoration:none}
+.head h1{font-family:'Orbitron',sans-serif;font-size:clamp(30px,5.5vw,50px);font-weight:900;line-height:1.1;margin:18px 0 14px;max-width:900px}
+.head h1 span{color:var(--morado)}
+.head .desc{font-size:19px;color:var(--muted);max-width:640px}
+.head .meta{font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:.08em;color:var(--muted);margin-top:22px}
+.head .meta b{color:var(--turquesa);font-weight:700}
+
+/* cuerpo */
+.sec{padding:56px 0;border-bottom:1px solid var(--linea)}
+.eyebrow{font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:.12em;color:var(--turquesa);font-weight:700;margin-bottom:12px}
+.sec h2{font-family:'Orbitron',sans-serif;font-size:clamp(24px,3.4vw,34px);font-weight:700;line-height:1.15;margin-bottom:20px}
+.prosa{max-width:720px}
+.prosa p{margin-bottom:16px;font-size:17px}
+.prosa p.big{font-size:20px;line-height:1.55}
+.fig{overflow-x:auto;margin:26px 0 8px;background:var(--tinta-soft);border:1px solid var(--linea);border-radius:12px;padding:18px}
+.fig svg{display:block;width:100%;min-width:640px;max-width:980px;margin:auto}
+.fig svg text{fill:var(--texto);font-family:'Poppins',sans-serif}
+.fig .ln{fill:none;stroke:var(--muted);stroke-width:1.5}
+.fig .strip{fill:rgba(45,212,191,.12)}
+.fig .stripT{fill:var(--turquesa)!important;font-weight:600}
+.fig .ag{fill:none;stroke:var(--morado);stroke-width:2.5}
+.fig .agBox{fill:rgba(192,132,252,.14);stroke:var(--morado);stroke-width:1.5}
+.fig .agT{fill:var(--morado)!important;font-weight:600}
+.fig .mt{fill:var(--muted)!important}
+.cap{font-size:13px;color:var(--muted);max-width:980px;margin:6px 0 0}
+.scrollhint{display:none;font-size:12px;color:var(--muted);font-family:'Orbitron',sans-serif;letter-spacing:.06em;margin-top:6px}
+@media(max-width:720px){.scrollhint{display:block}}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.tri div{background:var(--tinta-soft);border:1px solid var(--linea);border-top:3px solid var(--morado);border-radius:10px;padding:20px}
+.tri b{display:block;font-family:'Orbitron',sans-serif;font-size:15px;color:var(--morado);margin-bottom:8px;letter-spacing:.02em}
+.tri span{font-size:15px;color:var(--texto)}
+@media(max-width:800px){.tri{grid-template-columns:minmax(0,1fr)}}
+
+/* mapa interactivo */
+.lab{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:start;margin-top:30px}
+@media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr)}}
+.map{display:grid;gap:14px}
+.grp{display:grid;grid-template-columns:140px minmax(0,1fr);gap:8px;transition:opacity .25s}
+.grp.dim{opacity:.4}
+.q{border:1px solid var(--morado-hondo);border-radius:10px;background:linear-gradient(160deg,var(--morado-hondo),#6d3fb0);color:#fff;text-align:left;padding:12px 14px;display:flex;flex-direction:column;justify-content:center;min-height:64px}
+.q b{font-family:'Orbitron',sans-serif;font-size:14px;line-height:1.25;letter-spacing:.02em}
+.q small{font-size:12px;color:#e9dcff;margin-top:4px}
+.grp.on .q{border-color:var(--turquesa);box-shadow:0 0 0 2px rgba(45,212,191,.35)}
+.ms{display:grid;gap:8px}
+.m{border:1px solid var(--linea);border-radius:10px;background:var(--tinta-soft);text-align:left;padding:10px 14px;min-height:56px;transition:border-color .2s,transform .15s}
+.m:hover{border-color:var(--morado);transform:translateX(3px)}
+.m b{display:block;font-weight:600;font-size:15px}
+.m i{display:block;font-style:normal;font-size:13px;color:var(--muted)}
+.m.done b::after{content:' \2713';color:var(--turquesa)}
+.m.on{border-color:var(--turquesa);background:var(--tinta-alta);box-shadow:inset 4px 0 0 var(--turquesa)}
+@media(max-width:480px){.grp{grid-template-columns:minmax(0,1fr)}}
+.count{font-family:'Orbitron',sans-serif;font-size:12px;letter-spacing:.06em;color:var(--muted);margin-top:4px}
+.count b{color:var(--turquesa)}
+.reset{border:1px solid var(--linea);background:transparent;color:var(--muted);border-radius:20px;padding:6px 14px;font-family:'Orbitron',sans-serif;font-size:10px;letter-spacing:.08em;min-height:34px;transition:color .2s,border-color .2s}
+.reset:hover{color:var(--turquesa);border-color:var(--turquesa)}
+.count .reset{margin-left:6px}
+.rtop{float:right;margin:-4px 0 10px 12px}
+.qtop{align-items:center}
+.panel{background:var(--tinta-soft);border:1px solid var(--linea);border-radius:14px;padding:clamp(20px,2.6vw,30px);position:sticky;top:100px;min-height:380px;scroll-margin-top:100px}
+@media(max-width:900px){.panel{position:static}}
+.kick{font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:.08em;color:var(--morado);font-weight:700;margin-bottom:8px}
+.panel h3{font-family:'Orbitron',sans-serif;font-size:clamp(22px,2.6vw,28px);font-weight:700;line-height:1.15;margin-bottom:14px}
+.panel .empty p{color:var(--muted);margin-bottom:12px}
+.panel .empty .big{color:var(--texto);font-size:18px}
+.l{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--linea)}
+.l h4{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding-top:2px}
+.l div{font-size:15px}
+.src{font-size:12px;color:var(--muted);display:block;margin-top:4px}
+.alt{font-size:13px;color:var(--muted);display:block}
+@media(max-width:600px){.l{grid-template-columns:minmax(0,1fr);gap:2px}}
+.term{margin-top:16px;background:#140f1e;border:1px solid var(--turquesa);border-radius:10px;padding:14px 16px;font-size:17px;font-weight:600;color:var(--turquesa)}
+.term small{display:block;font-family:'Orbitron',sans-serif;font-size:10px;letter-spacing:.1em;color:var(--muted);font-weight:500;margin-bottom:6px}
+.term .p{color:var(--morado);margin-right:6px}
+.cur{display:inline-block;width:9px;height:1.05em;background:var(--turquesa);vertical-align:-2px;margin-left:4px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hint{font-size:13px;color:var(--muted);margin-top:8px}
+.vs{margin-top:14px;padding:12px 14px;border-radius:10px;background:rgba(192,132,252,.1);border-left:3px solid var(--morado);font-size:14px}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.pn button,.btn{border:1px solid var(--turquesa);background:transparent;color:var(--turquesa);border-radius:24px;padding:10px 18px;font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:.06em;min-height:44px}
+.pn button:hover,.btn:hover{background:var(--turquesa);color:var(--tinta)}
+.pn button:disabled{opacity:.3;pointer-events:none}
+.list{display:grid;gap:8px;margin:14px 0}
+.list button{border:1px solid var(--linea);background:var(--tinta);border-radius:10px;padding:12px 14px;text-align:left;min-height:44px}
+.list button:hover{border-color:var(--morado)}
+.list b{color:var(--morado)}
+
+/* ponte a prueba */
+.quiz{margin-top:26px;background:var(--tinta-soft);border:1px solid var(--linea);border-radius:14px;padding:clamp(20px,3vw,34px);max-width:860px}
+.qtop{display:flex;justify-content:space-between;gap:12px;font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:.08em;color:var(--muted)}
+.qtop b{color:var(--turquesa)}
+.frase{font-family:'Orbitron',sans-serif;font-size:clamp(20px,3vw,28px);font-weight:700;color:var(--texto);margin:20px 0 22px;line-height:1.3}
+.frase::before{content:'> ';color:var(--morado)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opts button{border:1px solid var(--linea);background:var(--tinta);border-radius:10px;padding:12px 14px;text-align:left;min-height:48px;font-size:15px;transition:border-color .15s}
+.opts button:hover{border-color:var(--morado)}
+.opts button.ok{border-color:var(--turquesa);background:rgba(45,212,191,.14)}
+.opts button.no{border-color:#f472b6;background:rgba(244,114,182,.12)}
+.opts button:disabled{cursor:default}
+.fb{margin-top:18px;min-height:24px}
+.fb p{margin-bottom:8px}
+.fb .ok{color:var(--turquesa);font-weight:600}
+.fb .no{color:#f9a8d4;font-weight:600}
+.fbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+
+/* cierre */
+.pr{display:grid;gap:14px;margin:22px 0;max-width:760px}
+.pr div{display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+.pr i{width:34px;height:34px;border-radius:50%;border:2px solid var(--turquesa);color:var(--turquesa);font-style:normal;display:grid;place-items:center;font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700}
+.pr b{color:var(--texto)}
+.pr span{color:var(--muted)}
+.open{margin-top:28px;padding:26px;border-radius:14px;background:linear-gradient(135deg,var(--morado-hondo),#5b2f9a);color:#fff;font-family:'Orbitron',sans-serif;font-size:clamp(18px,2.2vw,24px);font-weight:700;line-height:1.35;max-width:860px}
+.open small{display:block;font-family:'Poppins',sans-serif;font-size:15px;font-weight:400;color:#eadcff;margin-top:10px}
+.open small a{color:#fff}
+
+/* fuentes */
+.fuentes ul{padding-left:18px;columns:2 340px;column-gap:32px;margin-top:12px}
+.fuentes li{font-size:14px;margin-bottom:8px;break-inside:avoid;color:var(--texto)}
+.fuentes p{font-size:14px;color:var(--muted)}
+.backhome{display:inline-block;margin-top:40px;font-family:'Orbitron',sans-serif;font-size:12px;letter-spacing:.06em;color:var(--turquesa);text-decoration:none;border:1px solid var(--turquesa);padding:12px 22px;border-radius:24px}
+.backhome:hover{background:var(--turquesa);color:var(--tinta)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="prog" aria-hidden="true"></div>
+<div class="topbar"><div class="in"><span>awicha@codigo:~$ <b>dos saberes, una mirada</b></span><span>La Paz &middot; Bolivia</span></div></div>
+<nav><div class="in">
+<a href="index.html" class="logo"><img src="assets/logo-blanco.png" alt="Código Awicha" onerror="this.outerHTML='<span class=&quot;txt&quot;>CÓDIGO AWICHA</span>'"></a>
+<ul class="menu"><li><a href="index.html">Inicio</a></li><li><a href="index.html#secciones">Secciones</a></li><li><a href="herramientas.html">Herramientas</a></li><li><a href="index.html#ultimosvideos">Videos</a></li><li><a href="voz-propia.html" class="activo">Blog</a></li><li><a href="quien.html">Quién está detrás</a></li></ul>
+</div></nav>
+
+<header class="head"><div class="wrap">
+<span class="cat"><a href="voz-propia.html">01 &middot; EN VOZ PROPIA</a></span>
+<h1>Desconexión moral en la <span>tecnología</span></h1>
+<p class="desc">Los ocho mecanismos de Albert Bandura, en un mapa que puedes recorrer.</p>
+<p class="meta">15 DIC 2026 &middot; <b>Camilo Arratia Toledo</b> &middot; LECTURA INTERACTIVA</p>
+</div></header>
+
+<main>
+
+<!-- 1. Qué explica Bandura -->
+<section class="sec"><div class="wrap">
+<div class="eyebrow">// 01 &middot; QUÉ EXPLICA BANDURA</div>
+<h2>Dónde se desconecta la moral</h2>
+<div class="prosa">
+<p class="big">Nuestros valores no funcionan solos, como un piloto automático: tienen que activarse. Cuando hacemos algo que va contra ellos, nos sentimos mal con nosotros mismos, y eso nos frena.</p>
+<p>Pero esa reacción se puede desconectar en situaciones puntuales. Por eso gente decente puede participar en algo dañino sin dejar de verse como buena.</p>
+<p>La figura muestra dónde ocurre esa desconexión, y se lee en dos partes. En la franja turquesa está lo que pasa: una conducta produce efectos que caen sobre una víctima, y sobre cada uno de esos puntos actúan los mecanismos de arriba. En morado está quién lo hace, unido a la conducta y a sus efectos porque quien actúa es responsable de ambos. Ahí operan los mecanismos que trasladan o reparten esa responsabilidad.</p>
+</div>
+<div class="fig">
+<svg viewBox="0 0 920 380" role="img" aria-labelledby="ft"><title id="ft">Figura de Bandura: puntos donde se desconectan las autosanciones morales</title>
+<rect class="strip" x="30" y="146" width="870" height="76" rx="8"/>
+<g class="ln">
+<rect x="40" y="20" width="250" height="96" rx="6"/><rect x="335" y="20" width="250" height="96" rx="6"/><rect x="630" y="20" width="250" height="96" rx="6"/>
+<line x1="165" y1="116" x2="165" y2="146"/><line x1="460" y1="116" x2="460" y2="146"/><line x1="755" y1="116" x2="755" y2="146"/>
+<line x1="250" y1="184" x2="365" y2="184"/><line x1="560" y1="184" x2="700" y2="184"/>
+<polyline points="355,178 367,184 355,190"/><polyline points="690,178 702,184 690,190"/></g>
+<g class="ag"><polyline points="165,222 165,252 460,252 460,222"/><line x1="312" y1="252" x2="312" y2="282"/></g>
+<rect class="agBox" x="152" y="282" width="320" height="72" rx="6"/>
+<g font-size="17" text-anchor="middle">
+<text x="165" y="50">Justificación moral</text><text x="165" y="74">Comparación paliativa</text><text x="165" y="98">Etiquetado eufemístico</text>
+<text x="460" y="50">Minimizar, ignorar</text><text x="460" y="74">o malinterpretar</text><text x="460" y="98">las consecuencias</text>
+<text x="755" y="50">Deshumanización</text><text x="755" y="74">Atribución</text><text x="755" y="98">de culpa</text>
+<text x="312" y="312">Desplazamiento de responsabilidad</text><text x="312" y="336">Difusión de responsabilidad</text></g>
+<g font-size="22" font-weight="600" text-anchor="middle"><text x="165" y="178">Conducta</text><text x="165" y="204">reprensible</text>
+<text x="460" y="178">Efectos</text><text x="460" y="204">perjudiciales</text><text x="755" y="192">Víctima</text></g>
+<text class="stripT" x="890" y="244" text-anchor="end" font-size="16">Lo que pasa</text>
+<text class="agT" x="500" y="312" font-size="19">Quién lo hace (agencia)</text>
+<text class="mt" x="500" y="336" font-size="15">(Bandura no lo grafica, pero lo explica</text><text class="mt" x="500" y="356" font-size="15">ampliamente en su artículo)</text></svg>
+</div>
+<p class="scrollhint">&larr; desliza para ver la figura completa &rarr;</p>
+<p class="cap">Mecanismos mediante los cuales las autosanciones morales se activan o se desconectan de forma selectiva de la conducta perjudicial, en distintos puntos del proceso de autorregulación. Fuente: Bandura, A. (2002), «Selective Moral Disengagement in the Exercise of Moral Agency», Journal of Moral Education, 31(2), figura 1, basada en Bandura (1986). Traducción y adaptación propias: las etiquetas «Lo que pasa» y «Quién lo hace (agencia)» y los colores no están en el original; la agencia la explica Bandura en el texto.</p>
+</div></section>
+
+<!-- 2. Tecnología -->
+<section class="sec"><div class="wrap">
+<div class="eyebrow">// 02 &middot; LA TECNOLOGÍA ALARGA LA CADENA</div>
+<h2>Cómo lo relaciono con la tecnología</h2>
+<div class="prosa">
+<p>Bandura escribe sobre guerra y terrorismo, pero su marco sirve para pensar nuestra relación con las tecnologías digitales. Mi lectura es que estas tecnologías alargan la misma cadena de la figura, y eso facilita la desconexión moral en tres puntos:</p>
+</div>
+<div class="fig">
+<svg viewBox="0 0 920 250" role="img" aria-labelledby="ft2"><title id="ft2">Dónde actúan la división del trabajo, la distancia y la automatización sobre la cadena de Bandura</title>
+<rect class="strip" x="30" y="34" width="870" height="76" rx="8"/>
+<g class="ln"><line x1="200" y1="78" x2="295" y2="78"/><polyline points="285,72 297,78 285,84"/><line x1="430" y1="78" x2="735" y2="78"/><polyline points="725,72 737,78 725,84"/></g>
+<g font-size="22" font-weight="600" text-anchor="middle"><text x="130" y="86">Conducta</text><text x="360" y="86">Efectos</text><text x="800" y="86">Víctima</text></g>
+<text class="agT" x="582" y="64" text-anchor="middle" font-size="16">2 · Distancia</text>
+<text class="agT" x="800" y="138" text-anchor="middle" font-size="16">3 · Automatización</text>
+<g class="ag"><polyline points="130,110 130,150 360,150 360,110"/><line x1="245" y1="150" x2="245" y2="186"/></g>
+<g class="agBox"><rect x="40" y="186" width="112" height="44" rx="5"/><rect x="162" y="186" width="112" height="44" rx="5"/><rect x="284" y="186" width="130" height="44" rx="5"/><rect x="424" y="186" width="100" height="44" rx="5"/><rect x="534" y="186" width="90" height="44" rx="5"/></g>
+<g font-size="15" text-anchor="middle"><text x="96" y="213">Datos</text><text x="218" y="213">Etiquetado</text><text x="349" y="213">Entrenamiento</text><text x="474" y="213">Compra</text><text x="579" y="213">Uso</text></g>
+<text class="agT" x="646" y="213" font-size="16">1 · División del trabajo</text></svg>
+</div>
+<p class="scrollhint">&larr; desliza para ver la figura completa &rarr;</p>
+<div class="tri">
+ <div><b>1 · División del trabajo</b><span>Un sistema de IA pasa por muchas manos: quien recolecta datos, quien etiqueta, quien entrena, quien compra y quien usa. Cada tarea por separado parece inofensiva y la responsabilidad se reparte. Aquí actúan el desplazamiento y la difusión.</span></div>
+ <div><b>2 · Distancia</b><span>Quien decide y quien sufre el efecto casi nunca se cruzan. Bandura muestra que es más fácil dañar cuando el sufrimiento no se ve. Aquí actúa minimizar las consecuencias.</span></div>
+ <div><b>3 · Automatización</b><span>Bandura nombra la automatización y la burocracia como condiciones que vuelven las relaciones anónimas e impersonales: la persona afectada pasa a ser un dato o un perfil. Aquí actúa la deshumanización.</span></div>
+</div>
+</div></section>
+
+<!-- 3. Mapa -->
+<section class="sec" id="mapa"><div class="wrap">
+<div class="eyebrow">// 03 &middot; DE LA FIGURA AL MAPA</div>
+<h2>Cuatro preguntas, ocho mecanismos</h2>
+<div class="prosa">
+<p>Tomé la figura de Bandura y convertí cada uno de sus puntos en una pregunta. Lo hice porque así aparecen estos mecanismos en la práctica: cuando algo causa daño, lo primero que nos preguntamos es qué hice, quién lo hizo, qué pasó y a quién le pasó. Cada mecanismo es una respuesta a una de esas preguntas.</p>
+<p>Los ocho mecanismos sirven para lo mismo, quitarse la culpa, pero cada uno toma un camino distinto: darle al daño un fin noble, cambiarle el nombre, pasarle la responsabilidad a otro, no mirar el efecto o culpar a la víctima. Respeté el contenido y la agrupación de Bandura, y propongo la forma de preguntas como aporte propio.</p>
+</div>
+<div class="lab">
+ <div>
+  <div class="map" id="map"></div>
+  <p class="count" id="count"></p>
+ </div>
+ <section class="panel" id="panel" aria-live="polite"></section>
+</div>
+</div></section>
+
+<!-- 4. Ponte a prueba -->
+<section class="sec" id="prueba"><div class="wrap">
+<div class="eyebrow">// 04 &middot; PONTE A PRUEBA</div>
+<h2>¿Qué mecanismo es?</h2>
+<div class="prosa"><p>Ocho frases que seguro escuchaste alguna vez. Elige qué mecanismo hay detrás de cada una.</p></div>
+<div class="quiz" id="quiz"></div>
+</div></section>
+
+<!-- 5. Cierre -->
+<section class="sec"><div class="wrap">
+<div class="eyebrow">// 05 &middot; LA CONCLUSIÓN DE BANDURA</div>
+<h2>Hay que hacer difícil apagar la conciencia</h2>
+<div class="prosa"><p class="big">Los buenos principios personales no alcanzan: hacen falta salvaguardas en los sistemas. La diversidad de voces y la tolerancia al disenso permiten cuestionar las justificaciones morales sospechosas.</p></div>
+<div class="eyebrow" style="margin-top:30px">QUÉ PODEMOS HACER</div>
+<div class="pr" id="pr"></div>
+<div class="open">¿Qué de lo que viste reconoces en los debates sobre tecnología en Bolivia?<small>Cuéntamelo en <a href="https://www.instagram.com/codigoawicha" target="_blank" rel="noopener">Instagram</a> o <a href="https://www.tiktok.com/@codigoawicha" target="_blank" rel="noopener">TikTok</a>.</small></div>
+</div></section>
+
+<!-- Fuentes -->
+<section class="sec fuentes"><div class="wrap">
+<div class="eyebrow">// FUENTES</div>
+<p>Las citas de Bandura son traducción propia; la figura, traducción y adaptación propias.</p>
+<ul>
+ <li>Bandura, A. (2002). <a href="https://doi.org/10.1080/0305724022014322" target="_blank" rel="noopener">Selective Moral Disengagement in the Exercise of Moral Agency</a>. Journal of Moral Education, 31(2), 101–119.</li>
+ <li>Bandura, A. (1986). Social Foundations of Thought and Action: A Social Cognitive Theory. Prentice-Hall. Origen de la figura.</li>
+ <li>Perrigo, B. (2023). <a href="https://time.com/6247678/openai-chatgpt-kenya-workers/" target="_blank" rel="noopener">OpenAI Used Kenyan Workers on Less Than $2 Per Hour</a>. TIME. Resumen en <a href="https://www.business-humanrights.org/en/latest-news/openai-and-sama-hired-underpaid-workers-in-kenia-to-filter-toxic-content-for-chatgpt" target="_blank" rel="noopener">Business &amp; Human Rights Resource Centre</a>.</li>
+ <li>Grewal, P. (2018). <a href="https://about.fb.com/news/2018/03/suspending-cambridge-analytica/" target="_blank" rel="noopener">Suspending Cambridge Analytica and SCL Group From Facebook</a>. Contexto en <a href="https://www.bankinfosecurity.com/facebook-attempts-to-explain-data-leak-denies-breach-a-10725" target="_blank" rel="noopener">BankInfoSecurity</a>.</li>
+ <li>Tesla. <a href="https://www.tesla.com/blog/bigger-picture-autopilot-safety" target="_blank" rel="noopener">The Bigger Picture on Autopilot Safety</a>. Críticas en <a href="https://electrek.co/2025/10/22/teslas-autopilot-safety-data-is-getting-worse/" target="_blank" rel="noopener">Electrek</a> y <a href="https://qz.com/tesla-ev-autopilot-driver-assistance-safety-elon-musk-1851496032" target="_blank" rel="noopener">Quartz</a>.</li>
+ <li>Royal Commission into the Robodebt Scheme (2023). Véase <a href="https://pm.gov.au/media/final-report-royal-commission-robodebt-scheme" target="_blank" rel="noopener">Gobierno de Australia</a>, <a href="https://www.sbs.com.au/news/article/criminal-charges-cruel-treatment-the-main-takeaways-from-the-robodebt-report/5jphhfnw6" target="_blank" rel="noopener">SBS</a> y <a href="https://www.bsg.ox.ac.uk/blog/australias-robodebt-scheme-tragic-case-public-policy-failure" target="_blank" rel="noopener">Oxford BSG</a>.</li>
+ <li>Koebler, J. y Cox, J. (27 de mayo de 2025). ICE Taps into Nationwide AI-Enabled Camera Network, Data Shows. 404 Media.</li>
+ <li>Cox, J. (8 de septiembre de 2026). <a href="https://www.404media.co/a-secretive-dhs-predictive-policing-unit-is-analyzing-americans-financial-habits-and-pulling-them-over/" target="_blank" rel="noopener">A Secretive DHS 'Predictive Policing' Unit Is Analyzing Americans' Financial Habits and Pulling Them Over</a>. 404 Media.</li>
+</ul>
+<a href="voz-propia.html" class="backhome">&larr; Volver a En voz propia</a>
+</div></section>
+
+</main>
+
+<footer><div class="in">
+<div><div class="fLogo"><img src="assets/logo-blanco.png" alt="Código Awicha" onerror="this.remove()"></div><p>Detrás está Camilo Arratia Toledo &middot; La Paz, Bolivia</p></div>
+<div class="social"><a href="https://www.instagram.com/codigoawicha" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@codigoawicha" target="_blank" rel="noopener">TikTok</a></div>
+</div></footer>
+
+<script>
+{
+const G=[
+ {q:'¿Qué hice?',k:'La acción',loc:'Conducta reprensible',d:'Aquí no se niega lo que se hizo: se cambia cómo se ve. Se le da un fin noble, un nombre más suave o se lo compara con algo peor, para que parezca aceptable.'},
+ {q:'¿Quién lo hizo?',k:'Quién actúa',loc:'Agencia: quién es responsable',d:'El daño se reconoce, pero nadie se siente su autor: la responsabilidad se pasa a otro o se reparte.'},
+ {q:'¿Qué pasó?',k:'Las consecuencias',loc:'Efectos perjudiciales',d:'Se deja de mirar lo que el daño produce.'},
+ {q:'¿A quién le pasó?',k:'La víctima',loc:'Víctima',d:'Se despersonaliza a la persona afectada o se la culpa.'}
+];
+const M=[
+ {g:0,n:'Justificación moral',ex:'«Es por un bien mayor»',
+  w:'Convierte algo dañino en algo valioso al conectarlo con un fin superior. Así se puede causar daño sin dejar de verse como buena persona.',
+  s:'Se invoca un fin noble para cerrar la discusión: «seguridad», «protección», «innovación», «es necesario», «por el bien de».',
+  c:'Para que ChatGPT no reprodujera contenido tóxico, OpenAI usó trabajadores tercerizados en Kenia que ganaban menos de 2 dólares por hora leyendo textos de violencia y abuso extremos. Su respuesta: filtrar ese contenido era «un paso necesario».',
+  f:'TIME, enero de 2023',
+  no:'Cuando el costo se reconoce, se dice quién lo paga y se discute si es aceptable. La justificación legítima abre la conversación; la desconexión la cierra.',
+  a:'¿Quién paga el costo de ese fin, y se le preguntó?'},
+ {g:0,n:'Lenguaje eufemístico',alt:'En la figura de Bandura: etiquetado eufemístico',ex:'«No es una filtración, es un incidente»',
+  w:'Le cambia el nombre al daño para que suene neutro o técnico. Incluye la voz pasiva sin sujeto, que hace ver los actos como obra de fuerzas sin nombre, y no de personas.',
+  s:'Palabras técnicas que suavizan («incidente», «ajuste», «optimización»), voz pasiva sin sujeto («se procesaron datos») y objetos que actúan solos («el algoritmo decidió»).',
+  c:'En 2018, datos de hasta 50 millones de usuarios de Facebook terminaron en Cambridge Analytica. Facebook respondió: «La afirmación de que esto es una filtración de datos es completamente falsa». No negó los hechos: discutió el nombre.',
+  f:'Comunicado de Facebook, marzo de 2018',
+  no:'Cuando el término técnico es preciso y deja claro quién hizo qué.',
+  a:'¿Cómo lo diríamos sin suavizarlo? ¿Quién hizo qué?',
+  vs:'Se confunde con la justificación moral. La justificación cambia el propósito de lo que pasó; el eufemismo cambia su nombre.'},
+ {g:0,n:'Comparación ventajosa',alt:'En la figura de Bandura: comparación paliativa',ex:'«Otros hacen cosas peores»',
+  w:'Elige un punto de comparación que hace ver bien lo propio. Al lado de algo peor, lo cuestionable parece aceptable.',
+  s:'Comparativos con una base que no se explica: «más seguro que», «menos sesgado que una persona», «mejor que antes», «otros hacen cosas peores».',
+  c:'Tesla compara los choques de sus autos con Autopilot con el promedio de Estados Unidos: en el cuarto trimestre de 2022, uno cada 4,85 millones de millas frente a uno cada 652.000. La crítica: Autopilot se usa sobre todo en autopistas, las vías más seguras, y el promedio mezcla todo tipo de caminos y vehículos.',
+  f:'Blog de Tesla; Electrek y Quartz',
+  no:'Cuando se compara con una base equivalente y se explica cómo se hizo la comparación.',
+  a:'¿Comparado con qué? ¿Es una comparación justa?'},
+ {g:1,n:'Desplazamiento de responsabilidad',ex:'«Lo decidió el jefe, o el sistema»',
+  w:'Pasa la responsabilidad hacia arriba: a una autoridad, a una norma o a un sistema. La persona ve su acción como una orden que cumple, no como una decisión propia.',
+  s:'«Nos pidieron», «es la política», «lo calcula el sistema», «son instrucciones».',
+  c:'Robodebt, Australia (2016 a 2020): un sistema automático calculaba deudas de beneficiarios sociales promediando sus ingresos anuales, y envió avisos a casi medio millón de personas. Fue declarado ilegal en 2019. En 2023, una Comisión Real lo llamó «un mecanismo burdo y cruel, ni justo ni legal», y encontró que altos funcionarios no informaron al gabinete de la advertencia legal sobre el método.',
+  f:'Comisión Real sobre Robodebt, 2023',
+  no:'Cuando quien ejecuta puede objetar, y queda registro de quién decidió.',
+  a:'¿Quién firmó esta decisión?'},
+ {g:1,n:'Difusión de responsabilidad',ex:'«Yo solo hice una parte»',
+  w:'Reparte la responsabilidad hacia los costados hasta que nadie la tiene. En palabras de Bandura: donde todos son responsables, nadie se siente realmente responsable.',
+  s:'Sujetos colectivos o ausentes («se decidió», «el equipo», «el proveedor»), cadenas largas de actores y la frase «yo solo hice mi parte».',
+  c:'Flock vende cámaras con IA que leen placas en más de 5.000 comunidades de Estados Unidos. Policías locales hicieron más de 4.000 búsquedas a pedido del gobierno federal, como favor «informal» o con fines migratorios. Flock no tiene contrato con ICE, pero ICE accede a los datos por la puerta lateral.',
+  f:'404 Media, mayo de 2025',
+  no:'Cuando la responsabilidad se comparte, pero cada parte está asignada por escrito.',
+  a:'¿Quién hizo cada parte de la cadena?',
+  vs:'Se confunde con el desplazamiento. El desplazamiento pasa la responsabilidad hacia arriba; la difusión la reparte hacia los costados.'},
+ {g:2,n:'Minimizar las consecuencias',alt:'En la figura de Bandura: minimizar, ignorar o malinterpretar las consecuencias',ex:'«No es para tanto»',
+  w:'Ignora, reduce o pone en duda el daño. Es mucho más fácil cuando el sufrimiento no se ve y ocurre lejos de quien decide.',
+  s:'«Casos aislados», «un porcentaje mínimo», «no hay evidencia de daño», «es solo un piloto», o simplemente no hablar del efecto.',
+  c:'En el caso de Kenia, Sama dijo que sus trabajadores tenían acceso a sesiones con terapeutas. Los trabajadores dijeron a TIME que esas sesiones eran raras y poco útiles por la presión de productividad. Quien usa ChatGPT nunca ve esa parte.',
+  f:'TIME, enero de 2023',
+  no:'Cuando el daño se mide, se publica y se repara.',
+  a:'¿A quién le afecta, aunque no lo veamos?'},
+ {g:3,n:'Deshumanización',ex:'«No son personas, son datos»',
+  w:'Le quita cualidades humanas a la persona afectada. Bandura señala que la burocracia y la automatización favorecen ese trato anónimo e impersonal.',
+  s:'Personas nombradas como «usuarios», «perfiles», «casos», «objetivos» o «datos».',
+  c:'Unidades de la Patrulla Fronteriza de Estados Unidos analizan la actividad financiera de personas no sospechosas de ningún delito y pasan la información a policías locales, que las detienen con pretextos, como una placa obstruida.',
+  f:'404 Media, septiembre de 2026',
+  no:'Cuando la categoría técnica es necesaria, pero no reemplaza a la persona en la decisión.',
+  a:'¿Qué persona hay detrás de este dato?'},
+ {g:3,n:'Atribución de culpa',ex:'«Aceptaron los términos»',
+  w:'Culpa a la víctima, a un tercero o a las circunstancias: «se lo buscaron» o «no teníamos opción».',
+  s:'«Aceptaron los términos», «debieron leer», «un tercero violó nuestras políticas», «el mercado lo exige».',
+  c:'Facebook dijo que el investigador que pasó los datos a Cambridge Analytica les mintió, y que todos los involucrados dieron su consentimiento. Pero unas 270.000 personas usaron su app, y los datos llegaron a hasta 50 millones de usuarios.',
+  f:'Comunicado de Facebook, 2018; BankInfoSecurity',
+  no:'Cuando el consentimiento fue informado y libre, y la culpa del tercero no borra la propia.',
+  a:'¿Tenían otra opción real? ¿Sabían a qué decían que sí?',
+  vs:'Se confunde con la deshumanización. La deshumanización le quita valor a la víctima; la culpa la vuelve responsable de lo que le pasó.'}
+];
+const L=['Término','Qué hace','Señal en el lenguaje','Ejemplo','Cuándo no lo es'];
+const $=id=>document.getElementById(id);
+let v={t:'none'};const seen=new Set();
+
+function drawMap(){
+ const ag=v.t==='g'?v.g:v.t==='m'?M[v.m].g:-1;
+ $('map').innerHTML=G.map((g,i)=>`<div class="grp ${ag===i?'on':''} ${ag>-1&&ag!==i?'dim':''}">
+  <button class="q" type="button" data-g="${i}"><b>${g.q}</b><small>${g.k}</small></button>
+  <div class="ms">${M.map((m,j)=>m.g!==i?'':`<button class="m ${v.t==='m'&&v.m===j?'on':''} ${seen.has(j)?'done':''}" type="button" data-m="${j}"><b>${m.n}</b><i>${m.ex}</i></button>`).join('')}</div>
+ </div>`).join('');
+ $('count').innerHTML=`<b>${seen.size}</b> / ${M.length} mecanismos vistos${v.t!=='none'||seen.size?' &middot; <button class="reset" type="button" data-reset>&#8634; Volver al inicio</button>':''}`;
+}
+function drawPanel(){
+ let h='';
+ if(v.t==='none'){
+  h=`<div class="empty"><p class="kick">CÓMO SE USA</p><h3>Elige una pregunta o un mecanismo</h3>
+  <p class="big">Haz clic en una pregunta para ver su grupo, o en un mecanismo para ver su ficha completa.</p>
+  <p>Cada ficha termina con una pregunta en la terminal turquesa. Es la que puedes hacer cuando detectas ese mecanismo, para que se vea lo que la frase esconde.</p>
+  <div class="term"><small>AWICHA@CODIGO:~$</small><span class="p">&gt;</span>¿Por dónde empiezo?<span class="cur"></span></div>
+  <div class="pn"><span></span><button type="button" data-m="0">Empezar por el primero &rarr;</button></div></div>`;
+ }else if(v.t==='g'){
+  const g=G[v.g];
+  h=`<p class="kick">${g.k.toUpperCase()} · EN LA FIGURA: ${g.loc.toUpperCase()}</p><h3>${g.q}</h3><p style="font-size:17px">${g.d}</p>
+  <div class="list">${M.map((m,j)=>m.g!==v.g?'':`<button type="button" data-m="${j}"><b>${m.n}</b> · ${m.ex}</button>`).join('')}</div>`;
+ }else{
+  const m=M[v.m],g=G[m.g];
+  const rows=[`${m.n} · ${g.loc}${m.alt?`<span class="alt">${m.alt}</span>`:''}`,m.w,m.s,`${m.c}<span class="src">Fuente: ${m.f}</span>`,m.no];
+  h=`<p class="kick">${g.q.toUpperCase()} · ${g.k.toUpperCase()} · ${v.m+1} DE ${M.length}</p><h3>${m.n}</h3>
+  ${rows.map((r,i)=>`<div class="l"><h4>${L[i]}</h4><div>${r}</div></div>`).join('')}
+  <div class="term"><small>LA PREGUNTA QUE LO HACE VISIBLE</small><span class="p">&gt;</span>${m.a}<span class="cur"></span></div>
+  <p class="hint">Puedes hacerla cuando detectas este mecanismo en un discurso, una política o una conversación.</p>
+  ${m.vs?`<div class="vs">${m.vs}</div>`:''}
+  <div class="pn"><button type="button" data-m="${v.m-1}" ${v.m===0?'disabled':''}>&larr; Anterior</button><button type="button" data-m="${v.m+1}" ${v.m===M.length-1?'disabled':''}>Siguiente &rarr;</button></div>`;
+ }
+ if(v.t!=='none')h=`<button class="reset rtop" type="button" data-reset>&#8634; Volver al inicio</button>`+h;
+ $('panel').innerHTML=h;
+}
+function go(n){v=n;if(n.t==='m')seen.add(n.m);drawMap();drawPanel();if(innerWidth<900)$('panel').scrollIntoView({behavior:'smooth',block:'start'})}
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-reset]')){seen.clear();go({t:'none'});return}
+ const b=e.target.closest('[data-g],[data-m]');if(!b||b.disabled)return;
+ if(b.dataset.g!==undefined)go({t:'g',g:+b.dataset.g});
+ else go({t:'m',m:+b.dataset.m});
+});
+drawMap();drawPanel();
+
+/* Ponte a prueba */
+let order,qi,score,answered;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startQuiz(){order=shuffle(M.map((_,i)=>i));qi=0;score=0;drawQ()}
+function drawQ(){
+ answered=false;
+ if(qi>=order.length){
+  $('quiz').innerHTML=`<div class="qtop"><span>RESULTADO</span><span><b>${score}</b> / ${M.length}</span></div>
+  <p class="frase">${score===M.length?'¡Los reconociste todos!':score>=5?'¡Bien! Ya tienes buen ojo.':'Vale la pena darle otra vuelta al mapa.'}</p>
+  <p style="color:var(--muted)">Lo importante no es el nombre del mecanismo, sino la pregunta que lo hace visible.</p>
+  <div class="fbtns"><button class="btn" type="button" id="qr">Jugar de nuevo</button><a class="btn" href="#mapa" style="text-decoration:none;display:inline-flex;align-items:center">Volver al mapa</a></div>`;
+  $('qr').onclick=startQuiz;return;
+ }
+ const k=order[qi];
+ const opts=shuffle(M.map((_,i)=>i));
+ $('quiz').innerHTML=`<div class="qtop"><span>FRASE ${qi+1} DE ${M.length} &middot; ACIERTOS <b>${score}</b></span><button class="reset" type="button" id="qreset">&#8634; Reiniciar</button></div>
+ <p class="frase">${M[k].ex}</p>
+ <div class="opts">${opts.map(i=>`<button type="button" data-o="${i}">${M[i].n}</button>`).join('')}</div>
+ <div class="fb" id="fb"></div>`;
+ $('quiz').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>answer(+b.dataset.o,b));
+ $('qreset').onclick=startQuiz;
+}
+function answer(i,btn){
+ if(answered)return;answered=true;
+ const k=order[qi],ok=i===k;if(ok)score++;
+ $('quiz').querySelectorAll('[data-o]').forEach(b=>{b.disabled=true;if(+b.dataset.o===k)b.classList.add('ok')});
+ if(!ok)btn.classList.add('no');
+ $('fb').innerHTML=`<p class="${ok?'ok':'no'}">${ok?'¡Eso es!':'No es ese. Es '+M[k].n.toLowerCase()+'.'}</p>
+ <div class="term"><small>LA PREGUNTA QUE LO HACE VISIBLE</small><span class="p">&gt;</span>${M[k].a}<span class="cur"></span></div>
+ <div class="fbtns"><button class="btn" type="button" id="qn">${qi===order.length-1?'Ver resultado':'Siguiente frase'} &rarr;</button></div>`;
+ $('qn').onclick=()=>{qi++;drawQ()};
+}
+startQuiz();
+
+/* Qué podemos hacer */
+$('pr').innerHTML=[
+ ['Nombrar las cosas sin suavizarlas','Ante «incidente» o «el algoritmo decidió», preguntar cómo lo diríamos sin eufemismos.'],
+ ['Preguntar «¿comparado con qué?»','Cuando algo «es mejor que antes», preguntar si es lo mejor posible.'],
+ ['Rastrear la cadena','Dibujar quién diseñó, quién compró, quién usó y quién controló.'],
+ ['Mostrar quién paga el costo','Al presentar una herramienta, contar también la parte que no se ve.'],
+ ['Hablar de personas, no de perfiles','Usar casos con personas concretas antes que estadísticas.']
+].map((x,i)=>`<div><i>${i+1}</i><p><b>${x[0]}.</b> <span>${x[1]}</span></p></div>`).join('');
+
+/* barra de lectura */
+const pg=$('prog');
+function prog(){const d=document.documentElement;pg.style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight)*100)+'%'}
+addEventListener('scroll',prog,{passive:true});prog();
+}
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>En voz propia — Código Awicha</title>
+<title>En voz propia · Código Awicha</title>
 <meta name="description" content="Reflexiones personales sobre tecnología, cultura y lo que nos toca.">
 <link rel="icon" type="image/png" href="assets/iso-color.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,10 +21,12 @@ a{color:inherit}
 .topbar b{color:var(--turquesa);font-weight:700}
 nav{border-bottom:1px solid var(--linea);position:sticky;top:0;background:rgba(27,22,38,.92);backdrop-filter:blur(8px);z-index:10}
 nav .in{max-width:1100px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+nav .logo{text-decoration:none}
 nav .logo img{height:54px;width:auto;display:block}
+nav .logo .txt{font-family:'Orbitron',sans-serif;font-weight:900;color:var(--texto);font-size:18px;letter-spacing:.04em}
 .menu{display:flex;gap:24px;list-style:none;font-size:14px;font-weight:500;flex-wrap:wrap}
 .menu a{text-decoration:none;color:var(--muted);transition:color .2s}
-.menu a:hover{color:var(--turquesa)}
+.menu a:hover,.menu a.activo{color:var(--turquesa)}
 .head{padding:60px 0 40px;border-bottom:1px solid var(--linea)}
 .head .cat{font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:.1em;color:var(--morado);font-weight:700}
 .head h1{font-family:'Orbitron',sans-serif;font-size:clamp(30px,5.5vw,48px);font-weight:900;line-height:1.1;margin:18px 0 14px}
@@ -45,37 +47,43 @@ footer p{color:var(--muted);font-size:13px}
 footer .social{display:flex;gap:18px;font-size:14px}
 footer .social a{color:var(--turquesa);text-decoration:none;font-weight:500}
 @media(max-width:900px){.grid-posts{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:620px){.grid-posts{grid-template-columns:1fr}}
+@media(max-width:620px){.grid-posts{grid-template-columns:1fr}.topbar .in span:last-child{display:none}}
 </style>
 </head>
 <body>
 <div class="topbar"><div class="in"><span>awicha@codigo:~$ <b>dos saberes, una mirada</b></span><span>La Paz &middot; Bolivia</span></div></div>
 <nav><div class="in">
-<a href="index.html" class="logo"><img src="assets/logo-blanco.png" alt="C&oacute;digo Awicha"></a>
-<ul class="menu"><li><a href="index.html">Inicio</a></li><li><a href="index.html#secciones">Secciones</a></li><li><a href="index.html#blog">Blog</a></li><li><a href="quien.html">Qui&eacute;n est&aacute; detr&aacute;s</a></li></ul>
+<a href="index.html" class="logo"><img src="assets/logo-blanco.png" alt="C&oacute;digo Awicha" onerror="this.outerHTML='<span class=&quot;txt&quot;>C&Oacute;DIGO AWICHA</span>'"></a>
+<ul class="menu"><li><a href="index.html">Inicio</a></li><li><a href="index.html#secciones">Secciones</a></li><li><a href="herramientas.html">Herramientas</a></li><li><a href="index.html#ultimosvideos">Videos</a></li><li><a href="voz-propia.html" class="activo">Blog</a></li><li><a href="quien.html">Qui&eacute;n est&aacute; detr&aacute;s</a></li></ul>
 </div></nav>
 
 <header class="head"><div class="wrap">
-<span class="cat">01 &mdash; EN VOZ PROPIA</span>
+<span class="cat">01 &middot; EN VOZ PROPIA</span>
 <h1>En voz propia</h1>
 <p class="desc">Reflexiones personales sobre tecnolog&iacute;a, cultura y lo que nos toca.</p>
 </div></header>
 
 <!-- =====================================================
-     ARTÍCULOS — cada uno es un bloque <a class="pcard">
+     ARTÍCULOS: cada uno es un bloque <a class="pcard">
      Ordenados del más nuevo al más viejo (el más nuevo va primero).
      El index.html de la portada lee automáticamente el PRIMER
      artículo de esta lista para mostrarlo en "Último del blog".
 
      PARA AGREGAR UN ARTÍCULO NUEVO:
-     1. Escribí el artículo en su propio archivo .html (como
-        dos-codigos-en-mi-vida.html), con el mismo estilo.
-     2. Copiá un bloque <a class="pcard">...</a> de acá abajo.
-     3. Pegalo como el PRIMERO dentro de <div class="grid-posts">.
-     4. Cambiá el href, la fecha, el título y el resumen.
+     1. Escribe el artículo en su propio archivo .html (como
+        desconexion-moral.html), con el mismo estilo.
+     2. Copia un bloque <a class="pcard">...</a> de aquí abajo.
+     3. Pégalo como el PRIMERO dentro de <div class="grid-posts">.
+     4. Cambia el href, la fecha, el título y el resumen.
      ===================================================== -->
 <section class="gallery"><div class="wrap">
 <div class="grid-posts">
+
+  <a class="pcard" href="desconexion-moral.html">
+    <span class="meta">15 DIC 2026</span>
+    <h3>Desconexi&oacute;n moral en la tecnolog&iacute;a</h3>
+    <p>C&oacute;mo gente decente participa en tecnolog&iacute;as que causan da&ntilde;o sin dejar de sentirse buena. Un mapa interactivo de los ocho mecanismos de Albert Bandura, con casos reales.</p>
+  </a>
 
   <a class="pcard" href="dos-codigos-en-mi-vida.html">
     <span class="meta">01 SEP 2026</span>
@@ -83,7 +91,7 @@ footer .social a{color:var(--turquesa);text-decoration:none;font-weight:500}
     <p>Por qu&eacute; cre&eacute; este espacio, y por qu&eacute; quiero que seas parte. La historia de un soci&oacute;logo que empez&oacute; en inform&aacute;tica y descubri&oacute; que el saber antiguo y el saber nuevo nunca estuvieron separados.</p>
   </a>
 
-  <!-- Próximo artículo: copiar el bloque .pcard de arriba, pegarlo COMO PRIMERO, y cambiar los datos -->
+  <!-- Próximo artículo: copia el bloque .pcard de arriba, pégalo COMO PRIMERO y cambia los datos -->
 
 </div>
 
@@ -91,8 +99,8 @@ footer .social a{color:var(--turquesa);text-decoration:none;font-weight:500}
 </div></section>
 
 <footer><div class="in">
-<div><div class="fLogo"><img src="assets/logo-blanco.png" alt="C&oacute;digo Awicha"></div><p>Detr&aacute;s est&aacute; Camilo Arratia Toledo &middot; La Paz, Bolivia</p></div>
-<div class="social"><a href="https://www.instagram.com/codigoawicha" target="_blank">Instagram</a><a href="https://www.tiktok.com/@codigoawicha" target="_blank">TikTok</a></div>
+<div><div class="fLogo"><img src="assets/logo-blanco.png" alt="C&oacute;digo Awicha" onerror="this.remove()"></div><p>Detr&aacute;s est&aacute; Camilo Arratia Toledo &middot; La Paz, Bolivia</p></div>
+<div class="social"><a href="https://www.instagram.com/codigoawicha" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@codigoawicha" target="_blank" rel="noopener">TikTok</a></div>
 </div></footer>
 </body>
 </html>
