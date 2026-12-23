@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Almanaque Código Awicha 2027</title>
+<meta name="claude:search" content="Almanaque ilustrado 2027 de Código Awicha. Se elige un mes con un clic y la hoja se voltea: trae una ilustración, los días con fechas marcadas, una pregunta con una reflexión breve y un dato curioso de Bolivia o la región con su fuente. Hoja clara de papel sobre fondo violeta oscuro. Calendario de pared, calendario 2027.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Poppins:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--noche:#1B1626;--morado:#C084FC;--turquesa:#2DD4BF;--papel:#FBF8FF;--tinta:#1B1626;--uva:#6D28D9;--verde:#0F766E}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--noche);color:#EDE7F6;font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:Orbitron,Poppins,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--turquesa);outline-offset:2px}
+.w{max-width:1160px;margin:auto;padding-inline:max(16px,3vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding-block:22px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:6px 24px}
+h1{font-size:clamp(26px,4vw,38px);font-weight:800}
+header p{margin:6px 0 0;color:#C9BEDB}
+header a{color:var(--turquesa);text-decoration:none;font-weight:600;padding-block:10px}
+header a:hover{text-decoration:underline}
+nav{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-bottom:26px}
+nav button{font:600 15px Poppins,sans-serif;min-height:44px;border:1px solid #4A3D63;border-radius:8px;background:none;color:#EDE7F6;cursor:pointer;padding:0}
+nav button:hover{border-color:var(--turquesa)}
+nav button[aria-current=true]{background:var(--turquesa);border-color:var(--turquesa);color:var(--noche)}
+@media(max-width:620px){nav{grid-template-columns:repeat(6,minmax(0,1fr))}}
+</style>
+<div class="w">
+<header>
+  <div><h1>Almanaque Código Awicha 2027</h1><p>Te invito a pensar sobre tecnología cada mes y te regalo un dato curioso.</p></div>
+  <a href="https://codigoawicha.org/">codigoawicha.org</a>
+</header>
+<nav id="meses" aria-label="Meses"></nav>
+</div>
+
+<style>
+.pared{perspective:1800px;padding-bottom:18px}
+.hoja{position:relative;background:var(--papel);color:var(--tinta);border-radius:6px 6px 14px 14px;box-shadow:0 5px 0 -1px #DDD2EC,0 10px 0 -3px #BFB0D6,0 28px 50px #0009;transform-origin:top;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"dib cal" "pre pre";padding:34px 26px 26px;gap:24px 30px}
+.hoja::before{content:"";position:absolute;inset:-9px 24px auto;height:26px;background:radial-gradient(circle at 50% 72%,var(--noche) 0 5px,#0000 5.5px),linear-gradient(90deg,#0000 calc(50% - 2px),#A99BC4 0 calc(50% + 2px),#0000 0);background-size:34px 26px,34px 17px;background-repeat:repeat-x}
+.sale{animation:sale .26s ease-in forwards}.entra{animation:entra .34s ease-out}
+@keyframes sale{to{transform:rotateX(72deg);opacity:0}}
+@keyframes entra{from{transform:rotateX(-28deg);opacity:0}}
+figure{grid-area:dib;margin:0;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#EADFF8;position:relative}
+figure img,figure svg{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
+.cal{grid-area:cal;display:flex;flex-direction:column}
+.cab{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+h2{font-size:clamp(25px,3.4vw,38px);font-weight:800;color:var(--uva)}
+.cab button{width:44px;height:44px;border:1px solid #CBBCE2;border-radius:8px;background:none;color:var(--tinta);cursor:pointer;margin-left:6px}
+.cab button:hover:not(:disabled){background:#EADFF8}.cab button:disabled{opacity:.3;cursor:default}
+.dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.dias b{font-weight:600;font-size:14px;color:#5F5372;padding-bottom:4px}
+.dias span{height:36px;display:grid;place-items:center;border-radius:8px;font-weight:500}
+.dias .dom{color:#9D174D}
+.dias .fecha{background:#BFF3EA;color:#0B4F49;font-weight:600}
+.dias .feriado{background:var(--uva);color:#fff;font-weight:600}
+.dias .hoy{box-shadow:0 0 0 2px var(--papel),0 0 0 4px var(--tinta)}
+.fechas{list-style:none;margin:14px 0 0;padding:0;font-size:15px;line-height:1.4}
+.fechas li{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:4px 0;align-items:start}
+.fechas i{font-style:normal;font-weight:600;text-align:center;border-radius:6px;background:#BFF3EA;color:#0B4F49}
+.fechas .feriado i{background:var(--uva);color:#fff}
+.pre{grid-area:pre;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px 30px;border-top:2px dashed #CBBCE2;padding-top:22px;align-items:start}
+#pregunta{font-size:clamp(21px,2.7vw,30px);line-height:1.25;font-weight:600;margin:0;text-wrap:balance}
+#reflexion{margin:12px 0 0;max-width:62ch}
+.curioso{background:#EFE6FA;border-radius:10px;padding:16px 18px}
+h3{font:600 17px/1.2 Orbitron,Poppins,sans-serif;color:var(--uva);margin:0 0 8px}
+#dato{margin:0}.fuente{margin:8px 0 0;font-size:14px;color:#5F5372}.fuente a{color:var(--verde);font-weight:600}
+footer{color:#C9BEDB;font-size:14px;padding-block:22px 36px}
+footer p{margin:0}
+@media(max-width:760px){.hoja{grid-template-columns:minmax(0,1fr);grid-template-areas:"dib" "cal" "pre";padding:28px 16px 20px}.pre{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="w pared">
+  <article class="hoja" id="hoja" aria-live="polite">
+    <figure id="dibujo"></figure>
+    <section class="cal">
+      <div class="cab"><h2 id="nombre">Enero</h2><div>
+        <button id="antes" aria-label="Mes anterior"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2 5 9l7 7"/></svg></button><button id="despues" aria-label="Mes siguiente"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 2 7 7-7 7"/></svg></button></div></div>
+      <div class="dias" id="dias"></div>
+      <ul class="fechas" id="fechas"></ul>
+    </section>
+    <section class="pre">
+      <div><p id="pregunta"></p><p id="reflexion"></p></div>
+      <div class="curioso"><h3>Dato curioso</h3><p id="dato"></p><p class="fuente" id="fuente"></p></div>
+    </section>
+  </article>
+</main>
+<footer class="w"><p>En morado, los feriados nacionales. Algunos pueden moverse por decreto durante el año.</p></footer>
+
+<script>
+/* ============================================================
+   AQUÍ SE EDITA EL ALMANAQUE
+   Cambia los textos entre comillas y guarda. Nada más.
+   fechas: [día, "nombre"]  y si es feriado: [día, "nombre", 1]
+   fuentes: ["nombre de la fuente", "enlace"]
+   Dibujos: carpeta assets/almanaque, con el nombre de "archivo"
+   (01-enero.jpg o 01-enero.png). Aparecen solos al subirlos.
+   ============================================================ */
+const MESES = [
+{ nombre:"Enero", archivo:"01-enero",
+  dibujo:"Ekeko cargado de miniaturas, entre ellas un librito de leyes y un candado",
+  pregunta:"¿Qué miniatura pondrías en tu Ekeko para que cuiden tus datos?",
+  reflexion:"En Alasitas uno pone en miniatura lo que quiere ver en grande. No olvides poner este año una ley que cuide nuestros datos, o leyes que nos permitan sentirnos seguros en los espacios digitales.",
+  dato:"Los recorridos rituales de la Alasita de La Paz son patrimonio cultural inmaterial de la humanidad desde 2017.",
+  fuentes:[["UNESCO","https://ich.unesco.org/es/RL/los-recorridos-rituales-en-la-paz-durante-las-alasitas-01182"]],
+  fechas:[[1,"Año Nuevo",1],[22,"Día del Estado Plurinacional",1],[24,"Alasita"],[28,"Día de la Protección de Datos"]] },
+{ nombre:"Febrero", archivo:"02-febrero",
+  dibujo:"Celular adornado para la ch'alla",
+  pregunta:"¿Hace cuánto tienes tu celular y cuánto más podría durarte?",
+  reflexion:"El martes de ch'alla se agradece por lo que nos ayuda a trabajar, y hoy también puede entrar el celular. Cuidarlo para que dure es respetar lo que salió de la tierra para fabricarlo y ayudar a no generar más basura electrónica.",
+  dato:"Cerca de la mitad del estaño del mundo se usa para soldar aparatos electrónicos. En 2022, Bolivia puso el 6% de la producción mundial.",
+  fuentes:[["Agencia Nacional de Minería de Brasil","https://www.gov.br/anm/en/brazilian-mineral-summary-2026/tin.pdf"],["USGS","https://pubs.usgs.gov/myb/vol1/2022/myb1-2022-tin.pdf"]],
+  fechas:[[8,"Lunes de Carnaval",1],[9,"Martes de ch'alla y Día de Internet Segura",1],[21,"Día de la Lengua Materna"]] },
+{ nombre:"Marzo", archivo:"03-marzo",
+  dibujo:"Una médica de los años 1920 junto a una awicha con hierbas medicinales",
+  pregunta:"Si le pides a la IA que dibuje a alguien que cura, ¿te dibuja una mujer?",
+  reflexion:"La IA aprende de lo que otros escribieron y dibujaron antes. No nos olvidemos de que la IA no es neutral y de que debemos cuestionar lo que nos genera desde nuestro propio conocimiento, sobre todo en temas de género.",
+  dato:"La potosina Amelia Chopitea se tituló en 1926 y fue la primera médica de Bolivia.",
+  fuentes:[["Correo del Sur","https://correodelsur.com/ecos/20221009/mujeres-divinas.html"]],
+  fechas:[[8,"Día Internacional de la Mujer"],[26,"Viernes Santo",1]] },
+{ nombre:"Abril", archivo:"04-abril",
+  dibujo:"Una niña le cuenta un secreto a un robot pequeño, protegidos por un aguayo",
+  pregunta:"Si una niña le cuenta un secreto a una IA, ¿quién debería cuidarlo?",
+  reflexion:"Los niños y las niñas pueden hablarle a un aparato con la misma confianza que a sus amigos y amigas. Debemos enseñar a cuidar esto no solo a ellos y ellas, sino también a la familia y a quienes les toca crear las herramientas.",
+  dato:"En noviembre de 2026, México, Brasil, Costa Rica, Honduras y decenas de países más firmaron «Los Niños Primero», un acuerdo que pide proteger la privacidad de la niñez frente a la IA.",
+  fuentes:[["DPL News","https://dplnews.com/america-latina-acuerdo-proteger-ninas-ninos/"]],
+  fechas:[[12,"Día de la Niña y el Niño en Bolivia"],[22,"Día de las Niñas en las TIC"]] },
+{ nombre:"Mayo", archivo:"05-mayo",
+  dibujo:"Una madre y su hijo se ríen mirando juntos un celular en el patio",
+  pregunta:"¿Cuándo fue la última vez que ayudaste a tu mamá con el celular sin renegar?",
+  reflexion:"Ella te enseñó a amarrarte los zapatos y seguro te lo explicó más de una vez. Siéntate un rato a revisar sus cuentas con ella y tenle la misma paciencia: la brecha digital generacional es una realidad.",
+  dato:"El Día de la Madre recuerda a las cochabambinas que pelearon el 27 de mayo de 1812. Una ley de 1927 mandó rendirles homenaje a las madres en las escuelas.",
+  fuentes:[["Ley de 8 de noviembre de 1927","https://www.lexivox.org/norms/BO-L-19271108-4.xhtml"],["Ministerio de Trabajo","https://www.mintrabajo.gob.bo/wp-content/uploads/2022/05/Comunicado-017-2022.pdf"]],
+  fechas:[[1,"Día del Trabajo",1],[17,"Día de Internet"],[27,"Día de la Madre y Corpus Christi",1]] },
+{ nombre:"Junio", archivo:"06-junio",
+  dibujo:"Personas del altiplano y de tierras bajas reciben el mismo sol",
+  pregunta:"La IA calcula con lo que ya pasó. ¿Qué quieres que este año sea distinto?",
+  reflexion:"La IA busca en el pasado lo que se repite y con eso calcula lo que viene. Lo mismo pasa con el 21 de junio, cuando vuelve el sol y cada quien decide qué empieza de nuevo y qué deja atrás.",
+  dato:"El 21 de junio tiene más de un nombre: Willkakuti en los Andes y Yasitata Guasú en tierras bajas. Es feriado nacional desde 2009.",
+  fuentes:[["Decreto Supremo 173","https://www.lexivox.org/norms/BO-DS-N173.html"]],
+  fechas:[[5,"Día del Medio Ambiente"],[21,"Año Nuevo Andino Amazónico Chaqueño",1]] },
+{ nombre:"Julio", archivo:"07-julio",
+  dibujo:"Dos amigos se ríen en un puesto de api",
+  pregunta:"¿Qué le cuentas a tu mejor amigo que no le contarías a una IA?",
+  reflexion:"Un chat te contesta a cualquier hora y puedes sentir que te ayuda. Pero a un amigo lo conoces hace años, se da cuenta cuando andas mal y te cuida lo que le contaste. No olvidemos esos lazos humanos.",
+  dato:"El Día de la Amistad en Bolivia lo propuso en los años 90 una empresa que vendía tarjetas.",
+  fuentes:[["Correo del Sur","https://correodelsur.com/opinion/20210723/el-dia-de-la-amistad.html"]],
+  fechas:[[23,"Día de la Amistad en Bolivia"]] },
+{ nombre:"Agosto", archivo:"08-agosto",
+  dibujo:"Un telar cuyos hilos se vuelven globos de diálogo",
+  pregunta:"¿En qué idioma te gustaría que te conteste la IA?",
+  reflexion:"Cuando la tecnología habla pocos idiomas, los demás tenemos que acomodarnos a ella. Aprendamos a crear contenido en nuestros idiomas como forma de resistencia y de compartir lo que somos en el mundo digital.",
+  dato:"En los años 80, el boliviano Iván Guzmán de Rojas ya mostraba un traductor automático que usaba el aymara como puente entre idiomas.",
+  fuentes:[["Observatorio de la Diversidad Lingüística y Cultural en Internet","https://www.obdilci.org/blog/ivan-guzman-de-rojas-and-the-aymara-language/"]],
+  fechas:[[1,"Mes de la Pachamama"],[6,"Día de la Independencia",1],[9,"Día de los Pueblos Indígenas"]] },
+{ nombre:"Septiembre", archivo:"09-septiembre",
+  dibujo:"Una estudiante descansa sobre sus cuadernos mientras entra la primavera",
+  pregunta:"¿Qué parte de tus tareas nunca le dejarías a la IA?",
+  reflexion:"Está bien pedirle que te explique un tema que no entiendes. Pero no olvides que quien crea conocimiento eres tú. Anímate a buscar la información por tus propios medios antes de buscar una respuesta automatizada.",
+  dato:"En la Universidad Técnica de Oruro les preguntaron a 35 estudiantes de Comunicación si usaban IA en sus trabajos. Ni uno marcó «nunca».",
+  fuentes:[["Revista Horizonte Académico, 2026","https://horizonteacademico.org/index.php/horizonte/article/view/574"]],
+  fechas:[[21,"Día del Estudiante"],[28,"Día del Acceso a la Información"]] },
+{ nombre:"Octubre", archivo:"10-octubre",
+  dibujo:"Una escritora del siglo XIX cuya sombra escribe en un celular",
+  pregunta:"¿Alguna vez usaste otro nombre en internet? ¿Por qué?",
+  reflexion:"Hay quien usa otro nombre para opinar tranquilo, para jugar o para que no lo molesten. También es una forma de cuidar tu privacidad, siempre que no sea para hacerle daño a nadie.",
+  dato:"Adela Zamudio firmaba sus poemas como «Soledad». Nació un 11 de octubre, y por ella ese es el Día de la Mujer Boliviana.",
+  fuentes:[["Los Tiempos","https://www.lostiempos.com/node/121904"]],
+  fechas:[[11,"Día de la Mujer Boliviana"]] },
+{ nombre:"Noviembre", archivo:"11-noviembre",
+  dibujo:"Mesa de Todos Santos con un celular entre los retratos",
+  pregunta:"¿Quién quisieras que se quede con tus fotos y tus cuentas?",
+  reflexion:"En la mesa de Todos Santos ponemos las fotos de quienes ya no están. Muchas de las que tomamos ahora viven solo en un celular con clave, así que conviene pensar en familia quién guarda estos recuerdos digitales.",
+  dato:"En La Paz, además de t'antawawas, hay t'antachachas para los hombres y t'antamamas para las mujeres.",
+  fuentes:[["eju.tv","https://eju.tv/?p=49596"]],
+  fechas:[[1,"Todos Santos"],[2,"Día de los Difuntos",1],[25,"Día contra la Violencia hacia las Mujeres"]] },
+{ nombre:"Diciembre", archivo:"12-diciembre",
+  dibujo:"Una familia mira pasar un satélite, con doce uvas en la mesa",
+  pregunta:"¿Qué debería hacer la tecnología por tu comunidad en 2028?",
+  reflexion:"Con las doce uvas se pide un deseo por cada mes. Guarda una para tu barrio o tu comunidad: puede ser mejor internet, pero también mejorar nuestros derechos en internet o romper las brechas de forma integral en el mundo digital.",
+  dato:"El Túpac Katari, primer satélite de Bolivia, salió al espacio el 20 de diciembre de 2013. Este mes cumple 14 años.",
+  fuentes:[["ONU-SPIDER","https://un-spider.org/news-and-events/news/bolivia-celebrates-launch-first-satellite"]],
+  fechas:[[10,"Día de los Derechos Humanos"],[20,"Aniversario del satélite Túpac Katari"],[25,"Navidad",1]] }
+];
+/* ================= HASTA AQUÍ SE EDITA ================= */
+{
+const ANIO=2027, $=i=>document.getElementById(i);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const slug=m=>m.archivo.slice(3), hoy=new Date();
+let act=-1, turno=0;
+
+// tejido que se vuelve circuito, mientras llega el dibujo
+function tejido(n){
+  let s='';const c=['#6D28D9','#0F9F8E','#C084FC','#DB6B8F'];
+  for(let f=0;f<5;f++)for(let k=0;k<7;k++){
+    const x=k*66+(f%2?33:0)+2,y=f*66+18,a=c[(f+k+n)%4],b=c[(f+n+2)%4];
+    s+=`<path d="M${x} ${y-24}l24 24-24 24-24-24z" fill="none" stroke="${a}" stroke-width="5"/><path d="M${x} ${y-10}l10 10-10 10-10-10z" fill="${b}"/>`;
+    if((k*3+f+n)%4===0)s+=`<path d="M${x+24} ${y}h18v33h16" fill="none" stroke="${a}" stroke-width="3"/><circle cx="${x+60}" cy="${y+33}" r="5" fill="#EADFF8" stroke="${a}" stroke-width="3"/>`;
+  }
+  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#EADFF8"/>${s}</svg>`;
+}
+function dibujar(m,i){
+  const f=$('dibujo');f.innerHTML=tejido(i);
+  const ext=['jpg','png','jpeg','webp'];let k=0;const im=new Image();
+  im.alt=m.dibujo;
+  im.onload=()=>{if(act===i)f.replaceChildren(im)};
+  im.onerror=()=>{if(++k<ext.length)im.src=`assets/almanaque/${m.archivo}.${ext[k]}`};
+  im.src=`assets/almanaque/${m.archivo}.jpg`;
+}
+function pintar(i){
+  const m=MESES[i];act=i;
+  $('nombre').textContent=m.nombre;$('pregunta').textContent=m.pregunta;$('reflexion').textContent=m.reflexion;$('dato').textContent=m.dato;
+  const fu=$('fuente');fu.replaceChildren(m.fuentes.length>1?'Fuentes: ':'Fuente: ');
+  m.fuentes.forEach(([t,u],k)=>{if(k)fu.append(' y ');const a=el('a','',t);a.href=u;a.target='_blank';a.rel='noopener';fu.append(a)});
+  const d=$('dias');d.replaceChildren(...['Lu','Ma','Mi','Ju','Vi','Sá','Do'].map(x=>el('b','',x)));
+  const ini=(new Date(ANIO,i,1).getDay()+6)%7,tot=new Date(ANIO,i+1,0).getDate();
+  for(let k=0;k<ini;k++)d.append(el('span'));
+  for(let n=1;n<=tot;n++){
+    const fe=m.fechas.find(x=>x[0]===n),s=el('span',(ini+n)%7===0?'dom':'',n);
+    if(fe){s.classList.add(fe[2]?'feriado':'fecha');s.title=fe[1]}
+    if(hoy.getFullYear()===ANIO&&hoy.getMonth()===i&&hoy.getDate()===n)s.classList.add('hoy');
+    d.append(s);
+  }
+  $('fechas').replaceChildren(...m.fechas.map(([n,t,f])=>{const l=el('li',f?'feriado':'');l.append(el('i','',n),el('span','',t));return l}));
+  [...$('meses').children].forEach((b,k)=>b.setAttribute('aria-current',k===i));
+  $('antes').disabled=i===0;$('despues').disabled=i===11;
+  dibujar(m,i);
+  if(MESES[i+1])new Image().src=`assets/almanaque/${MESES[i+1].archivo}.jpg`;
+}
+function ir(i){
+  if(i<0||i>11||i===act)return;
+  const h=$('hoja'),t=++turno;
+  history.replaceState(null,'','#'+slug(MESES[i]));
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){pintar(i);return}
+  h.classList.remove('entra');h.classList.add('sale');
+  setTimeout(()=>{if(t!==turno)return;pintar(i);h.classList.remove('sale');h.classList.add('entra')},260);
+}
+MESES.forEach((m,i)=>{const b=el('button','',m.nombre.slice(0,3));b.setAttribute('aria-label',m.nombre);b.onclick=()=>ir(i);$('meses').append(b)});
+$('antes').onclick=()=>ir(act-1);$('despues').onclick=()=>ir(act+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')ir(act-1);if(e.key==='ArrowRight')ir(act+1)});
+const deHash=()=>MESES.findIndex(m=>'#'+slug(m)===location.hash);
+addEventListener('hashchange',()=>{const i=deHash();if(i>=0)ir(i)});
+const h0=deHash();
+pintar(h0>=0?h0:hoy.getFullYear()===ANIO?hoy.getMonth():hoy.getFullYear()>ANIO?11:0);
+}
+</script>
+</body>
+</html>
