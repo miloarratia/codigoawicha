@@ -103,6 +103,18 @@ footer p{color:var(--muted);font-size:13px}
 footer .social{display:flex;gap:18px;font-size:14px}
 footer .social a{color:var(--turquesa);text-decoration:none;font-weight:500}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.post{grid-template-columns:1fr;gap:10px}.hero{padding:52px 0 44px}}
+/* ALMANAQUE: hojita del mes en la portada */
+.alm{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center;position:relative;margin-top:28px;max-width:620px;background:#fbf8ff;color:var(--tinta);border-radius:10px;padding:8px;text-decoration:none;box-shadow:0 4px 0 -1px #bfb0d6;transition:transform .18s}
+.alm:hover{transform:translateY(-3px)}
+.alm:focus-visible{outline:3px solid var(--turquesa);outline-offset:3px}
+.alm img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block}
+.alm small{display:block;font-size:13px;font-weight:600;color:#6d28d9}
+.alm span{display:block;font-size:14px;line-height:1.35;font-weight:500;margin-top:2px}
+@media(min-width:900px){
+.alm{position:absolute;right:24px;top:164px;width:250px;margin:0;grid-template-columns:minmax(0,1fr);gap:10px;padding:20px 12px 14px}
+.alm img{aspect-ratio:4/3}.alm small{font-size:14px}.alm span{font-size:15px}
+.alm::before{content:"";position:absolute;inset:-7px 14px auto;height:20px;background:radial-gradient(circle at 50% 72%,var(--tinta) 0 4px,transparent 4.5px),linear-gradient(90deg,transparent calc(50% - 1.5px),#a99bc4 0 calc(50% + 1.5px),transparent 0);background-size:28px 20px,28px 13px;background-repeat:repeat-x}
+}
 </style>
 </head>
 <body>
@@ -119,7 +131,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <p class="eyebrow">// TECNOLOG&Iacute;A E IA DESDE EL SABER POPULAR</p>
 <div class="heroLogo"><img src="assets/logo-color.png" alt="C&oacute;digo Awicha — Dos saberes, una mirada"></div>
 <p class="intro">Donde lo antiguo y lo sabio conversa con lo digital. Pensamos la inteligencia artificial y la tecnolog&iacute;a desde lo nuestro. <b>Miramos el futuro sin olvidar de d&oacute;nde venimos.</b></p>
+<!-- ALMANAQUE: cambia solo cada mes. Toma el dibujo y la pregunta de almanaque-2027.html -->
+<a class="alm" id="alm" href="almanaque-2027.html"><img src="assets/almanaque/01-enero.jpg" alt=""><div><small>Almanaque 2027: enero</small><span>&iquest;Qu&eacute; miniatura pondr&iacute;as en tu Ekeko para que cuiden tus datos?</span></div></a>
 </div></header>
+<script>
+fetch('almanaque-2027.html')
+  .then(function(r){ if(!r.ok) throw 0; return r.text(); })
+  .then(function(html){
+    var re = /nombre:"([^"]+)",\s*archivo:"([^"]+)"[\s\S]*?pregunta:"([^"]+)"/g, meses = [], m;
+    while ((m = re.exec(html))) meses.push(m);
+    var hoy = new Date(), a = hoy.getFullYear();
+    var mes = meses[a < 2027 ? 0 : a > 2027 ? 11 : hoy.getMonth()];
+    if (!mes) return;
+    var c = document.getElementById('alm'), img = c.querySelector('img');
+    img.onerror = function(){ img.onerror = null; img.src = 'assets/almanaque/' + mes[2] + '.png'; };
+    img.src = 'assets/almanaque/' + mes[2] + '.jpg';
+    c.querySelector('small').textContent = 'Almanaque 2027: ' + mes[1].toLowerCase();
+    c.querySelector('span').textContent = mes[3];
+  })
+  .catch(function(){});
+</script>
 <section class="secs" id="secciones"><div class="wrap"><p class="kick">// LO QUE VAS A ENCONTRAR</p>
 <div class="grid">
 <a class="card c1" href="voz-propia.html"><span class="n">01 &mdash; Lo que pienso </span><h3>En voz propia</h3><p>Reflexiones personales sobre tecnolog&iacute;a, cultura y lo que nos toca.</p></a>
