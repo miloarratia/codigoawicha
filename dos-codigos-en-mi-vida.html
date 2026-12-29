@@ -3,101 +3,247 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dos códigos en mi vida — Código Awicha</title>
-<meta name="description" content="La historia detrás de Código Awicha: un sociólogo que empezó en informática, y por qué el saber antiguo y el saber nuevo nunca fueron dos mundos separados.">
+<title>Dos códigos en mi vida · Código Awicha</title>
+<meta name="description" content="Por qué creé Código Awicha: la historia de un sociólogo que empezó en informática y descubrió que el saber antiguo y el saber nuevo nunca estuvieron separados.">
 <link rel="icon" type="image/png" href="assets/iso-color.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--morado:#c084fc;--morado-hondo:#9d5be0;--turquesa:#2dd4bf;--tinta:#1b1626;--tinta-soft:#241d33;--texto:#f2edfb;--muted:#a99cc4;--linea:#3a2f52}
-*{margin:0;padding:0;box-sizing:border-box}
+/* =========================================================
+   CÓDIGO AWICHA · ARTÍCULO EN VERSIÓN CLARA
+   Menú y pie oscuros (identidad del sitio); el texto se lee
+   sobre papel claro con franjas que alternan lila y turquesa.
+   ========================================================= */
+:root{
+ --morado:#c084fc;--morado-hondo:#9d5be0;--morado-tinta:#6d28d9;--lila:#e4d2ff;
+ --turquesa:#2dd4bf;--turquesa-tinta:#0f766e;
+ --tinta:#1b1626;--noche:#140f1e;--linea-osc:#3a2f52;--muted-osc:#a99cc4;
+ --papel:#fffdf9;--papel-lila:#f6f0ff;--papel-turq:#ebf8f5;--texto:#2a2238;--suave:#5f5574;--linea:#e6ddf3}
+*{margin:0;padding:0;box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{background:var(--tinta);color:var(--texto);font-family:'Poppins',system-ui,sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased}
-.wrap{max-width:700px;margin:0 auto;padding:0 24px}
-a{color:inherit}
-.topbar{background:#140f1e;border-bottom:1px solid var(--linea);font-family:'Orbitron',sans-serif;font-size:12px;letter-spacing:.06em;color:var(--muted);padding:11px 0}
+body{background:var(--papel);color:var(--texto);font-family:'Poppins',system-ui,sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--turquesa-tinta)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--turquesa);outline-offset:2px}
+
+/* Motivos andinos */
+.aguayo{height:12px;background:linear-gradient(to bottom,var(--morado-hondo) 0 2px,transparent 2px 3px,var(--turquesa) 3px 5px,transparent 5px 6px,var(--morado) 6px 8px,transparent 8px 9px,var(--turquesa-tinta) 9px 10px,transparent 10px 11px,var(--lila) 11px 12px)}
+.escalonado{height:14px;background-repeat:repeat-x;background-size:28px 14px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M0 14V10H4V6H8V2H10V0H18V2H20V6H24V10H28V14Z' fill='%23c084fc' fill-opacity='.55'/%3E%3Crect x='12' y='8' width='4' height='6' fill='%232dd4bf'/%3E%3C/svg%3E")}
+
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--morado),var(--turquesa));z-index:30}
+
+/* Topbar, menú y pie (iguales en todo el sitio) */
+.topbar{background:var(--noche);border-bottom:1px solid var(--linea-osc);font-family:'Orbitron',sans-serif;font-size:12px;letter-spacing:.06em;color:var(--muted-osc);padding:11px 0}
 .topbar .in{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .topbar b{color:var(--turquesa);font-weight:700}
-nav{border-bottom:1px solid var(--linea);position:sticky;top:0;background:rgba(27,22,38,.92);backdrop-filter:blur(8px);z-index:10}
+nav{border-bottom:1px solid var(--linea-osc);position:sticky;top:0;background:rgba(27,22,38,.94);backdrop-filter:blur(8px);z-index:20}
 nav .in{max-width:1100px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+nav .logo{text-decoration:none}
 nav .logo img{height:54px;width:auto;display:block}
+nav .logo .txt{font-family:'Orbitron',sans-serif;font-weight:900;color:#f2edfb;font-size:18px;letter-spacing:.04em}
 .menu{display:flex;gap:24px;list-style:none;font-size:14px;font-weight:500;flex-wrap:wrap}
-.menu a{text-decoration:none;color:var(--muted);transition:color .2s}
-.menu a:hover{color:var(--turquesa)}
-.arthead{padding:66px 0 34px;border-bottom:1px solid var(--linea)}
-.arthead .cat{font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:.1em;color:var(--turquesa);font-weight:700}
-.arthead h1{font-family:'Orbitron',sans-serif;font-size:clamp(30px,5.5vw,48px);font-weight:900;line-height:1.08;margin:20px 0 20px}
-.arthead .meta{font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:.06em;color:var(--muted)}
-article{padding:46px 0 10px;font-size:18px}
-article p{margin-bottom:26px;color:#e7ddf6}
-article p:first-child::first-letter{font-family:'Orbitron',sans-serif;font-size:58px;font-weight:900;color:var(--morado);float:left;line-height:.8;margin:6px 14px 0 0}
-article strong{color:#fff;font-weight:600}
-.cierre{margin-top:38px;padding-top:26px;border-top:1px solid var(--linea);font-family:'Orbitron',sans-serif;color:var(--morado);letter-spacing:.06em;font-size:15px;line-height:1.7}
-.cierre span{color:var(--turquesa)}
-.backhome{display:inline-block;margin:38px 0 64px;font-family:'Orbitron',sans-serif;font-size:12px;letter-spacing:.06em;color:var(--turquesa);text-decoration:none;border:1px solid var(--turquesa);padding:12px 20px;border-radius:24px}
-.backhome:hover{background:var(--turquesa);color:var(--tinta)}
-footer{background:#140f1e;border-top:1px solid var(--linea);padding:44px 0}
+.menu a{text-decoration:none;color:var(--muted-osc);transition:color .2s}
+.menu a:hover,.menu a.activo{color:var(--turquesa)}
+footer{background:var(--noche);color:#f2edfb;border-top:1px solid var(--linea-osc);padding:44px 0}
 footer .in{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
 footer .fLogo img{height:74px;width:auto;margin-bottom:10px}
-footer p{color:var(--muted);font-size:13px}
+footer p{color:var(--muted-osc);font-size:13px}
 footer .social{display:flex;gap:18px;font-size:14px}
 footer .social a{color:var(--turquesa);text-decoration:none;font-weight:500}
-@media(max-width:760px){.arthead{padding:46px 0 26px}article{font-size:17px}}
+@media(max-width:600px){.topbar .in span:last-child{display:none}}
+
+/* ---------- Portada del artículo (hoja sobre fondo oscuro) ---------- */
+.escena{background:radial-gradient(ellipse at 80% 0%,rgba(192,132,252,.25),transparent 55%),radial-gradient(ellipse at 0% 100%,rgba(45,212,191,.16),transparent 50%),var(--tinta);padding:48px 20px 56px}
+.libro{position:relative;max-width:860px;margin:0 auto;perspective:2200px}
+.hoja{position:relative;background:var(--papel);border-radius:6px 16px 16px 6px;padding:clamp(28px,5vw,56px);box-shadow:0 30px 60px rgba(0,0,0,.45),inset 14px 0 18px -14px rgba(27,22,38,.35)}
+.hoja .kick{font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:.14em;color:var(--morado-tinta);font-weight:700;text-decoration:none}
+.hoja h1{font-family:'Orbitron',sans-serif;font-size:clamp(28px,5vw,48px);font-weight:900;line-height:1.1;color:var(--tinta);margin:16px 0 16px}
+.hoja h1 span{color:var(--morado-tinta)}
+.hoja .sub{font-family:'Orbitron',sans-serif;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--turquesa-tinta);font-weight:700;margin:-6px 0 14px}
+.hoja .lede{font-size:clamp(17px,2vw,20px);color:var(--suave);max-width:600px;line-height:1.6}
+.hoja .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:.08em;color:var(--suave)}
+.hoja .meta b{color:var(--turquesa-tinta)}
+.capitulos{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;padding-top:22px;border-top:1px dashed var(--linea)}
+.capitulos a{font-size:13px;font-weight:500;text-decoration:none;color:var(--tinta);background:var(--papel-lila);border:1px solid var(--linea);border-radius:20px;padding:6px 14px;transition:background .2s}
+.capitulos a:hover{background:var(--lila)}
+.idioma{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:13px;color:var(--suave)}
+.idioma a{font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:.08em;font-weight:700;text-decoration:none;color:var(--tinta);border:1px solid var(--tinta);border-radius:20px;padding:6px 14px}
+.idioma a:hover{background:var(--tinta);color:#fff}
+
+
+/* ---------- Franjas de lectura (alternan colores) ---------- */
+.banda{padding:64px 20px}
+.banda.papel{background:var(--papel)}
+.banda.lila{background:var(--papel-lila)}
+.banda.turq{background:var(--papel-turq)}
+.banda.oscura{background:var(--tinta);color:#f2edfb}
+.texto{max-width:700px;margin:0 auto}
+.texto section{scroll-margin-top:110px}
+.num{display:flex;align-items:center;gap:12px;font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:.16em;color:var(--turquesa-tinta);font-weight:700;margin-bottom:10px}
+.num svg{width:18px;height:18px;flex:none}.num svg path{fill:var(--morado-hondo)}
+.texto h2{font-family:'Orbitron',sans-serif;font-size:clamp(24px,3.4vw,32px);font-weight:700;line-height:1.2;color:var(--tinta);margin-bottom:22px}
+.banda.oscura .texto h2{color:#fff}
+.texto p{font-size:18px;margin-bottom:20px}
+.texto p.entrada{font-size:20px;line-height:1.7}
+.texto p.entrada::first-letter{font-family:'Orbitron',sans-serif;font-weight:900;font-size:3.2em;float:left;line-height:.9;margin:8px 12px 0 0;color:var(--morado-tinta)}
+.texto h3{font-family:'Orbitron',sans-serif;font-size:15px;letter-spacing:.04em;color:var(--morado-tinta);margin:34px 0 8px}
+strong{color:var(--morado-tinta);font-weight:600}
+mark{background:linear-gradient(transparent 55%,rgba(45,212,191,.38) 55%);color:inherit;padding:0 2px}
+.banda.oscura strong{color:var(--morado)}
+.banda.oscura mark{background:linear-gradient(transparent 55%,rgba(45,212,191,.35) 55%)}
+.separa{max-width:700px;margin:0 auto}
+
+/* Bloques */
+.awicha{position:relative;margin:34px 0;padding:24px 24px 22px 30px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 6px 24px rgba(109,40,217,.08)}
+.awicha::before{content:'';position:absolute;left:0;top:0;bottom:0;width:8px;background:linear-gradient(to right,var(--morado-hondo) 0 2px,var(--turquesa) 2px 4px,var(--morado) 4px 6px,var(--lila) 6px 8px)}
+.awicha small{font-family:'Orbitron',sans-serif;font-size:10px;letter-spacing:.14em;color:var(--morado-tinta);font-weight:700}
+.awicha blockquote{font-size:22px;line-height:1.45;font-weight:600;color:var(--tinta);margin:6px 0 4px}
+.awicha cite{font-style:normal;font-size:15px;color:var(--suave)}
+.dato{margin:34px 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;background:#fff;border:2px solid var(--turquesa);border-radius:14px;padding:22px}
+.dato .cifra{font-family:'Orbitron',sans-serif;font-weight:900;font-size:clamp(38px,6vw,54px);color:var(--turquesa-tinta);line-height:1}
+.dato p{margin:0!important;font-size:16px!important}
+.dato .fuente{display:inline-block;margin-top:8px;font-size:12px;color:var(--suave);text-decoration:none;border:1px solid var(--linea);border-radius:20px;padding:2px 10px}
+@media(max-width:520px){.dato{grid-template-columns:minmax(0,1fr)}}
+.terminal{margin:34px 0;background:var(--noche);border-radius:12px;overflow:hidden;font-family:'JetBrains Mono',ui-monospace,monospace;box-shadow:0 10px 30px rgba(27,22,38,.25)}
+.terminal .barra{display:flex;gap:7px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--linea-osc);font-size:12px;color:var(--muted-osc)}
+.terminal .barra i{width:10px;height:10px;border-radius:50%;background:var(--linea-osc)}
+.terminal .barra i:nth-child(1){background:var(--morado)}.terminal .barra i:nth-child(2){background:var(--turquesa)}
+.terminal .barra span{margin-left:8px}
+.terminal pre{padding:18px;font-size:15px;line-height:1.7;white-space:pre-wrap;color:#f2edfb}
+.terminal .pr{color:var(--turquesa)}.terminal .re{color:var(--morado)}
+.cur{display:inline-block;width:9px;height:1.05em;background:var(--turquesa);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* Cierre editorial */
+.editorial{max-width:760px;margin:0 auto;text-align:center}
+.editorial .sello{width:64px;height:64px;margin:0 auto 16px;display:block}
+.editorial .sello path{fill:var(--turquesa)}.editorial .sello circle{fill:var(--tinta)}
+.editorial small{font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:.16em;color:var(--turquesa);font-weight:700}
+.editorial h2{font-family:'Orbitron',sans-serif;font-size:clamp(24px,3.4vw,32px);margin:10px 0 18px;color:#fff;line-height:1.2}
+.editorial p{font-size:18px;color:#e6defa;margin-bottom:18px}
+.editorial .firma{font-family:'Orbitron',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--turquesa);margin:0 0 22px}
+.editorial .q{font-family:'Orbitron',sans-serif;font-size:clamp(18px,2.4vw,22px);color:#fff;font-weight:700;margin:26px 0 18px}
+.acciones{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--turquesa);background:transparent;color:var(--turquesa);border-radius:24px;padding:10px 18px;font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:.06em;min-height:44px;text-decoration:none;transition:background .2s,color .2s}
+.btn:hover{background:var(--turquesa);color:var(--tinta)}
+.btn.claro{border-color:var(--tinta);color:var(--tinta)}.btn.claro:hover{background:var(--tinta);color:#fff}
+
+/* Fuentes */
+.fuentes h2{font-size:20px!important}
+.fuentes ol{padding-left:20px;font-size:14px;color:var(--suave);line-height:1.6}
+.fuentes li{margin-bottom:10px}
+
+.js .aparece{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.js .aparece.visto{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .aparece{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('js')</script>
+<div id="prog" aria-hidden="true"></div>
+
 <div class="topbar"><div class="in"><span>awicha@codigo:~$ <b>dos saberes, una mirada</b></span><span>La Paz &middot; Bolivia</span></div></div>
 <nav><div class="in">
-<a href="index.html" class="logo"><img src="assets/logo-blanco.png" alt="C&oacute;digo Awicha"></a>
-<ul class="menu"><li><a href="index.html">Inicio</a></li><li><a href="index.html#secciones">Secciones</a></li><li><a href="index.html#blog">Blog</a></li></ul>
+<a href="index.html" class="logo"><img src="assets/logo-blanco.png" alt="Código Awicha" onerror="this.outerHTML='<span class=&quot;txt&quot;>CÓDIGO AWICHA</span>'"></a>
+<ul class="menu"><li><a href="index.html">Inicio</a></li><li><a href="index.html#secciones">Secciones</a></li><li><a href="herramientas.html">Herramientas</a></li><li><a href="index.html#ultimosvideos">Videos</a></li><li><a href="voz-propia.html" class="activo">Blog</a></li><li><a href="quien.html">Quién está detrás</a></li></ul>
 </div></nav>
 
-<header class="arthead"><div class="wrap">
-<span class="cat">BIENVENIDA</span>
-<h1>Dos c&oacute;digos en mi vida</h1>
-<p class="meta">Por Camilo Arratia Toledo &middot; La Paz, Bolivia</p>
-</div></header>
+<!-- ============ PORTADA DEL ARTÍCULO ============ -->
+<!-- ============ PORTADA DEL ARTÍCULO ============ -->
+<header class="escena">
+ <div class="libro">
+  <div class="hoja">
+   <a class="kick" href="voz-propia.html">01 &middot; EN VOZ PROPIA &middot; BIENVENIDA</a>
+   <h1>Dos códigos en mi <span>vida</span></h1>
+   <p class="lede">Por qué creé este espacio, y por qué quiero que seas parte. La historia de un sociólogo que empezó en informática y descubrió que el saber antiguo y el saber nuevo nunca estuvieron separados.</p>
+   <div class="meta"><span>01 SEP 2026</span><span><b>Camilo Arratia Toledo</b></span><span>6 MIN DE LECTURA</span></div>
+   <div class="idioma">Read it in English: <a id="traducir" href="#" target="_blank" rel="noopener">EN</a> <span>(traducción automática)</span></div>
+  </div>
+ </div>
+</header>
+<div class="aguayo" aria-hidden="true"></div>
 
-<article><div class="wrap">
-<p>Toda mi vida estuve cerca de la tecnolog&iacute;a. Cuando en mi casa no sobraba nada, mi pap&aacute; igual buscaba la forma de darme acceso a ella. Recuerdo esas computadoras enormes que ve&iacute;a desde lejos, sin entender muy bien c&oacute;mo funcionaban. Me fascinaban los disquetes apilados y yo trataba de entender qu&eacute; hac&iacute;a mi pap&aacute; con ellos, c&oacute;mo era posible que toda esa informaci&oacute;n estuviera ah&iacute; dentro.</p>
+<main>
 
-<p>Con el tiempo, mucho m&aacute;s r&aacute;pido de lo que parec&iacute;a, todo empez&oacute; a cambiar. Los disquetes desaparecieron y llegaron las famosas flash memory. Recuerdo perfectamente cuando mi pap&aacute; me regal&oacute; una de 128 MB. Hoy parece rid&iacute;culo, pero en ese momento era una maravilla. En mi colegio era casi una celebridad por tenerla. Incluso mi profesor de computaci&oacute;n me pidi&oacute; que le ense&ntilde;ara a usarla. Yo me sent&iacute;a importante. La tecnolog&iacute;a me hac&iacute;a sentir importante.</p>
+<div class="banda papel"><div class="texto">
+<p class="entrada aparece">Toda mi vida estuve cerca de la tecnología. Cuando en mi casa no sobraba nada, mi papá igual buscaba la forma de darme acceso a ella. Recuerdo esas computadoras enormes que veía desde lejos, sin entender muy bien cómo funcionaban. Me fascinaban los disquetes apilados y yo trataba de entender qué hacía mi papá con ellos, cómo era posible que toda esa información estuviera ahí dentro.</p>
+<p class="aparece">Con el tiempo, mucho más rápido de lo que parecía, todo empezó a cambiar. Los disquetes desaparecieron y llegaron las famosas flash memory. Recuerdo perfectamente cuando mi papá me regaló una de <strong>128 MB</strong>. Hoy parece ridículo, pero en ese momento era una maravilla. En mi colegio era casi una celebridad por tenerla. Incluso mi profesor de computación me pidió que le enseñara a usarla. Yo me sentía importante. <mark>La tecnología me hacía sentir importante.</mark></p>
+</div></div>
+<div class="escalonado" aria-hidden="true"></div>
 
-<p>Pero mientras ese mundo avanzaba a toda velocidad, en mi casa conviv&iacute;amos con otro completamente distinto. Segu&iacute;amos challando. Bail&aacute;bamos. Viaj&aacute;bamos al pueblo, a Santiago de Ojje y Llojpaya, de donde vienen mis abuelos. All&aacute; no importaba cu&aacute;nto almacenamiento ten&iacute;a una flash memory. Hab&iacute;a otras cosas que aprender: comer en apthapi, agradecer a la tierra, encontrarse con la familia, repetir tradiciones, escuchar historias. Eran dos mundos que, para m&iacute;, no parec&iacute;an tener mucho que ver. Y, siendo joven, creo que pensaba que uno era lo moderno y el otro simplemente lo nuestro.</p>
+<div class="banda lila"><div class="texto">
+<p class="aparece">Pero mientras ese mundo avanzaba a toda velocidad, en mi casa convivíamos con otro completamente distinto. Seguíamos challando. Bailábamos. Viajábamos al pueblo, a <strong>Santiago de Ojje y Llojpaya</strong>, de donde vienen mis abuelos. Allá no importaba cuánto almacenamiento tenía una flash memory. Había otras cosas que aprender: comer en apthapi, agradecer a la tierra, encontrarse con la familia, repetir tradiciones, escuchar historias. Eran dos mundos que, para mí, no parecían tener mucho que ver. Y, siendo joven, creo que pensaba que uno era lo moderno y el otro simplemente lo nuestro.</p>
+<p class="aparece">Con los años entendí algo que entonces no podía ver: <mark>mis papás nunca intentaron alejarme de lo que éramos</mark>. Todo lo contrario. Ellos entendieron muy temprano que la tecnología podía abrirme puertas. Cuando no vienes de un lugar con muchos privilegios, muchas veces necesitas herramientas adicionales para poder moverte en determinados espacios. Mi papá hizo enormes esfuerzos para que yo tuviera acceso a tecnología desde muy joven. Tuve mi primera laptop bastante temprano y terminé siendo conocido como el <strong>«chico de la tecnología»</strong>. Hoy agradezco muchísimo a mis papás por haberme dado esas herramientas. Sin saberlo, estaban ayudando a construir una parte importante de mi identidad.</p>
+</div></div>
+<div class="escalonado" aria-hidden="true"></div>
 
-<p>Con los a&ntilde;os entend&iacute; algo que entonces no pod&iacute;a ver: mis pap&aacute;s nunca intentaron alejarme de lo que &eacute;ramos. Todo lo contrario. Ellos entendieron muy temprano que la tecnolog&iacute;a pod&iacute;a abrirme puertas. Cuando no vienes de un lugar con muchos privilegios, muchas veces necesitas herramientas adicionales para poder moverte en determinados espacios. Mi pap&aacute; hizo enormes esfuerzos para que yo tuviera acceso a tecnolog&iacute;a desde muy joven. Tuve mi primera laptop bastante temprano y termin&eacute; siendo conocido como el &ldquo;chico de la tecnolog&iacute;a&rdquo;. Hoy agradezco much&iacute;simo a mis pap&aacute;s por haberme dado esas herramientas. Sin saberlo, estaban ayudando a construir una parte importante de mi identidad.</p>
+<div class="banda papel"><div class="texto">
+<p class="aparece">Como algo natural terminé estudiando <strong>Informática en la UMSA</strong>. Y no me fue nada mal. Era uno de los mejores, sacaba cien en programación y en los laboratorios, y algunos me llamaban prácticamente un prodigio.</p>
+<p class="aparece">Hasta que algo dentro de mí empezó a hacer ruido. Porque siempre había otra parte de mí que estaba ahí: la que quería entender a la gente, encontrarse con el otro, preguntarse por nuestra sociedad, nuestra cultura y nuestras desigualdades. Yo había vivido de cerca los conflictos sociales de <strong>octubre de 2003</strong>, y mientras avanzaba en Informática, empecé a sentir que <mark>las máquinas no eran suficientes para explicar el mundo que me interesaba entender</mark>.</p>
+<p class="aparece">Entonces hice algo que, en ese momento, parecía una locura: <strong>me cambié de Informática a Sociología</strong>. Pasé de ser el chico de la tecnología a convertirme, en mi propia caricatura, en el hippie que habla de lo social. Y durante un tiempo pensé que había dejado atrás todo lo anterior. Incluso me daba cierta tristeza. Sentía que había tirado por la borda todo lo que mis papás habían hecho para abrirme las puertas de ese mundo tecnológico.</p>
+<p class="aparece">Pero no fue así. <mark>Lo digital siempre había sido parte de mi formación, igual que mi herencia aymara y popular.</mark> No tenía que eliminar una cosa para quedarme con la otra. Simplemente todavía no sabía cómo juntarlas.</p>
+</div></div>
+<div class="escalonado" aria-hidden="true"></div>
 
-<p>Como algo natural termin&eacute; estudiando Inform&aacute;tica en la UMSA. Y no me fue nada mal. Era uno de los mejores, sacaba cien en programaci&oacute;n y en los laboratorios, y algunos me llamaban pr&aacute;cticamente un prodigio.</p>
+<div class="banda turq"><div class="texto">
+<p class="aparece">Pasaron los años y, casi sin darme cuenta, mi vida profesional empezó a llevarme justamente hacia ese lugar. La sociología me permitió entender a las personas, las estructuras, la cultura y las desigualdades. La tecnología seguía ahí, acompañándome, pero ahora desde otro lugar. Empecé a trabajar en temas relacionados con tecnología, internet, derechos digitales y, más recientemente, inteligencia artificial. Y un día me di cuenta de que <mark>aquello que durante años había sentido como una contradicción era, en realidad, una intersección</mark>. <strong>A los 35 años soy sociólogo y trabajo en tecnología.</strong> Las dos cosas que alguna vez pensé que estaban separadas terminaron siendo parte de la misma historia.</p>
+<p class="aparece">Quizás también es algo muy de nuestra generación. Los millennials vimos pasar los disquetes, los CD, las flash memory, los celulares, Facebook, los smartphones, las redes sociales y ahora la inteligencia artificial. Vivimos una revolución tecnológica prácticamente en tiempo real. Pero también crecimos escuchando a nuestros abuelos, participando de nuestras tradiciones, viajando al pueblo, comiendo en apthapi y aprendiendo códigos culturales que no estaban escritos en ningún manual.</p>
 
-<p>Hasta que algo dentro de m&iacute; empez&oacute; a hacer ruido. Porque siempre hab&iacute;a otra parte de m&iacute; que estaba ah&iacute;: la que quer&iacute;a entender a la gente, encontrarse con el otro, preguntarse por nuestra sociedad, nuestra cultura y nuestras desigualdades. Yo hab&iacute;a vivido de cerca los conflictos sociales de octubre de 2003, y mientras avanzaba en Inform&aacute;tica, empec&eacute; a sentir que las m&aacute;quinas no eran suficientes para explicar el mundo que me interesaba entender.</p>
+<div class="terminal aparece">
+ <div class="barra"><i></i><i></i><i></i><span>awicha@codigo:~</span></div>
+<pre><span class="pr">$</span> ls vivimos-entre-codigos/
+<span class="re">máquina/</span>   <span class="re">culturales/</span>   <span class="re">familiares/</span>   <span class="re">sociales/</span>
+<span class="pr">$</span> <span class="cur"></span></pre>
+</div>
 
-<p>Entonces hice algo que, en ese momento, parec&iacute;a una locura: me cambi&eacute; de Inform&aacute;tica a Sociolog&iacute;a. Pas&eacute; de ser el chico de la tecnolog&iacute;a a convertirme, en mi propia caricatura, en el hippie que habla de lo social. Y durante un tiempo pens&eacute; que hab&iacute;a dejado atr&aacute;s todo lo anterior. Incluso me daba cierta tristeza. Sent&iacute;a que hab&iacute;a tirado por la borda todo lo que mis pap&aacute;s hab&iacute;an hecho para abrirme las puertas de ese mundo tecnol&oacute;gico.</p>
+<p class="aparece">Vivimos entre códigos. Códigos de máquina, códigos culturales, códigos familiares, códigos sociales. Y durante mucho tiempo pensé que tenía que elegir entre ellos. Hoy creo que justamente ahí está la riqueza, porque <mark>un código, para funcionar, necesita conectarse con otros</mark>. Y eso también es la vida actual: la tecnología ya no está afuera de nuestra cultura. Está metida en cómo trabajamos, aprendemos, nos relacionamos, buscamos oportunidades, hacemos política, cuidamos nuestras comunidades y hasta en cómo preservamos nuestra memoria.</p>
+</div></div>
+<div class="escalonado" aria-hidden="true"></div>
 
-<p>Pero no fue as&iacute;. Lo digital siempre hab&iacute;a sido parte de mi formaci&oacute;n, igual que mi herencia aymara y popular. No ten&iacute;a que eliminar una cosa para quedarme con la otra. Simplemente todav&iacute;a no sab&iacute;a c&oacute;mo juntarlas.</p>
+<div class="banda lila"><div class="texto">
+<p class="aparece">Por eso nace <strong>Código Awicha</strong>. No como un proyecto que quiere explicar la tecnología desde arriba, ni como un intento de volver «tecnológico» lo ancestral. Más bien al revés: quiero hablar de inteligencia artificial y tecnología desde lo nuestro. Desde La Paz, desde Bolivia, desde nuestras familias, nuestras historias y nuestros códigos culturales. Porque la tecnología ya no es ese privilegio que yo veía cuando era niño, cuando una computadora o una flash memory podían hacerte sentir especial frente a los demás. Hoy lo digital es una necesidad. Y si la tecnología está cada vez más presente en nuestras vidas, entonces <mark>también tiene que dialogar con aquello que somos</mark>.</p>
+<p class="aparece">No creo que tengamos que abandonar nuestros saberes para entrar al mundo digital. Creo que podemos llevarlos con nosotros. De hecho, quizás necesitamos más que nunca hacerlo. El saber de mis papás. El de mis abuelos. El que se transmite hablando, el que no necesariamente está escrito en un paper, el que aprendimos viendo, haciendo y compartiendo. Ese saber también tiene algo que decirle a la tecnología. Y la tecnología, a su vez, puede convertirse en una herramienta para abrir oportunidades, aprender, crear y conectarnos.</p>
+</div></div>
 
-<p>Pasaron los a&ntilde;os y, casi sin darme cuenta, mi vida profesional empez&oacute; a llevarme justamente hacia ese lugar. La sociolog&iacute;a me permiti&oacute; entender a las personas, las estructuras, la cultura y las desigualdades. La tecnolog&iacute;a segu&iacute;a ah&iacute;, acompa&ntilde;&aacute;ndome, pero ahora desde otro lugar. Empec&eacute; a trabajar en temas relacionados con tecnolog&iacute;a, internet, derechos digitales y, m&aacute;s recientemente, inteligencia artificial. Y un d&iacute;a me di cuenta de que aquello que durante a&ntilde;os hab&iacute;a sentido como una contradicci&oacute;n era, en realidad, una intersecci&oacute;n. A los 35 a&ntilde;os soy soci&oacute;logo y trabajo en tecnolog&iacute;a. Las dos cosas que alguna vez pens&eacute; que estaban separadas terminaron siendo parte de la misma historia.</p>
+<div class="banda oscura"><div class="editorial aparece">
+ <svg class="sello" viewBox="0 0 140 140" aria-hidden="true"><path d="M55 20H85V35H95V45H105V55H120V85H105V95H95V105H85V120H55V105H45V95H35V85H20V55H35V45H45V35H55Z"/><circle cx="70" cy="70" r="14"/></svg>
+ <small>ESO ES CÓDIGO AWICHA</small>
+ <p>Una invitación a encontrarnos en ese cruce: entre el saber antiguo y el saber nuevo, entre lo popular y lo técnico, entre nuestros códigos y los códigos de las máquinas. A pensar la inteligencia artificial y lo digital desde lo nuestro: con cariño, pero también con criterio. Sin miedo, pero sin ingenuidad.</p>
+ <p class="q">Porque quizás nunca fueron dos mundos. Quizás siempre fueron dos códigos buscando cómo encontrarse.</p>
+ <p class="firma">Código Awicha. Dos saberes, una mirada.</p>
+ <div class="acciones">
+  <button type="button" class="btn" id="copiar">Copiar enlace</button>
+  <a class="btn" id="wsp" href="#" target="_blank" rel="noopener">Compartir por WhatsApp</a>
+  <a class="btn" href="voz-propia.html">&larr; Volver a En voz propia</a>
+ </div>
+</div></div>
+<div class="aguayo" aria-hidden="true"></div>
 
-<p>Quiz&aacute;s tambi&eacute;n es algo muy de nuestra generaci&oacute;n. Los millennials vimos pasar los disquetes, los CD, las flash memory, los celulares, Facebook, los smartphones, las redes sociales y ahora la inteligencia artificial. Vivimos una revoluci&oacute;n tecnol&oacute;gica pr&aacute;cticamente en tiempo real. Pero tambi&eacute;n crecimos escuchando a nuestros abuelos, participando de nuestras tradiciones, viajando al pueblo, comiendo en apthapi y aprendiendo c&oacute;digos culturales que no estaban escritos en ning&uacute;n manual.</p>
-
-<p>Vivimos entre c&oacute;digos. C&oacute;digos de m&aacute;quina, c&oacute;digos culturales, c&oacute;digos familiares, c&oacute;digos sociales. Y durante mucho tiempo pens&eacute; que ten&iacute;a que elegir entre ellos. Hoy creo que justamente ah&iacute; est&aacute; la riqueza, porque un c&oacute;digo, para funcionar, necesita conectarse con otros. Y eso tambi&eacute;n es la vida actual: la tecnolog&iacute;a ya no est&aacute; afuera de nuestra cultura. Est&aacute; metida en c&oacute;mo trabajamos, aprendemos, nos relacionamos, buscamos oportunidades, hacemos pol&iacute;tica, cuidamos nuestras comunidades y hasta en c&oacute;mo preservamos nuestra memoria.</p>
-
-<p>Por eso nace C&oacute;digo Awicha. No como un proyecto que quiere explicar la tecnolog&iacute;a desde arriba, ni como un intento de volver &ldquo;tecnol&oacute;gico&rdquo; lo ancestral. M&aacute;s bien al rev&eacute;s: quiero hablar de inteligencia artificial y tecnolog&iacute;a desde lo nuestro. Desde La Paz, desde Bolivia, desde nuestras familias, nuestras historias y nuestros c&oacute;digos culturales. Porque la tecnolog&iacute;a ya no es ese privilegio que yo ve&iacute;a cuando era ni&ntilde;o, cuando una computadora o una flash memory pod&iacute;an hacerte sentir especial frente a los dem&aacute;s. Hoy lo digital es una necesidad. Y si la tecnolog&iacute;a est&aacute; cada vez m&aacute;s presente en nuestras vidas, entonces tambi&eacute;n tiene que dialogar con aquello que somos.</p>
-
-<p>No creo que tengamos que abandonar nuestros saberes para entrar al mundo digital. Creo que podemos llevarlos con nosotros. De hecho, quiz&aacute;s necesitamos m&aacute;s que nunca hacerlo. El saber de mis pap&aacute;s. El de mis abuelos. El que se transmite hablando, el que no necesariamente est&aacute; escrito en un paper, el que aprendimos viendo, haciendo y compartiendo. Ese saber tambi&eacute;n tiene algo que decirle a la tecnolog&iacute;a. Y la tecnolog&iacute;a, a su vez, puede convertirse en una herramienta para abrir oportunidades, aprender, crear y conectarnos.</p>
-
-<p>Eso es C&oacute;digo Awicha. Una invitaci&oacute;n a encontrarnos en ese cruce: entre el saber antiguo y el saber nuevo, entre lo popular y lo t&eacute;cnico, entre nuestros c&oacute;digos y los c&oacute;digos de las m&aacute;quinas. A pensar la inteligencia artificial y lo digital desde lo nuestro: con cari&ntilde;o, pero tambi&eacute;n con criterio. Sin miedo, pero sin ingenuidad.</p>
-
-<p>Porque quiz&aacute;s nunca fueron dos mundos. Quiz&aacute;s siempre fueron dos c&oacute;digos buscando c&oacute;mo encontrarse.</p>
-
-<p class="cierre">C&oacute;digo Awicha.<br><span>Dos saberes, una mirada.</span></p>
-
-<a href="index.html" class="backhome">&larr; Volver al inicio</a>
-</div></article>
+</main>
 
 <footer><div class="in">
-<div><div class="fLogo"><img src="assets/logo-blanco.png" alt="C&oacute;digo Awicha"></div><p>Detr&aacute;s est&aacute; Camilo Arratia Toledo &middot; La Paz, Bolivia</p></div>
-<div class="social"><a href="https://www.instagram.com/codigoawicha" target="_blank">Instagram</a><a href="https://www.tiktok.com/@codigoawicha" target="_blank">TikTok</a></div>
+<div><div class="fLogo"><img src="assets/logo-blanco.png" alt="Código Awicha" onerror="this.remove()"></div><p>Detrás está Camilo Arratia Toledo &middot; La Paz, Bolivia</p></div>
+<div class="social"><a href="https://www.instagram.com/codigoawicha" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@codigoawicha" target="_blank" rel="noopener">TikTok</a></div>
 </div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* Barra de lectura */
+const pg=$('#prog');
+const prog=()=>{const d=document.documentElement;pg.style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight)*100)+'%'};
+addEventListener('scroll',prog,{passive:true});prog();
+/* Aparición suave */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visto');io.unobserve(e.target)}}),{threshold:.1});
+$$('.aparece').forEach(el=>io.observe(el));
+/* Traducir (Google Translate, automático) */
+$('#traducir').href='https://translate.google.com/translate?sl=es&tl=en&u='+encodeURIComponent(location.href);
+/* Compartir */
+const url=location.href;
+$('#wsp').href='https://wa.me/?text='+encodeURIComponent(document.title+' '+url);
+$('#copiar').onclick=()=>{const b=$('#copiar');(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>{b.textContent='¡Enlace copiado!'},()=>{b.textContent='No se pudo copiar'});setTimeout(()=>b.textContent='Copiar enlace',2200)};
+}
+</script>
 </body>
 </html>

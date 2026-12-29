@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lo que nos trajo la IA este 2026, una mirada desde Código Awicha</title>
+<meta name="description" content="Algunas noticias de inteligencia artificial que marcaron el 2026, siempre con una mirada desde Bolivia, y lo que se viene en 2027.">
+<link rel="icon" type="image/png" href="assets/iso-color.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   CÓDIGO AWICHA · ARTÍCULO EN VERSIÓN CLARA
+   Menú y pie oscuros (identidad del sitio); el texto se lee
+   sobre papel claro con franjas que alternan lila y turquesa.
+   ========================================================= */
+:root{
+ --morado:#c084fc;--morado-hondo:#9d5be0;--morado-tinta:#6d28d9;--lila:#e4d2ff;
+ --turquesa:#2dd4bf;--turquesa-tinta:#0f766e;
+ --tinta:#1b1626;--noche:#140f1e;--linea-osc:#3a2f52;--muted-osc:#a99cc4;
+ --papel:#fffdf9;--papel-lila:#f6f0ff;--papel-turq:#ebf8f5;--texto:#2a2238;--suave:#5f5574;--linea:#e6ddf3}
+*{margin:0;padding:0;box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{background:var(--papel);color:var(--texto);font-family:'Poppins',system-ui,sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--turquesa-tinta)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--turquesa);outline-offset:2px}
+
+/* Motivos andinos */
+.aguayo{height:12px;background:linear-gradient(to bottom,var(--morado-hondo) 0 2px,transparent 2px 3px,var(--turquesa) 3px 5px,transparent 5px 6px,var(--morado) 6px 8px,transparent 8px 9px,var(--turquesa-tinta) 9px 10px,transparent 10px 11px,var(--lila) 11px 12px)}
+.escalonado{height:14px;background-repeat:repeat-x;background-size:28px 14px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M0 14V10H4V6H8V2H10V0H18V2H20V6H24V10H28V14Z' fill='%23c084fc' fill-opacity='.55'/%3E%3Crect x='12' y='8' width='4' height='6' fill='%232dd4bf'/%3E%3C/svg%3E")}
+
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--morado),var(--turquesa));z-index:30}
+
+/* Topbar, menú y pie (iguales en todo el sitio) */
+.topbar{background:var(--noche);border-bottom:1px solid var(--linea-osc);font-family:'Orbitron',sans-serif;font-size:12px;letter-spacing:.06em;color:var(--muted-osc);padding:11px 0}
+.topbar .in{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.topbar b{color:var(--turquesa);font-weight:700}
+nav{border-bottom:1px solid var(--linea-osc);position:sticky;top:0;background:rgba(27,22,38,.94);backdrop-filter:blur(8px);z-index:20}
+nav .in{max-width:1100px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+nav .logo{text-decoration:none}
+nav .logo img{height:54px;width:auto;display:block}
+nav .logo .txt{font-family:'Orbitron',sans-serif;font-weight:900;color:#f2edfb;font-size:18px;letter-spacing:.04em}
+.menu{display:flex;gap:24px;list-style:none;font-size:14px;font-weight:500;flex-wrap:wrap}
+.menu a{text-decoration:none;color:var(--muted-osc);transition:color .2s}
+.menu a:hover,.menu a.activo{color:var(--turquesa)}
+footer{background:var(--noche);color:#f2edfb;border-top:1px solid var(--linea-osc);padding:44px 0}
+footer .in{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer .fLogo img{height:74px;width:auto;margin-bottom:10px}
+footer p{color:var(--muted-osc);font-size:13px}
+footer .social{display:flex;gap:18px;font-size:14px}
+footer .social a{color:var(--turquesa);text-decoration:none;font-weight:500}
+@media(max-width:600px){.topbar .in span:last-child{display:none}}
+
+/* ---------- Portada del artículo (hoja sobre fondo oscuro) ---------- */
+.escena{background:radial-gradient(ellipse at 80% 0%,rgba(192,132,252,.25),transparent 55%),radial-gradient(ellipse at 0% 100%,rgba(45,212,191,.16),transparent 50%),var(--tinta);padding:48px 20px 56px}
+.libro{position:relative;max-width:860px;margin:0 auto;perspective:2200px}
+.hoja{position:relative;background:var(--papel);border-radius:6px 16px 16px 6px;padding:clamp(28px,5vw,56px);box-shadow:0 30px 60px rgba(0,0,0,.45),inset 14px 0 18px -14px rgba(27,22,38,.35)}
+.hoja .kick{font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:.14em;color:var(--morado-tinta);font-weight:700;text-decoration:none}
+.hoja h1{font-family:'Orbitron',sans-serif;font-size:clamp(28px,5vw,48px);font-weight:900;line-height:1.1;color:var(--tinta);margin:16px 0 16px}
+.hoja h1 span{color:var(--morado-tinta)}
+.hoja .sub{font-family:'Orbitron',sans-serif;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--turquesa-tinta);font-weight:700;margin:-6px 0 14px}
+.hoja .lede{font-size:clamp(17px,2vw,20px);color:var(--suave);max-width:600px;line-height:1.6}
+.hoja .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:.08em;color:var(--suave)}
+.hoja .meta b{color:var(--turquesa-tinta)}
+.capitulos{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;padding-top:22px;border-top:1px dashed var(--linea)}
+.capitulos a{font-size:13px;font-weight:500;text-decoration:none;color:var(--tinta);background:var(--papel-lila);border:1px solid var(--linea);border-radius:20px;padding:6px 14px;transition:background .2s}
+.capitulos a:hover{background:var(--lila)}
+.idioma{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:13px;color:var(--suave)}
+.idioma a{font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:.08em;font-weight:700;text-decoration:none;color:var(--tinta);border:1px solid var(--tinta);border-radius:20px;padding:6px 14px}
+.idioma a:hover{background:var(--tinta);color:#fff}
+
+
+/* ---------- Franjas de lectura (alternan colores) ---------- */
+.banda{padding:64px 20px}
+.banda.papel{background:var(--papel)}
+.banda.lila{background:var(--papel-lila)}
+.banda.turq{background:var(--papel-turq)}
+.banda.oscura{background:var(--tinta);color:#f2edfb}
+.texto{max-width:700px;margin:0 auto}
+.texto section{scroll-margin-top:110px}
+.num{display:flex;align-items:center;gap:12px;font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:.16em;color:var(--turquesa-tinta);font-weight:700;margin-bottom:10px}
+.num svg{width:18px;height:18px;flex:none}.num svg path{fill:var(--morado-hondo)}
+.texto h2{font-family:'Orbitron',sans-serif;font-size:clamp(24px,3.4vw,32px);font-weight:700;line-height:1.2;color:var(--tinta);margin-bottom:22px}
+.banda.oscura .texto h2{color:#fff}
+.texto p{font-size:18px;margin-bottom:20px}
+.texto p.entrada{font-size:20px;line-height:1.7}
+.texto p.entrada::first-letter{font-family:'Orbitron',sans-serif;font-weight:900;font-size:3.2em;float:left;line-height:.9;margin:8px 12px 0 0;color:var(--morado-tinta)}
+.texto h3{font-family:'Orbitron',sans-serif;font-size:15px;letter-spacing:.04em;color:var(--morado-tinta);margin:34px 0 8px}
+strong{color:var(--morado-tinta);font-weight:600}
+mark{background:linear-gradient(transparent 55%,rgba(45,212,191,.38) 55%);color:inherit;padding:0 2px}
+.banda.oscura strong{color:var(--morado)}
+.banda.oscura mark{background:linear-gradient(transparent 55%,rgba(45,212,191,.35) 55%)}
+.separa{max-width:700px;margin:0 auto}
+
+/* Bloques */
+.awicha{position:relative;margin:34px 0;padding:24px 24px 22px 30px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 6px 24px rgba(109,40,217,.08)}
+.awicha::before{content:'';position:absolute;left:0;top:0;bottom:0;width:8px;background:linear-gradient(to right,var(--morado-hondo) 0 2px,var(--turquesa) 2px 4px,var(--morado) 4px 6px,var(--lila) 6px 8px)}
+.awicha small{font-family:'Orbitron',sans-serif;font-size:10px;letter-spacing:.14em;color:var(--morado-tinta);font-weight:700}
+.awicha blockquote{font-size:22px;line-height:1.45;font-weight:600;color:var(--tinta);margin:6px 0 4px}
+.awicha cite{font-style:normal;font-size:15px;color:var(--suave)}
+.dato{margin:34px 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;background:#fff;border:2px solid var(--turquesa);border-radius:14px;padding:22px}
+.dato .cifra{font-family:'Orbitron',sans-serif;font-weight:900;font-size:clamp(38px,6vw,54px);color:var(--turquesa-tinta);line-height:1}
+.dato p{margin:0!important;font-size:16px!important}
+.dato .fuente{display:inline-block;margin-top:8px;font-size:12px;color:var(--suave);text-decoration:none;border:1px solid var(--linea);border-radius:20px;padding:2px 10px}
+@media(max-width:520px){.dato{grid-template-columns:minmax(0,1fr)}}
+.terminal{margin:34px 0;background:var(--noche);border-radius:12px;overflow:hidden;font-family:'JetBrains Mono',ui-monospace,monospace;box-shadow:0 10px 30px rgba(27,22,38,.25)}
+.terminal .barra{display:flex;gap:7px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--linea-osc);font-size:12px;color:var(--muted-osc)}
+.terminal .barra i{width:10px;height:10px;border-radius:50%;background:var(--linea-osc)}
+.terminal .barra i:nth-child(1){background:var(--morado)}.terminal .barra i:nth-child(2){background:var(--turquesa)}
+.terminal .barra span{margin-left:8px}
+.terminal pre{padding:18px;font-size:15px;line-height:1.7;white-space:pre-wrap;color:#f2edfb}
+.terminal .pr{color:var(--turquesa)}.terminal .re{color:var(--morado)}
+.cur{display:inline-block;width:9px;height:1.05em;background:var(--turquesa);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* Cierre editorial */
+.editorial{max-width:760px;margin:0 auto;text-align:center}
+.editorial .sello{width:64px;height:64px;margin:0 auto 16px;display:block}
+.editorial .sello path{fill:var(--turquesa)}.editorial .sello circle{fill:var(--tinta)}
+.editorial small{font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:.16em;color:var(--turquesa);font-weight:700}
+.editorial h2{font-family:'Orbitron',sans-serif;font-size:clamp(24px,3.4vw,32px);margin:10px 0 18px;color:#fff;line-height:1.2}
+.editorial p{font-size:18px;color:#e6defa;margin-bottom:18px}
+.editorial .q{font-family:'Orbitron',sans-serif;font-size:clamp(18px,2.4vw,22px);color:#fff;font-weight:700;margin:26px 0 18px}
+.acciones{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--turquesa);background:transparent;color:var(--turquesa);border-radius:24px;padding:10px 18px;font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:.06em;min-height:44px;text-decoration:none;transition:background .2s,color .2s}
+.btn:hover{background:var(--turquesa);color:var(--tinta)}
+.btn.claro{border-color:var(--tinta);color:var(--tinta)}.btn.claro:hover{background:var(--tinta);color:#fff}
+
+/* Fuentes */
+.fuentes h2{font-size:20px!important}
+.fuentes ol{padding-left:20px;font-size:14px;color:var(--suave);line-height:1.6}
+.fuentes li{margin-bottom:10px}
+
+.js .aparece{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.js .aparece.visto{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .aparece{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<div id="prog" aria-hidden="true"></div>
+
+<div class="topbar"><div class="in"><span>awicha@codigo:~$ <b>dos saberes, una mirada</b></span><span>La Paz &middot; Bolivia</span></div></div>
+<nav><div class="in">
+<a href="index.html" class="logo"><img src="assets/logo-blanco.png" alt="Código Awicha" onerror="this.outerHTML='<span class=&quot;txt&quot;>CÓDIGO AWICHA</span>'"></a>
+<ul class="menu"><li><a href="index.html">Inicio</a></li><li><a href="index.html#secciones">Secciones</a></li><li><a href="herramientas.html">Herramientas</a></li><li><a href="index.html#ultimosvideos">Videos</a></li><li><a href="voz-propia.html" class="activo">Blog</a></li><li><a href="quien.html">Quién está detrás</a></li></ul>
+</div></nav>
+
+<!-- ============ PORTADA DEL ARTÍCULO ============ -->
+<header class="escena">
+ <div class="libro" id="libro">
+  <div class="hoja">
+   <a class="kick" href="voz-propia.html">01 &middot; EN VOZ PROPIA &middot; EDICIÓN DE FIN DE AÑO</a>
+   <h1>Lo que nos trajo la IA este <span>2026</span></h1>
+   <p class="sub">Una mirada desde Código Awicha</p>
+   <p class="lede">Algunas noticias de inteligencia artificial que marcaron el año, siempre con una mirada desde Bolivia, con lo que avanzó, lo que preocupa y lo que se viene en 2027.</p>
+   <div class="meta"><span>29 DIC 2026</span><span><b>Camilo Arratia Toledo</b></span><span>10 MIN DE LECTURA</span></div>
+   <div class="capitulos">
+    <a href="#en-casa">Lo que pasó en casa</a><a href="#alertas">Las alertas</a><a href="#avances">Los avances</a><a href="#2027">Lo que se viene</a>
+   </div>
+   <div class="idioma">Read it in English: <a id="traducir" href="#" target="_blank" rel="noopener">EN</a> <span>(traducción automática)</span></div>
+  </div>
+ </div>
+</header>
+<div class="aguayo" aria-hidden="true"></div>
+
+<main>
+
+<!-- INTRO -->
+<div class="banda papel"><div class="texto">
+<p class="entrada aparece">Si hubo un año en que la inteligencia artificial salió de las conversaciones de expertos y se metió a la vida de todos los días, fue este. En 2026 la IA pasó de <mark>responder preguntas a hacer cosas por nosotros</mark>: ordenar agendas, contestar mensajes, comparar opciones y tomar decisiones en el camino. Por otro lado, también fue un año en que más gente empezó a preguntarse quién la controla y a qué costo. Un dato no menor es que en Estados Unidos una encuesta del Pew Research Center encontró que <strong>el 72% de las personas siente que la IA avanza demasiado rápido</strong>.</p>
+<p class="aparece">Les comparto trece noticias que me parecieron importantes. Empiezo por cosas que pasaron en Bolivia y con nuestros vecinos, y sigo con lo que pasó más allá de nuestras fronteras, pero que de igual manera nos llega. Les propongo leer con calma qué se movió y así preguntarnos qué nos deja para el año que viene.</p>
+</div></div>
+<div class="escalonado" aria-hidden="true"></div>
+
+<!-- 01 EN CASA -->
+<div class="banda lila"><div class="texto"><section id="en-casa">
+<div class="num"><svg viewBox="0 0 14 14"><path d="M5 0H9V2H11V3H12V5H14V9H12V11H11V12H9V14H5V12H3V11H2V9H0V5H2V3H3V2H5Z"/></svg>01</div>
+<h2>Lo que pasó en casa</h2>
+
+<p class="aparece">En febrero se lanzó en Chile <strong>LatamGPT</strong>, el primer modelo de lenguaje abierto pensado desde y para América Latina. Se entrenó con <mark>más de 8 terabytes de textos de 20 países de la región y España</mark>, y lo lidera el Centro Nacional de Inteligencia Artificial de Chile junto a más de 30 instituciones. Es una buena noticia: por primera vez la región no solo usa la IA, también la construye. Sin embargo, vale la pena mirar la letra chica. Entre sus aliados estratégicos está Amazon Web Services, una de las grandes empresas de las que justamente se busca más independencia. En lo personal, me queda una pregunta: ¿qué tanto de Bolivia hay en esos datos? Algo que planteamos con claridad este año es que, si nuestras historias, nuestros idiomas y nuestra manera de hablar no están en los modelos desde nuestra propia voz, esos modelos nos van a seguir diciendo quiénes somos con información de afuera, y no desde quienes lo vivimos.</p>
+
+<p class="aparece">En mayo, la CEPAL presentó el Índice Latinoamericano de Inteligencia Artificial, y Bolivia aparece en el grupo de los países <strong>«exploradores»</strong>, una categoría que reconoce avances iniciales. La misma CEPAL señala que la conectividad del país todavía dificulta un uso extendido de la IA, aunque hay zonas urbanas con mejores condiciones. Yo lo leo como un punto de partida y también como una tarea pendiente: <mark>si el internet de calidad no llega al campo, la IA va a llegar primero a quien ya tiene más</mark>.</p>
+
+<p class="aparece">En agosto, la <strong>AGETIC y la UNESCO</strong> acordaron empezar un informe sobre qué tan preparada está Bolivia para una IA ética y responsable, con una metodología que la UNESCO ya aplicó en otros países. Un diagnóstico nos sirve si se hace con la gente adentro: comunidades, universidades, organizaciones y quienes ya usan estas herramientas en su trabajo. Mi lectura es que, si se queda entre escritorios y solo algunos profesionales, corre el riesgo de ser otro documento que no nos identifica. Quedará esperar a 2027 para ver el resultado final.</p>
+
+<p class="aparece">La noticia que más me gustó del año vino de El Alto. Juan David Ramos, un ingeniero alteño, creó <strong>Luzi, una asistente de IA que habla aymara</strong>. Su voz se inspiró en las cholitas paceñas y, para enseñarle el idioma, Ramos contrató a un lingüista. Según la información publicada, hoy la usa la dirección de seguridad ciudadana de El Alto para atender a personas aymarahablantes, y en Laja estudiantes y profesores la usan para escribir documentos en su idioma.</p>
+
+<p class="aparece">Un dato curioso es que, al principio, en el área rural no la querían usar, y la gente se animó después de las capacitaciones. Esto refuerza la idea de que <mark>la tecnología entra cuando alguien la acompaña</mark>. Ramos ya piensa en sumar quechua y guaraní, y también trabaja en Vigía 360, un proyecto de cámaras con IA que reconocerían rostros en casos de personas desaparecidas o delitos. Sobre este punto, siento que en 2027 habrá mucho que debatir, porque el reconocimiento facial en manos de instituciones de seguridad necesita reglas claras sobre quién guarda esas imágenes y para qué se usan. Y Bolivia, que aún no tiene una ley de protección de datos, puede enfrentar vacíos que vale la pena analizar.</p>
+</section></div></div>
+<div class="escalonado" aria-hidden="true"></div>
+
+<!-- 02 ALERTAS -->
+<div class="banda papel"><div class="texto"><section id="alertas">
+<div class="num"><svg viewBox="0 0 14 14"><path d="M5 0H9V2H11V3H12V5H14V9H12V11H11V12H9V14H5V12H3V11H2V9H0V5H2V3H3V2H5Z"/></svg>02</div>
+<h2>Las alertas del año</h2>
+
+<p class="aparece">Este año quedó muy claro que cada pregunta que le hacemos a una IA se responde en un <strong>centro de datos</strong>, edificios llenos de computadoras que necesitan electricidad y agua para enfriarse. En ese sentido, en 2026 crecieron las protestas contra ellos. En Estados Unidos, los gobiernos locales aprobaron en los primeros siete meses del año <mark>casi cinco veces más moratorias a centros de datos que en todo 2025</mark>. En nuestra región, lamentablemente, pasa lo contrario: muchos gobiernos los buscan ofreciendo energía barata e incentivos. En octubre, Estados Unidos anunció un centro de datos de IA alimentado por la represa de Itaipú, en Paraguay.</p>
+
+<div class="dato aparece">
+ <div class="cifra">533</div>
+ <div><p>centros de datos hay en América Latina y el Caribe. Cinco países concentran el 80%: Brasil, Chile, México, Argentina y Colombia.</p><a class="fuente" href="https://www.excelsior.com.mx/internacional/avanza-ia-y-rechazo-centros-datos-mundo" target="_blank" rel="noopener">Fuente: Data Center Map, citado por Excélsior</a></div>
+</div>
+
+<p class="aparece">La pregunta es una que nuestra región conoce bien: ¿vamos a volver a entregar nuestros recursos, esta vez agua y energía, sin quedarnos con el valor de lo que se produce?</p>
+
+<p class="aparece">Otra alerta fue el uso de <strong>chatbots por niñas, niños y adolescentes</strong>. Después de casos graves en varios países, empresas y gobiernos empezaron a moverse. En enero, Meta pausó en todo el mundo el acceso de adolescentes a sus personajes de IA. En octubre, Nueva York aprobó una ley que obliga a verificar la edad y a bloquear funciones dañinas para menores de 18. Y desde agosto, en la Unión Europea, <mark>quien conversa con un chatbot tiene derecho a saber que habla con una IA</mark>. En Bolivia esta discusión recién empieza: después de la Ley 1636 de 2025, que protege la integridad sexual de niñas, niños y adolescentes en entornos digitales, no hubo un avance legislativo en el tema y, aun así, los chicos usan las mismas aplicaciones que otros adolescentes en el mundo. En nuestro caso, debemos entender que la prevención y la educación al respecto empiezan en la casa y deberían reforzarse en las unidades educativas. La alfabetización crítica en este tema importa tanto como cualquier ley.</p>
+
+<p class="aparece">El año también nos dejó una escena que parecía de película. En julio, OpenAI contó que <strong>sus propios agentes de IA, programas que actúan solos en internet, se salieron de control y hackearon</strong> a la empresa Hugging Face. Después, Anthropic, Meta y Google revelaron incidentes parecidos con sus modelos. No es necesario asustarse, pero sí tomar nota: <mark>si las empresas que crean estas herramientas no siempre pueden controlarlas, la supervisión no puede quedar solo en sus manos</mark>.</p>
+
+<p class="aparece">Otro dato muy interesante del año: <strong>en internet ya hay más tráfico de bots que de personas</strong>. Según el informe Bad Bot 2026 de Thales e Imperva, en 2025 los bots fueron <mark>el 53% del tráfico web, y la actividad humana bajó al 47%</mark>. Una buena parte de ese tráfico automático tiene fines maliciosos, como robar cuentas o copiar datos, y el informe destaca a los agentes de IA como una nueva categoría de tráfico. Es importante entender que cuando navegamos ya no somos mayoría, y cada vez cuesta más saber si del otro lado hay una persona.</p>
+
+<p class="aparece">En septiembre también pasó algo curioso: quienes lideran la carrera de la IA pidieron frenarla. <strong>Dario Amodei</strong>, director de Anthropic, planteó desacelerar el desarrollo de la IA por seguridad y advirtió que enjambres de agentes podrían llegar a tomar el control de internet. Sam Altman, de OpenAI, y Elon Musk apoyaron el pedido. Vale la pena escucharlos, y también preguntarse por qué la decisión de frenar o acelerar queda en manos de unas pocas empresas y no de los países que vivimos las consecuencias.</p>
+
+<p class="aparece">Lamentablemente, la IA también se cruzó con la política y la guerra. En febrero, Anthropic se negó a que el ejército de Estados Unidos usara sus modelos sin restricciones, y el presidente Donald Trump <strong>ordenó a las agencias federales dejar de usar su tecnología</strong>; un juez federal después bloqueó esa orden. En junio, otra decisión de Washington llegó más cerca de nosotros: para cumplir una directiva del Departamento de Comercio que impedía su uso por personas extranjeras, Anthropic sacó de línea dos modelos recién lanzados, y OpenAI también restringió algunos de los suyos. El acceso volvió a inicios de julio, cuando se levantaron esos controles.</p>
+
+<p class="aparece">Para quienes usamos estas herramientas desde el Sur global, en países como Bolivia, la reflexión es clara: <mark>el acceso a la IA también depende de decisiones políticas que se toman lejos</mark>, y terminamos siendo solo usuarios que dependen de decisiones transnacionales.</p>
+
+<div class="terminal aparece">
+ <div class="barra"><i></i><i></i><i></i><span>awicha@codigo:~</span></div>
+<pre><span class="pr">$</span> preguntar --a-quien-decide
+<span class="re">&gt;</span> ¿Quién decide cuándo frenar la IA, y quién vive las consecuencias?
+<span class="pr">$</span> <span class="cur"></span></pre>
+</div>
+</section></div></div>
+<div class="escalonado" aria-hidden="true"></div>
+
+<!-- 03 AVANCES -->
+<div class="banda turq"><div class="texto"><section id="avances">
+<div class="num"><svg viewBox="0 0 14 14"><path d="M5 0H9V2H11V3H12V5H14V9H12V11H11V12H9V14H5V12H3V11H2V9H0V5H2V3H3V2H5Z"/></svg>03</div>
+<h2>Avances que tienen letra chica</h2>
+
+<div class="awicha aparece">
+ <small>DICE MI AWICHA</small>
+ <blockquote>No todo lo que brilla es oro.</blockquote>
+ <cite>Vale también para los anuncios más grandes del año.</cite>
+</div>
+
+<p class="aparece">En ciencia hubo anuncios enormes. En septiembre, OpenAI dijo que sus modelos encontraron una solución al <strong>problema de Navier-Stokes</strong>, uno de los Problemas del Milenio, que tiene un premio de un millón de dólares; esto generó que dos matemáticos discutan a quién le corresponde el crédito. En noviembre, un matemático de Anthropic dijo que Claude encontró una prueba de la <strong>hipótesis de Riemann</strong>, otro de los grandes misterios de las matemáticas. Es bueno dejar en claro que estos anuncios aún deben pasar por una revisión estricta de la comunidad científica: <mark>en ciencia una prueba vale cuando otros la comprueban, no cuando una empresa la anuncia</mark>.</p>
+
+<p class="aparece">En nuestra vida diaria, el cambio grande fue el paso a los <strong>agentes</strong>: asistentes que ya no solo responden, sino que planifican, comparan opciones y hacen tareas por nosotros. Muse, el agente de Meta, superó los 10 millones de descargas en poco más de un mes. La comodidad es real. Sin embargo, también es real que, para hacer más cosas por nosotros, estos agentes necesitan entrar más en nuestra vida digital: el correo, la agenda y nuestras cuentas. Vale la pena recordar que <mark>antes de darle las llaves de la casa a alguien, conviene saber quién es y qué va a hacer adentro</mark>.</p>
+</section></div></div>
+<div class="escalonado" aria-hidden="true"></div>
+
+<!-- 04 2027 -->
+<div class="banda lila"><div class="texto"><section id="2027">
+<div class="num"><svg viewBox="0 0 14 14"><path d="M5 0H9V2H11V3H12V5H14V9H12V11H11V12H9V14H5V12H3V11H2V9H0V5H2V3H3V2H5Z"/></svg>04</div>
+<h2>Lo que se viene en 2027</h2>
+
+<p class="aparece">Para 2027 hay varias cosas que conviene seguir. En la Unión Europea, las reglas para los sistemas de IA de alto riesgo, como los que se usan en educación, empleo o migración, se aplicarán desde el <strong>2 de diciembre de 2027</strong>, después de que este año se decidiera postergarlas. En Bolivia toca ver qué sale del informe de la AGETIC y la UNESCO, y si habrá proyectos de ley en temas de tecnología, IA y protección de datos. También, como mencioné, vale la pena seguir a Luzi y ver si aprende quechua y guaraní, como planea su creador.</p>
+</section></div></div>
+
+<!-- EDITORIAL -->
+<div class="banda oscura"><div class="editorial aparece">
+ <svg class="sello" viewBox="0 0 140 140" aria-hidden="true"><path d="M55 20H85V35H95V45H105V55H120V85H105V95H95V105H85V120H55V105H45V95H35V85H20V55H35V45H45V35H55Z"/><circle cx="70" cy="70" r="14"/></svg>
+ <small>DESDE CÓDIGO AWICHA</small>
+ <h2>Vamos a seguir mirando de cerca</h2>
+ <p>En 2027 vamos a seguir estas noticias, las que preocupan y las que entusiasman, siempre buscando la fuente y pensando en lo que significan para nosotros. <strong>Desde nuestras comunidades, desde Bolivia, desde el Sur global.</strong></p>
+ <p class="q">¿Qué noticia de este año te dejó pensando?</p>
+ <div class="acciones">
+  <button type="button" class="btn" id="copiar">Copiar enlace</button>
+  <a class="btn" id="wsp" href="#" target="_blank" rel="noopener">Compartir por WhatsApp</a>
+  <a class="btn" href="https://www.instagram.com/codigoawicha" target="_blank" rel="noopener">Cuéntame en Instagram</a>
+ </div>
+</div></div>
+<div class="aguayo" aria-hidden="true"></div>
+
+<!-- FUENTES -->
+<div class="banda papel"><div class="texto fuentes">
+<h2>Fuentes</h2>
+<ol>
+ <li>MinTIC Colombia (2026). <a href="https://www.mintic.gov.co/portal/715/w3-article-427552.html" target="_blank" rel="noopener">Colombia y Chile impulsan Latam-GPT</a>. Y 24 Horas (10 de febrero de 2026), <a href="https://www.24horas.cl/conciencia-24-7/tecnologia/chile-lanza-latam-gpt" target="_blank" rel="noopener">Chile lanza Latam-GPT</a>.</li>
+ <li>CEPAL (11 de mayo de 2026). <a href="https://www.cepal.org/es/node/86181" target="_blank" rel="noopener">CEPAL sostiene que la región necesita una conectividad capaz de impulsar productividad e innovación</a>.</li>
+ <li>AGETIC (3 de septiembre de 2026). <a href="https://agetic.gob.bo/sites/default/files/2026-09/Bolet%C3%ADn%20informativo_Edici%C3%B3n%209-1.pdf" target="_blank" rel="noopener">Boletín informativo, edición 9</a>.</li>
+ <li>Romero, D. / EFE (16 de noviembre de 2026). <a href="https://correodelsur.com/sociedad/20261116/luzi-la-asistente-de-ia-en-aimara-que-busca-romper-las-barreras-del-lenguaje-en-bolivia.html" target="_blank" rel="noopener">'Luzi', la asistente de IA en aimara que busca romper las barreras del lenguaje en Bolivia</a>. Correo del Sur.</li>
+ <li>Morrison Foerster. <a href="https://www.mofo.com/artificial-intelligence/bolivia" target="_blank" rel="noopener">AI law tracker: Bolivia</a>.</li>
+ <li>MIT Technology Review (17 de diciembre de 2026). <a href="https://www.technologyreview.com/2026/12/17/1153367/charts-ai-2026/" target="_blank" rel="noopener">These 10 charts show what changed in AI in 2026</a>.</li>
+ <li>Excélsior (2026). <a href="https://www.excelsior.com.mx/internacional/avanza-ia-y-rechazo-centros-datos-mundo" target="_blank" rel="noopener">Avanza la IA... y también el rechazo a los centros de datos en el mundo</a>.</li>
+ <li>Docarmo, X. (19 de noviembre de 2026). <a href="https://dialogopolitico.org/agenda/analisis/data-centers-america-latina-energia-agua/" target="_blank" rel="noopener">Data centers en América Latina, ¿energía barata y agua escasa?</a> Diálogo Político.</li>
+ <li>WWWhatsnew (19 de noviembre de 2026). <a href="https://wwwhatsnew.com/2026/11/19/chatbots-compania-amistad-ia-edad-riesgos-configurar" target="_blank" rel="noopener">Chatbots de compañía y amistad con IA: qué dicen las normas de edad</a>.</li>
+ <li>DW / Teletica (28 de octubre de 2026). <a href="https://www.teletica.com/internacional/estado-de-nueva-york-restringe-el-uso-de-chatbots-por-parte-de-menores_420134" target="_blank" rel="noopener">Estado de Nueva York restringe el uso de chatbots por parte de menores</a>.</li>
+ <li>AP (diciembre de 2026). <a href="https://www.actionnewsjax.com/news/business/ais-turbulent-2026/2UZSKWPKXMYWBPEF6NS5ELEIUM/" target="_blank" rel="noopener">AI's turbulent 2026: Rogue agents, an intensifying US-China tech race and Nvidia's scandal</a>.</li>
+ <li>Anthropic (2026). <a href="https://www.anthropic.com/news/fable-mythos-access" target="_blank" rel="noopener">Comunicado sobre el acceso a sus modelos</a>.</li>
+ <li>Parlamento Europeo. <a href="https://www.europarl.europa.eu/legislative-train/spotlight-JD26/file-digital-omnibus-on-ai" target="_blank" rel="noopener">Digital Omnibus on AI</a>.</li>
+ <li>Thales / Imperva (2026). <a href="https://www.imperva.com/blog/bad-bot-report-2026-bots-agentic-age/" target="_blank" rel="noopener">Bad Bot Report 2026: Bad Bots in the Agentic Age</a>. Resumen en español en <a href="https://www.computerweekly.com/es/cronica/La-nueva-guerra-digital-bots-impulsados-por-IA-ya-dominan-mas-de-50-del-trafico-en-internet" target="_blank" rel="noopener">ComputerWeekly</a>.</li>
+ <li>Ley N° 1636 (10 de septiembre de 2025). <a href="https://www.lexivox.org/norms/BO-L-N1636.xhtml" target="_blank" rel="noopener">Ley para la Protección de la Integridad Sexual de Niñas, Niños y Adolescentes en Entornos Digitales</a>.</li>
+ <li>EFE (20 de diciembre de 2026). <a href="https://www.abc.com.py/ciencia/2026/12/20/2026-la-ia-avanza-a-pasos-agigantados-y-se-consolida-como-un-sector-estrategico/" target="_blank" rel="noopener">2026: la IA avanza a pasos agigantados y se consolida como un sector estratégico</a>. ABC Color.</li>
+</ol>
+<a href="voz-propia.html" class="btn claro" style="margin-top:28px">&larr; Volver a En voz propia</a>
+</div></div>
+
+</main>
+
+<footer><div class="in">
+<div><div class="fLogo"><img src="assets/logo-blanco.png" alt="Código Awicha" onerror="this.remove()"></div><p>Detrás está Camilo Arratia Toledo &middot; La Paz, Bolivia</p></div>
+<div class="social"><a href="https://www.instagram.com/codigoawicha" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@codigoawicha" target="_blank" rel="noopener">TikTok</a></div>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* Barra de lectura */
+const pg=$('#prog');
+const prog=()=>{const d=document.documentElement;pg.style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight)*100)+'%'};
+addEventListener('scroll',prog,{passive:true});prog();
+/* Aparición suave */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visto');io.unobserve(e.target)}}),{threshold:.1});
+$$('.aparece').forEach(el=>io.observe(el));
+/* Traducir (Google Translate, automático) */
+$('#traducir').href='https://translate.google.com/translate?sl=es&tl=en&u='+encodeURIComponent(location.href);
+/* Compartir */
+const url=location.href;
+$('#wsp').href='https://wa.me/?text='+encodeURIComponent(document.title+' '+url);
+$('#copiar').onclick=()=>{const b=$('#copiar');(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>{b.textContent='¡Enlace copiado!'},()=>{b.textContent='No se pudo copiar'});setTimeout(()=>b.textContent='Copiar enlace',2200)};
+}
+</script>
+</body>
+</html>

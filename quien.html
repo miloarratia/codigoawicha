@@ -3,94 +3,108 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Quién está detrás — Código Awicha</title>
-<meta name="description" content="Detrás de Código Awicha está Camilo Arratia Toledo, sociólogo especialista en inclusión digital, derechos digitales y gobernanza de internet. La Paz, Bolivia.">
+<title>Quién está detrás · Código Awicha</title>
+<meta name="description" content="Camilo Arratia Toledo, sociólogo paceño de origen aymara que trabaja en inclusión digital, derechos digitales, gobernanza de internet e inteligencia artificial.">
 <link rel="icon" type="image/png" href="assets/iso-color.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--morado:#c084fc;--morado-hondo:#9d5be0;--turquesa:#2dd4bf;--tinta:#1b1626;--tinta-soft:#241d33;--texto:#f2edfb;--muted:#a99cc4;--linea:#3a2f52}
-*{margin:0;padding:0;box-sizing:border-box}
+:root{--morado:#c084fc;--morado-hondo:#9d5be0;--morado-tinta:#6d28d9;--lila:#e4d2ff;--turquesa:#2dd4bf;--turquesa-tinta:#0f766e;--tinta:#1b1626;--noche:#140f1e;--linea-osc:#3a2f52;--muted-osc:#a99cc4;--papel:#fffdf9;--papel-lila:#f6f0ff;--texto:#2a2238;--suave:#5f5574;--linea:#e6ddf3}
+*{margin:0;padding:0;box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{background:var(--tinta);color:var(--texto);font-family:'Poppins',system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
-a{color:inherit}
-.topbar{background:#140f1e;border-bottom:1px solid var(--linea);font-family:'Orbitron',sans-serif;font-size:12px;letter-spacing:.06em;color:var(--muted);padding:11px 0}
+body{background:var(--papel);color:var(--texto);font-family:'Poppins',system-ui,sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--turquesa-tinta)}
+a:focus-visible{outline:3px solid var(--turquesa);outline-offset:2px}
+.topbar{background:var(--noche);border-bottom:1px solid var(--linea-osc);font-family:'Orbitron',sans-serif;font-size:12px;letter-spacing:.06em;color:var(--muted-osc);padding:11px 0}
 .topbar .in{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .topbar b{color:var(--turquesa);font-weight:700}
-nav{border-bottom:1px solid var(--linea);position:sticky;top:0;background:rgba(27,22,38,.92);backdrop-filter:blur(8px);z-index:10}
+nav{border-bottom:1px solid var(--linea-osc);position:sticky;top:0;background:rgba(27,22,38,.94);backdrop-filter:blur(8px);z-index:20}
 nav .in{max-width:1100px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+nav .logo{text-decoration:none}
 nav .logo img{height:54px;width:auto;display:block}
+nav .logo .txt{font-family:'Orbitron',sans-serif;font-weight:900;color:#f2edfb;font-size:18px;letter-spacing:.04em}
 .menu{display:flex;gap:24px;list-style:none;font-size:14px;font-weight:500;flex-wrap:wrap}
-.menu a{text-decoration:none;color:var(--muted);transition:color .2s}
-.menu a:hover{color:var(--turquesa)}
-.head{padding:60px 0 34px;border-bottom:1px solid var(--linea)}
-.head .cat{font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:.1em;color:var(--turquesa);font-weight:700}
-.head h1{font-family:'Orbitron',sans-serif;font-size:clamp(28px,5vw,44px);font-weight:900;line-height:1.1;margin-top:18px}
-.bio{padding:52px 0 30px;display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:start}
-.bio .photo{position:sticky;top:100px}
-.bio .photo img{width:100%;border-radius:12px;border:1px solid var(--linea);display:block}
-.bio .photo .cap{margin-top:16px;font-family:'Orbitron',sans-serif;font-size:12px;color:var(--muted);text-align:center;line-height:1.5}
-.bio .photo .cap b{color:var(--texto);display:block;font-size:14px;margin-bottom:4px}
-.bio .text p{margin-bottom:22px;font-size:17px;color:#e7ddf6}
-.bio .text p strong{color:#fff;font-weight:600}
-.bio .text .last{border-left:3px solid var(--turquesa);padding-left:22px;color:var(--texto)}
-.links{margin-top:14px;display:flex;gap:14px;flex-wrap:wrap}
-.links a{font-family:'Orbitron',sans-serif;font-size:12px;letter-spacing:.05em;color:var(--turquesa);text-decoration:none;border:1px solid var(--turquesa);padding:10px 18px;border-radius:24px}
-.links a:hover{background:var(--turquesa);color:var(--tinta)}
-.backhome{display:inline-block;margin:26px 0 60px;font-family:'Orbitron',sans-serif;font-size:12px;letter-spacing:.06em;color:var(--muted);text-decoration:none}
-.backhome:hover{color:var(--turquesa)}
-footer{background:#140f1e;border-top:1px solid var(--linea);padding:44px 0}
+.menu a{text-decoration:none;color:var(--muted-osc);transition:color .2s}
+.menu a:hover,.menu a.activo{color:var(--turquesa)}
+footer{background:var(--noche);color:#f2edfb;border-top:1px solid var(--linea-osc);padding:44px 0}
 footer .in{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
 footer .fLogo img{height:74px;width:auto;margin-bottom:10px}
-footer p{color:var(--muted);font-size:13px}
+footer p{color:var(--muted-osc);font-size:13px}
 footer .social{display:flex;gap:18px;font-size:14px}
 footer .social a{color:var(--turquesa);text-decoration:none;font-weight:500}
-@media(max-width:760px){.bio{grid-template-columns:1fr;gap:28px}.bio .photo{position:static;max-width:260px;margin:0 auto}}
+@media(max-width:600px){.topbar .in span:last-child{display:none}}
+.aguayo{height:12px;background:linear-gradient(to bottom,var(--morado-hondo) 0 2px,transparent 2px 3px,var(--turquesa) 3px 5px,transparent 5px 6px,var(--morado) 6px 8px,transparent 8px 9px,var(--turquesa-tinta) 9px 10px,transparent 10px 11px,var(--lila) 11px 12px)}
+
+/* Presentación */
+.escena{background:radial-gradient(ellipse at 85% 0%,rgba(192,132,252,.25),transparent 55%),radial-gradient(ellipse at 0% 100%,rgba(45,212,191,.16),transparent 50%),var(--tinta);color:#f2edfb;padding:56px 24px 60px}
+.escena .in{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:48px;align-items:center}
+@media(max-width:760px){.escena .in{grid-template-columns:minmax(0,1fr);gap:28px}}
+.foto{position:relative;max-width:340px;width:100%;justify-self:center}
+.foto img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:6px 18px 18px 6px;box-shadow:0 26px 50px rgba(0,0,0,.45)}
+.foto::before{content:'';position:absolute;left:-14px;top:18px;bottom:18px;width:8px;border-radius:2px;background:linear-gradient(to right,var(--morado-hondo) 0 2px,var(--turquesa) 2px 4px,var(--morado) 4px 6px,var(--lila) 6px 8px)}
+.foto svg{position:absolute;right:-18px;bottom:-18px;width:64px;height:64px}
+.foto svg path{fill:var(--turquesa)}.foto svg circle{fill:var(--tinta)}
+.cat{font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:.14em;color:var(--morado);font-weight:700}
+.escena h1{font-family:'Orbitron',sans-serif;font-size:clamp(30px,5vw,48px);font-weight:900;line-height:1.1;margin:14px 0 12px}
+.escena h1 span{color:var(--morado)}
+.rol{font-family:'Orbitron',sans-serif;font-size:12px;letter-spacing:.1em;color:var(--turquesa);font-weight:700}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;border:1px solid var(--turquesa);color:var(--turquesa);border-radius:24px;padding:10px 18px;font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:.06em;min-height:44px;text-decoration:none;transition:background .2s,color .2s}
+.btn:hover{background:var(--turquesa);color:var(--tinta)}
+.btn.claro{border-color:var(--tinta);color:var(--tinta)}.btn.claro:hover{background:var(--tinta);color:#fff}
+
+/* Bio */
+.banda{padding:60px 24px}
+.banda.lila{background:var(--papel-lila)}
+.texto{max-width:700px;margin:0 auto}
+.texto p{font-size:18px;margin-bottom:20px}
+.texto p.entrada{font-size:20px;line-height:1.7}
+.texto p.entrada::first-letter{font-family:'Orbitron',sans-serif;font-weight:900;font-size:3.1em;float:left;line-height:.9;margin:8px 12px 0 0;color:var(--morado-tinta)}
+strong{color:var(--morado-tinta);font-weight:600}
+mark{background:linear-gradient(transparent 55%,rgba(45,212,191,.38) 55%);color:inherit;padding:0 2px}
+.cierre{margin-top:10px;padding:22px 24px;background:#fff;border-radius:14px;position:relative;overflow:hidden;box-shadow:0 6px 24px rgba(109,40,217,.08)}
+.cierre::before{content:'';position:absolute;left:0;top:0;bottom:0;width:8px;background:linear-gradient(to right,var(--morado-hondo) 0 2px,var(--turquesa) 2px 4px,var(--morado) 4px 6px,var(--lila) 6px 8px)}
+.cierre p{margin:0;padding-left:10px;font-size:19px;font-weight:500;color:var(--tinta)}
 </style>
 </head>
 <body>
 <div class="topbar"><div class="in"><span>awicha@codigo:~$ <b>dos saberes, una mirada</b></span><span>La Paz &middot; Bolivia</span></div></div>
 <nav><div class="in">
-<a href="index.html" class="logo"><img src="assets/logo-blanco.png" alt="C&oacute;digo Awicha"></a>
-<ul class="menu"><li><a href="index.html">Inicio</a></li><li><a href="index.html#secciones">Secciones</a></li><li><a href="index.html#blog">Blog</a></li><li><a href="quien.html">Qui&eacute;n est&aacute; detr&aacute;s</a></li></ul>
+<a href="index.html" class="logo"><img src="assets/logo-blanco.png" alt="Código Awicha" onerror="this.outerHTML='<span class=&quot;txt&quot;>CÓDIGO AWICHA</span>'"></a>
+<ul class="menu"><li><a href="index.html">Inicio</a></li><li><a href="index.html#secciones">Secciones</a></li><li><a href="herramientas.html">Herramientas</a></li><li><a href="index.html#ultimosvideos">Videos</a></li><li><a href="voz-propia.html">Blog</a></li><li><a href="quien.html" class="activo">Quién está detrás</a></li></ul>
 </div></nav>
 
-<header class="head"><div class="wrap">
-<span class="cat">QUI&Eacute;N EST&Aacute; DETR&Aacute;S</span>
-<h1>Camilo Arratia Toledo</h1>
+<header class="escena"><div class="in">
+ <div class="foto">
+  <img src="assets/camilo-2027.jpg" alt="Camilo Arratia Toledo">
+  <svg viewBox="0 0 140 140" aria-hidden="true"><path d="M55 20H85V35H95V45H105V55H120V85H105V95H95V105H85V120H55V105H45V95H35V85H20V55H35V45H45V35H55Z"/><circle cx="70" cy="70" r="14"/></svg>
+ </div>
+ <div>
+  <span class="cat">QUIÉN ESTÁ DETRÁS</span>
+  <h1>Camilo Arratia <span>Toledo</span></h1>
+  <p class="rol">SOCIÓLOGO &middot; TECNOLOGÍA Y DERECHOS DIGITALES &middot; LA PAZ, BOLIVIA</p>
+  <div class="links">
+   <a class="btn" href="https://www.instagram.com/codigoawicha" target="_blank" rel="noopener">Instagram</a>
+   <a class="btn" href="https://www.tiktok.com/@codigoawicha" target="_blank" rel="noopener">TikTok</a>
+   <a class="btn" href="https://linkedin.com/in/miloarratia" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+ </div>
 </div></header>
+<div class="aguayo" aria-hidden="true"></div>
 
-<section class="bio"><div class="wrap" style="display:contents">
-<div class="photo">
-<img src="assets/camilo.png" alt="Camilo Arratia Toledo">
-<p class="cap"><b>Camilo Arratia Toledo</b>Soci&oacute;logo &middot; La Paz, Bolivia</p>
-</div>
-<div class="text">
-<p>Detr&aacute;s de C&oacute;digo Awicha est&aacute; <strong>Camilo Arratia Toledo</strong>, soci&oacute;logo especialista en inclusi&oacute;n digital, derechos digitales y gobernanza de internet. Naci&oacute; y vive en La Paz, Bolivia, y es de origen aymara.</p>
-
-<p>Su camino cruz&oacute; desde temprano dos mundos que parec&iacute;an opuestos: empez&oacute; estudiando Inform&aacute;tica y termin&oacute; gradu&aacute;ndose como soci&oacute;logo. Con los a&ntilde;os entendi&oacute; que esa aparente contradicci&oacute;n era en realidad una intersecci&oacute;n, y hoy trabaja justamente ah&iacute;, en el punto donde la tecnolog&iacute;a, la sociedad y la cultura se encuentran.</p>
-
-<p>Tiene una maestr&iacute;a en Global Studies por la Universidad de Gotemburgo (Suecia), estudios en gobernanza de internet, y una certificaci&oacute;n en pol&iacute;tica de inteligencia artificial por el Center for AI and Digital Policy (CAIDP), completada con distinci&oacute;n. Trabaja en la coordinaci&oacute;n de proyectos e investigaci&oacute;n en la Fundaci&oacute;n Internet Bolivia, y ha colaborado con organismos como el Banco Mundial, Save the Children, LACNIC y SOAS University of London.</p>
-
-<p>Ha investigado sobre juventudes ind&iacute;genas y apropiaci&oacute;n tecnol&oacute;gica en Bolivia, y ha llevado esa mirada a foros internacionales como el Foro de Gobernanza de Internet de las Naciones Unidas (Kioto, 2023) y la Cumbre por la Democracia (Se&uacute;l, 2024).</p>
-
-<p class="last">C&oacute;digo Awicha no es su CV. Es su forma de comunicar todo eso desde lo nuestro: pensar la inteligencia artificial y lo digital desde el saber popular, con cari&ntilde;o y con criterio. </p>
-
-<div class="links">
-<a href="https://www.instagram.com/codigoawicha" target="_blank">Instagram</a>
-<a href="https://www.tiktok.com/@codigoawicha" target="_blank">TikTok</a>
-<a href="https://linkedin.com/in/miloarratia" target="_blank">LinkedIn</a>
-</div>
-
-<a href="index.html" class="backhome">&larr; Volver al inicio</a>
-</div>
-</div></section>
+<main class="banda lila"><div class="texto">
+<p class="entrada">Detrás de Código Awicha está Camilo Arratia Toledo, sociólogo paceño de origen aymara. Trabaja en <mark>inclusión digital, derechos digitales, gobernanza de internet e inteligencia artificial</mark>.</p>
+<p>Empezó estudiando Informática y terminó como sociólogo en la UMSA. Después hizo una maestría en Global Studies en la Universidad de Gotemburgo, en Suecia, con una beca del Swedish Institute. Hoy coordina proyectos e investigación en la <strong>Fundación InternetBolivia.org</strong>.</p>
+<p>Fue parte de los programas <strong>Líderes 2.0 y Policy Shapers de LACNIC</strong> y de <strong>Open Internet Leaders for Democracy</strong>, y en 2026 fue becario del curso <strong>Ethics, Technology &amp; Public Policy de la Universidad de Stanford</strong>. Se formó en políticas de IA con el programa del Center for AI and Digital Policy (CAIDP), que completó con distinción.</p>
+<p>En su fellowship con LACNIC investigó cómo jóvenes indígenas de tierras altas y bajas de Bolivia se apropian de la tecnología en la era de la IA, y llevó esas voces al Foro de Gobernanza de Internet de Naciones Unidas en Kioto y a la Cumbre por la Democracia en Seúl. También recibió el reconocimiento <strong>Global Swede</strong>, que otorgan el Ministerio de Relaciones Exteriores de Suecia y el Swedish Institute.</p>
+<div class="cierre"><p>Código Awicha es su forma de llevar todo eso a la conversación de todos los días: pensar la inteligencia artificial y lo digital desde el saber popular.</p></div>
+<a href="index.html" class="btn claro" style="margin-top:36px">&larr; Volver al inicio</a>
+</div></main>
 
 <footer><div class="in">
-<div><div class="fLogo"><img src="assets/logo-blanco.png" alt="C&oacute;digo Awicha"></div><p>Detr&aacute;s est&aacute; Camilo Arratia Toledo &middot; La Paz, Bolivia</p></div>
-<div class="social"><a href="https://www.instagram.com/codigoawicha" target="_blank">Instagram</a><a href="https://www.tiktok.com/@codigoawicha" target="_blank">TikTok</a></div>
+<div><div class="fLogo"><img src="assets/logo-blanco.png" alt="Código Awicha" onerror="this.remove()"></div><p>Detrás está Camilo Arratia Toledo &middot; La Paz, Bolivia</p></div>
+<div class="social"><a href="https://www.instagram.com/codigoawicha" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@codigoawicha" target="_blank" rel="noopener">TikTok</a></div>
 </div></footer>
 </body>
 </html>
