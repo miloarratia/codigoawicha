@@ -86,10 +86,6 @@ footer .social a{color:var(--turquesa);text-decoration:none;font-weight:500}
 .t-noche{background-color:#1b1626;background-image:linear-gradient(150deg,#2d2440,#1b1626 60%,#120d1b);border:1px solid var(--linea)}
 .t-noche .t{color:var(--lila)}
 .t-noche svg path{fill:var(--morado)}.t-noche svg circle{fill:#1b1626}
-/* PORTADAS: cada imagen va en assets/. Si no carga, queda el color de fondo. */
-.p-ia-2026{background-image:url('assets/portada-ia-2026.jpg')}
-.p-desconexion{background-image:url('assets/portada-desconexion-moral.jpg')}
-.p-dos-codigos{background-image:url('assets/portada-dos-codigos.jpg')}
 .libro.abierto .tapa{transform:rotateY(-168deg);box-shadow:none;pointer-events:none}
 .libro.listo .tapa{visibility:hidden}
 
@@ -126,9 +122,9 @@ footer .social a{color:var(--turquesa);text-decoration:none;font-weight:500}
         el título y el resumen.
      4. Cambia en la tapa: el título y el número de edición.
      5. Color de la tapa: t-morado, t-turq o t-noche.
-     6. Imagen de la tapa (opcional): sube la imagen a assets/,
-        agrega una línea en el estilo como .p-ia-2026 y suma
-        esa clase y "con-img" a la tapa.
+     6. Imagen de la tapa (opcional): sube la imagen a assets/
+        y cambia el nombre del archivo en style="background-image:..."
+        de la tapa. Si no quieres imagen, borra "con-img" y el style.
      ===================================================== -->
 <section class="estante"><div class="wrap">
 <div class="libros">
@@ -140,7 +136,7 @@ footer .social a{color:var(--turquesa);text-decoration:none;font-weight:500}
       <p>Algunas noticias de inteligencia artificial que marcaron el a&ntilde;o, siempre con una mirada desde Bolivia: lo que avanz&oacute;, lo que preocupa y lo que se viene en 2027.</p>
       <span class="leer">LEER &rarr;</span>
     </a>
-    <button type="button" class="tapa t-morado con-img p-ia-2026" aria-label="Abrir: Lo que nos trajo la IA este 2026">
+    <button type="button" class="tapa t-morado con-img" style="background-image:url('assets/portada-ia-2026.jpg')" aria-label="Abrir: Lo que nos trajo la IA este 2026">
       <span class="ed">EN VOZ PROPIA &middot; 03</span>
       <span class="t">Lo que nos trajo la IA este 2026</span>
       <span class="pie"><span class="abrir">ABRIR</span></span>
@@ -154,7 +150,7 @@ footer .social a{color:var(--turquesa);text-decoration:none;font-weight:500}
       <p>C&oacute;mo gente decente participa en tecnolog&iacute;as que causan da&ntilde;o sin dejar de sentirse buena. Un mapa interactivo de los ocho mecanismos de Albert Bandura, con casos reales.</p>
       <span class="leer">LEER &rarr;</span>
     </a>
-    <button type="button" class="tapa t-turq con-img p-desconexion abrir-abajo" aria-label="Abrir: Desconexión moral en la tecnología">
+    <button type="button" class="tapa t-turq con-img abrir-abajo" style="background-image:url('assets/portada-desconexion-moral.jpg')" aria-label="Abrir: Desconexión moral en la tecnología">
       <span class="ed">EN VOZ PROPIA &middot; 02</span>
       <span class="t">Desconexi&oacute;n moral en la tecnolog&iacute;a<span class="tag" style="display:block;width:max-content">INTERACTIVO</span></span>
       <span class="pie"><span class="abrir">ABRIR</span></span>
@@ -168,7 +164,7 @@ footer .social a{color:var(--turquesa);text-decoration:none;font-weight:500}
       <p>Por qu&eacute; cre&eacute; este espacio, y por qu&eacute; quiero que seas parte. La historia de un soci&oacute;logo que empez&oacute; en inform&aacute;tica y descubri&oacute; que el saber antiguo y el saber nuevo nunca estuvieron separados.</p>
       <span class="leer">LEER &rarr;</span>
     </a>
-    <button type="button" class="tapa t-noche con-img p-dos-codigos" aria-label="Abrir: Dos códigos en mi vida">
+    <button type="button" class="tapa t-noche con-img" style="background-image:url('assets/portada-dos-codigos.jpg')" aria-label="Abrir: Dos códigos en mi vida">
       <span class="ed">EN VOZ PROPIA &middot; 01</span>
       <span class="t">Dos c&oacute;digos en mi vida</span>
       <span class="pie"><span class="abrir">ABRIR</span></span>
