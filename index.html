@@ -205,10 +205,13 @@ fetch('almanaque-2027.html')
 
 <!-- =====================================================
      ÚLTIMOS VIDEOS — se carga automático desde dice-mi-awicha.html
-     No hace falta tocar esta sección nunca: siempre muestra el
-     PRIMER video que haya en la galería de "Dice mi awicha".
-     Para cambiar el video que se ve acá, andá a dice-mi-awicha.html
-     y poné el video nuevo como el primero de la lista.
+     Muestra el más nuevo entre estos dos:
+     1) el PRIMER video de la galería de "Dice mi awicha"
+     2) el video suelto (videoSuelto, más abajo), que no está en la galería
+     Cuando subas un video nuevo a dice-mi-awicha.html, ponlo primero
+     en la lista y aparecerá aquí solo.
+     Para destacar otro video suelto, cambia el número de videoSuelto
+     (es el número al final del link de TikTok).
      ===================================================== -->
 <section class="videos" id="ultimosvideos"><div class="wrap">
 <div class="head"><h2>&Uacute;ltimo video</h2><span>@codigoawicha en TikTok</span></div>
@@ -222,7 +225,9 @@ fetch('almanaque-2027.html')
 fetch('dice-mi-awicha.html')
   .then(function(r){ return r.text(); })
   .then(function(html){
+    var videoSuelto = '7724811719599508756'; // saludo de fin de año 2026
     var m = html.match(/data-video-id="(\d+)"/);
+    if (!m || videoSuelto > m[1]) m = ['', videoSuelto];
     var container = document.getElementById('videoContainer');
     if (m && m[1]) {
       var id = m[1];
