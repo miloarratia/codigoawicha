@@ -23,18 +23,20 @@ a{color:inherit}
 .ca-topbar .in{max-width:1100px;margin:0 auto;padding:.4rem 1.2rem;display:flex;justify-content:space-between;gap:1rem}
 .ca-topbar b{color:var(--turquesa);font-weight:600}
 .ca-nav{border-bottom:1px solid var(--violeta3);position:sticky;top:0;background:rgba(27,22,38,.92);backdrop-filter:blur(8px);z-index:10}
-.ca-nav .in{max-width:1100px;margin:0 auto;padding:.7rem 1.2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.ca-nav .logo img{height:54px;width:auto;display:block}
+.ca-nav .in{max-width:1100px;margin:0 auto;padding:.7rem 1.2rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem}
+.ca-nav .logo img{height:42px;width:auto;display:block}
 .ca-nav .logo .txt{font-family:'Orbitron',sans-serif;font-weight:800;text-decoration:none;font-size:1rem}
 .ca-menu{list-style:none;display:flex;gap:1.2rem;flex-wrap:wrap}
 .ca-menu a{text-decoration:none;font-weight:500;font-size:14px;color:var(--suave);transition:color .2s}
 .ca-menu a:hover,.ca-menu a.activo{color:var(--turquesa)}
 
-main{flex:1;width:100%;max-width:1100px;margin:0 auto;padding:3rem 1.2rem 4rem}
+.cabecera{position:relative;overflow:hidden;border-bottom:1px solid var(--violeta3)}
+.cabecera .in{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:3rem 1.2rem 2.6rem}
+main{flex:1;width:100%;max-width:1100px;margin:0 auto;padding:2.6rem 1.2rem 4rem}
 .eyebrow{font-family:'Orbitron',monospace;font-size:.78rem;letter-spacing:.14em;color:var(--turquesa);margin-bottom:.6rem}
 h1{font-family:'Orbitron',sans-serif;font-weight:800;font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.05;margin-bottom:1rem}
 h1 span{color:var(--morado)}
-.lead{font-size:clamp(1.02rem,2vw,1.2rem);color:var(--suave);max-width:680px;margin-bottom:2.6rem}
+.lead{font-size:clamp(1.02rem,2vw,1.2rem);color:var(--suave);max-width:680px}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.6rem}
 .tool{display:flex;flex-direction:column;background:var(--violeta2);border:1px solid var(--violeta3);border-radius:22px;overflow:hidden;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
@@ -63,7 +65,7 @@ h1 span{color:var(--morado)}
 
 .ca-footer{background:#120E1A;color:var(--suave)}
 .ca-footer .in{max-width:1100px;margin:0 auto;padding:1.4rem 1.2rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;font-size:.88rem}
-.ca-footer .fLogo img{height:30px;display:block;margin-bottom:.3rem}
+.ca-footer .fLogo img{height:64px;display:block;margin-bottom:.3rem}
 .ca-footer .social a{color:var(--turquesa);margin-left:1rem;text-decoration:none;font-weight:600}
 @media (max-width:600px){.ca-topbar .in span:last-child{display:none}}
 </style>
@@ -71,14 +73,17 @@ h1 span{color:var(--morado)}
 <body>
 <div class="ca-topbar"><div class="in"><span>awicha@codigo:~$ <b>dos saberes, una mirada</b></span><span>La Paz &middot; Bolivia</span></div></div>
 <nav class="ca-nav"><div class="in">
-<a href="index.html" class="logo"><img src="assets/logo-blanco.png" alt="Código Awicha" onerror="this.outerHTML='<span class=&quot;txt&quot;>Código Awicha</span>'"></a>
+<a href="index.html" class="logo"><img src="assets/logo-horizontal-sin-frase.png" alt="Código Awicha" onerror="this.outerHTML='<span class=&quot;txt&quot;>Código Awicha</span>'"></a>
 <ul class="ca-menu"><li><a href="index.html">Inicio</a></li><li><a href="index.html#secciones">Secciones</a></li><li><a href="herramientas.html" class="activo">Herramientas</a></li><li><a href="index.html#ultimosvideos">Videos</a></li><li><a href="index.html#blog">Blog</a></li><li><a href="quien.html">Qui&eacute;n est&aacute; detr&aacute;s</a></li></ul>
 </div></nav>
 
-<main>
+<header class="cabecera"><div class="in">
   <div class="eyebrow">// 02 · PARA PRACTICAR</div>
   <h1>Juega y <span>aprende</span> a cuidarte</h1>
   <p class="lead">Juegos y herramientas para practicar lo que hablamos en Código Awicha. Puedes usarlos solo, con tus amigos o en un taller.</p>
+</div></header>
+
+<main>
 
   <div class="grid">
 
@@ -129,8 +134,9 @@ h1 span{color:var(--morado)}
 </main>
 
 <footer class="ca-footer"><div class="in">
-<div><div class="fLogo"><img src="assets/logo-blanco.png" alt="Código Awicha" onerror="this.remove()"></div><p>Detrás está Camilo Arratia Toledo &middot; La Paz, Bolivia</p></div>
+<div><div class="fLogo"><img src="assets/logo-color-sin-frase.png" alt="Código Awicha" onerror="this.remove()"></div><p>Detrás está Camilo Arratia Toledo &middot; La Paz, Bolivia</p></div>
 <div class="social"><a href="https://www.instagram.com/codigoawicha" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@codigoawicha" target="_blank" rel="noopener">TikTok</a></div>
 </div></footer>
+<script src="assets/circuitos.js"></script>
 </body>
 </html>

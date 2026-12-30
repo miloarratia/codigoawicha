@@ -46,15 +46,14 @@ a{color:inherit}
 .topbar b{color:var(--turquesa);font-weight:700}
 nav{border-bottom:1px solid var(--linea);position:sticky;top:0;background:rgba(27,22,38,.92);backdrop-filter:blur(8px);z-index:10}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px;gap:16px;flex-wrap:wrap}
-nav .logo img{height:54px;width:auto;display:block}
+nav .logo img{height:42px;width:auto;display:block}
 .menu{display:flex;gap:24px;list-style:none;font-size:14px;font-weight:500;flex-wrap:wrap}
 .menu a{text-decoration:none;color:var(--muted);transition:color .2s}
 .menu a:hover{color:var(--turquesa)}
 .hero{position:relative;padding:76px 0 66px;border-bottom:1px solid var(--linea);overflow:hidden}
-.hero .bgpattern{position:absolute;inset:0;background:url('assets/circuito-andino.png') center/cover no-repeat;opacity:.22;pointer-events:none}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,22,38,.4),var(--tinta));pointer-events:none}
 .hero .wrap{position:relative;z-index:2}
-.hero .heroLogo img{max-width:min(560px,90%);height:auto;display:block;margin-bottom:8px}
+.hero .heroLogo img{width:min(470px,92%);height:auto;display:block;margin-bottom:8px}
 .hero .eyebrow{font-family:'Orbitron',sans-serif;font-size:12px;letter-spacing:.14em;color:var(--turquesa);margin-bottom:26px}
 .hero .intro{margin-top:22px;font-size:clamp(17px,2.3vw,21px);color:var(--texto);max-width:620px}
 .hero .intro b{color:var(--morado);font-weight:600}
@@ -156,10 +155,18 @@ footer .social a{color:var(--turquesa);text-decoration:none;font-weight:500}
 .alm small{display:block;font-size:13px;font-weight:600;color:#6d28d9}
 .alm span{display:block;font-size:14px;line-height:1.35;font-weight:500;margin-top:2px}
 @media(min-width:900px){
-.alm{position:absolute;right:24px;top:164px;width:250px;margin:0;grid-template-columns:minmax(0,1fr);gap:10px;padding:20px 12px 14px}
+.alm{position:absolute;right:24px;top:22px;width:250px;margin:0;grid-template-columns:minmax(0,1fr);gap:10px;padding:20px 12px 14px}
 .alm img{aspect-ratio:4/3}.alm small{font-size:14px}.alm span{font-size:15px}
 .alm::before{content:"";position:absolute;inset:-7px 14px auto;height:20px;background:radial-gradient(circle at 50% 72%,var(--tinta) 0 4px,transparent 4.5px),linear-gradient(90deg,transparent calc(50% - 1.5px),#a99bc4 0 calc(50% + 1.5px),transparent 0);background-size:28px 20px,28px 13px;background-repeat:repeat-x}
 }
+/* TRENZA de aguayo y circuitos a los costados (se dibuja al final del archivo) */
+.topbar,footer{position:relative;z-index:3}
+.trenza{position:fixed;top:0;bottom:0;z-index:2;overflow:hidden;pointer-events:none}
+.trenza.izq{left:0}
+.trenza.der{right:0;transform:scaleX(-1)}
+.trenza div{animation:trenzar 14s linear infinite;will-change:transform}
+@keyframes trenzar{to{transform:translateY(var(--vuelta))}}
+@media (prefers-reduced-motion:reduce){.trenza div{animation:none}}
 </style>
 </head>
 <body>
@@ -169,12 +176,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 <div class="topbar"><div class="wrap"><span>awicha@codigo:~$ <b>dos saberes, una mirada</b></span><span>La Paz &middot; Bolivia</span></div></div>
 <nav><div class="wrap">
-<a href="#inicio" class="logo"><img src="assets/logo-blanco.png" alt="Código Awicha"></a>
+<a href="#inicio" class="logo"><img src="assets/logo-horizontal-sin-frase.png" alt="Código Awicha"></a>
 <ul class="menu"><li><a href="#inicio">Inicio</a></li><li><a href="#secciones">Secciones</a></li><li><a href="herramientas.html">Herramientas</a></li><li><a href="#ultimosvideos">Videos</a></li><li><a href="#blog">Blog</a></li><li><a href="quien.html">Qui&eacute;n est&aacute; detr&aacute;s</a></li></ul>
 </div></nav>
-<header class="hero" id="inicio"><div class="bgpattern"></div><div class="wrap">
+<header class="hero" id="inicio"><div class="wrap">
 <p class="eyebrow">// TECNOLOG&Iacute;A E IA DESDE EL SABER POPULAR</p>
-<div class="heroLogo"><img src="assets/logo-color.png" alt="C&oacute;digo Awicha — Dos saberes, una mirada"></div>
+<div class="heroLogo"><img src="assets/logo-color-sin-frase.png" alt="C&oacute;digo Awicha"></div>
 <p class="intro">Donde lo antiguo y lo sabio conversa con lo digital. Pensamos la inteligencia artificial y la tecnolog&iacute;a desde lo nuestro. <b>Miramos el futuro sin olvidar de d&oacute;nde venimos.</b></p>
 <!-- ALMANAQUE: cambia solo cada mes. Toma el dibujo y la pregunta de almanaque-2027.html -->
 <a class="alm" id="alm" href="almanaque-2027.html"><img src="assets/almanaque/01-enero.jpg" alt=""><div><small>Almanaque 2027: enero</small><span>&iquest;Qu&eacute; miniatura pondr&iacute;as en tu Ekeko para que cuiden tus datos?</span></div></a>
@@ -302,8 +309,116 @@ fetch('voz-propia.html')
 </script>
 <!-- ===================================================== -->
 <footer id="quien"><div class="wrap">
-<div><div class="fLogo"><img src="assets/logo-blanco.png" alt="C&oacute;digo Awicha"></div><p>Detr&aacute;s est&aacute; Camilo Arratia Toledo &middot; La Paz, Bolivia</p></div>
+<div><div class="fLogo"><img src="assets/logo-color-sin-frase.png" alt="C&oacute;digo Awicha"></div><p>Detr&aacute;s est&aacute; Camilo Arratia Toledo &middot; La Paz, Bolivia</p></div>
 <div class="social"><a href="https://www.instagram.com/codigoawicha" target="_blank">Instagram</a><a href="https://www.tiktok.com/@codigoawicha" target="_blank">TikTok</a></div>
 </div></footer>
+<script>
+/* =====================================================
+   TRENZA: aguayo y circuitos a los costados de la portada
+   (los circuitos que siguen el mouse están en assets/circuitos.js)
+   ===================================================== */
+
+(function(){
+  // Lo que puedes cambiar:
+  var SEGUNDOS = 14;       // cuánto tarda cada vuelta (más = más lento)
+  var INTENSIDAD = 0.85;   // de 0 a 1
+  var TURQUESA = '#2dd4bf', FONDO = '#1b1626';
+  var TEJIDO = {o:'#2b1756', m:'#9d5be0', c:'#c084fc', b:'#f2edfb', t:'#2dd4bf'};
+
+  // La cinta se teje cuadrito por cuadrito: 48 de largo por 17 de ancho
+  var tela = document.createElement('canvas'); tela.width = 48; tela.height = 17;
+  (function(){
+    var k = tela.getContext('2d'), u, v, borde = ['o','c','o','m'];
+    function px(col, a, b){ k.fillStyle = TEJIDO[col]; k.fillRect((a + 48) % 48, b, 1, 1); }
+    for (u = 0; u < 48; u++) {
+      for (v = 0; v < 17; v++) px(borde[Math.min(v, 16 - v)] || 'c', u, v);
+      var z = 4 + Math.round(Math.abs(u % 24 - 12) / 12 * 7);
+      px('o', u, z); px('o', u, z + 1);
+    }
+    [[0,6],[12,10],[24,6],[36,10]].forEach(function(e, n){
+      [[0,-2],[0,2],[-2,0],[2,0],[-1,-1],[1,-1],[-1,1],[1,1],[0,-1],[0,1],[-1,0],[1,0]].forEach(function(d){ px('b', e[0] + d[0], e[1] + d[1]); });
+      px(n % 2 ? 'm' : 't', e[0], e[1]);
+    });
+  })();
+
+  var lados = ['izq', 'der'].map(function(n){
+    var caja = document.createElement('div'), tira = document.createElement('div');
+    caja.className = 'trenza ' + n; caja.setAttribute('aria-hidden', 'true');
+    caja.appendChild(tira); document.body.appendChild(caja);
+    return {caja: caja, tira: tira};
+  });
+  var ultimo = 0;
+
+  // Dibuja una vuelta completa; el CSS la repite y la mueve
+  function tejer(){
+    var W = document.documentElement.clientWidth;
+    var libre = Math.max(24, (W - 1100) / 2 + 24);  // espacio al costado del contenido
+    libre = Math.min(libre, 210);
+    if (libre === ultimo) return;
+    ultimo = libre;
+    var angosto = libre < 90;   // celular y tablet: se asoma media trenza por el borde
+    var s = angosto ? Math.min(.7, libre / 68) : Math.min(.95, libre / 2 / 88);
+    var cx = angosto ? 0 : libre / 2, P = Math.round(400 * s), d = Math.max(2, Math.min(window.devicePixelRatio || 1, 3));
+    var c = document.createElement('canvas'), x = c.getContext('2d');
+    c.width = Math.round(libre * d); c.height = P * d; x.scale(d, d); x.lineJoin = 'round';
+    var N = P, w = 6.28318 / P, amp = 44 * s, i, largo = 0;
+    function X(y, l){ return cx + l * amp * Math.sin(y * w); }
+    function ang(y, l){ return Math.atan2(1, l * amp * w * Math.cos(y * w)); }
+    var arco = [0];
+    for (i = 0; i < N * 2; i++) { largo += Math.hypot(.5, X((i + 1) / 2, 1) - X(i / 2, 1)); arco.push(largo); }
+    var celda = largo / (48 * Math.max(1, Math.round(largo / (48 * 44 * s / 17)))), an = celda * 17;
+
+    function cinta(a, b){
+      x.imageSmoothingEnabled = celda * d < 1.5;
+      for (var j = Math.round(a * 2); j < b * 2; j++) {
+        var y = j / 2, e = ((j % (N * 2)) + N * 2) % (N * 2);
+        x.save(); x.translate(X(y, 1), y); x.rotate(ang(y, 1));
+        x.drawImage(tela, Math.floor(arco[e] / celda) % 48, 0, 1, 17, -.4, -an / 2, 1.8, an);
+        x.restore();
+      }
+    }
+    function punto(y, o){ var t = ang(y, -1); return [X(y, -1) - Math.sin(t) * o, y + Math.cos(t) * o]; }
+    function hilo(a, b, o){
+      x.beginPath();
+      for (var y = a; y <= b; y += 1) { var p = punto(y, o); x.lineTo(p[0], p[1]); }
+      x.stroke();
+    }
+    function circuito(a, b){
+      var sep = 8 * s, j;
+      for (j = -2; j <= 2; j++) {
+        x.strokeStyle = x.fillStyle = TURQUESA; x.lineWidth = Math.max(1, 2 * s);
+        hilo(a - .5, b + .5, j * sep);
+        var y0 = a + (b - a) * (.2 + ((j + 2) * .37) % .6), p = punto(y0, j * sep);
+        x.beginPath(); x.arc(p[0], p[1], 3.2 * s, 0, 6.3); x.fill();
+        x.strokeStyle = '#f2edfb'; x.lineWidth = Math.max(1, 2.2 * s);
+        if (j % 2 === 0) hilo(y0 + 24 * s, y0 + 52 * s, j * sep);
+      }
+      if (angosto) return;
+      // Ramas con su terminal, como en las letras del logo
+      [[.28, 1], [.62, -1], [.78, 1]].forEach(function(r){
+        var y = a + (b - a) * r[0], t = ang(y, -1), o = r[1] * 2 * sep, p = punto(y, o), q = punto(y, o + r[1] * 13 * s);
+        var tx = Math.cos(t), ty = Math.sin(t), x1 = q[0] + tx * 13 * s, y1 = q[1] + ty * 13 * s, x2 = x1 + tx * 24 * s, y2 = y1 + ty * 24 * s;
+        x.strokeStyle = TURQUESA; x.lineWidth = 2 * s; x.fillStyle = FONDO;
+        x.beginPath(); x.moveTo(p[0], p[1]); x.lineTo(x1, y1); x.lineTo(x2, y2); x.stroke();
+        x.beginPath(); x.arc(x2, y2, 4.5 * s, 0, 6.3); x.fill(); x.stroke();
+      });
+    }
+    // En cada cruce se alternan: una vez pasa la cinta por encima, otra los circuitos
+    for (i = -1; i < 3; i++) {
+      var a = P * (i / 2 - .25), b = a + P / 2;
+      if (i % 2) { cinta(a, b); circuito(a, b); } else { circuito(a, b); cinta(a, b); }
+    }
+    var url = 'url(' + c.toDataURL() + ')';
+    lados.forEach(function(l){
+      l.caja.style.width = libre + 'px'; l.caja.style.opacity = INTENSIDAD;
+      l.tira.style.cssText = 'background-image:' + url + ';background-size:' + libre + 'px ' + P + 'px;height:calc(100% + ' + P + 'px);--vuelta:-' + P + 'px;animation-duration:' + SEGUNDOS + 's';
+    });
+  }
+  tejer();
+  window.addEventListener('resize', tejer);
+})();
+
+</script>
+<script src="assets/circuitos.js"></script>
 </body>
 </html>

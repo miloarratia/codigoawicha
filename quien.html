@@ -22,14 +22,14 @@ a:focus-visible{outline:3px solid var(--turquesa);outline-offset:2px}
 nav{border-bottom:1px solid var(--linea-osc);position:sticky;top:0;background:rgba(27,22,38,.94);backdrop-filter:blur(8px);z-index:20}
 nav .in{max-width:1100px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 nav .logo{text-decoration:none}
-nav .logo img{height:54px;width:auto;display:block}
+nav .logo img{height:42px;width:auto;display:block}
 nav .logo .txt{font-family:'Orbitron',sans-serif;font-weight:900;color:#f2edfb;font-size:18px;letter-spacing:.04em}
 .menu{display:flex;gap:24px;list-style:none;font-size:14px;font-weight:500;flex-wrap:wrap}
 .menu a{text-decoration:none;color:var(--muted-osc);transition:color .2s}
 .menu a:hover,.menu a.activo{color:var(--turquesa)}
 footer{background:var(--noche);color:#f2edfb;border-top:1px solid var(--linea-osc);padding:44px 0}
 footer .in{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
-footer .fLogo img{height:74px;width:auto;margin-bottom:10px}
+footer .fLogo img{height:80px;width:auto;margin-bottom:10px}
 footer p{color:var(--muted-osc);font-size:13px}
 footer .social{display:flex;gap:18px;font-size:14px}
 footer .social a{color:var(--turquesa);text-decoration:none;font-weight:500}
@@ -37,8 +37,8 @@ footer .social a{color:var(--turquesa);text-decoration:none;font-weight:500}
 .aguayo{height:12px;background:linear-gradient(to bottom,var(--morado-hondo) 0 2px,transparent 2px 3px,var(--turquesa) 3px 5px,transparent 5px 6px,var(--morado) 6px 8px,transparent 8px 9px,var(--turquesa-tinta) 9px 10px,transparent 10px 11px,var(--lila) 11px 12px)}
 
 /* Presentación */
-.escena{background:radial-gradient(ellipse at 85% 0%,rgba(192,132,252,.25),transparent 55%),radial-gradient(ellipse at 0% 100%,rgba(45,212,191,.16),transparent 50%),var(--tinta);color:#f2edfb;padding:56px 24px 60px}
-.escena .in{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:48px;align-items:center}
+.escena{position:relative;overflow:hidden;background:radial-gradient(ellipse at 85% 0%,rgba(192,132,252,.25),transparent 55%),radial-gradient(ellipse at 0% 100%,rgba(45,212,191,.16),transparent 50%),var(--tinta);color:#f2edfb;padding:56px 24px 60px}
+.escena .in{position:relative;z-index:2;max-width:1000px;margin:0 auto;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:48px;align-items:center}
 @media(max-width:760px){.escena .in{grid-template-columns:minmax(0,1fr);gap:28px}}
 .foto{position:relative;max-width:340px;width:100%;justify-self:center}
 .foto img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:6px 18px 18px 6px;box-shadow:0 26px 50px rgba(0,0,0,.45)}
@@ -51,7 +51,8 @@ footer .social a{color:var(--turquesa);text-decoration:none;font-weight:500}
 .rol{font-family:'Orbitron',sans-serif;font-size:12px;letter-spacing:.1em;color:var(--turquesa);font-weight:700}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .btn{display:inline-flex;align-items:center;border:1px solid var(--turquesa);color:var(--turquesa);border-radius:24px;padding:10px 18px;font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:.06em;min-height:44px;text-decoration:none;transition:background .2s,color .2s}
-.btn:hover{background:var(--turquesa);color:var(--tinta)}
+.escena .btn{background-color:var(--tinta)}
+.btn:hover,.escena .btn:hover{background:var(--turquesa);color:var(--tinta)}
 .btn.claro{border-color:var(--tinta);color:var(--tinta)}.btn.claro:hover{background:var(--tinta);color:#fff}
 
 /* Bio */
@@ -71,7 +72,7 @@ mark{background:linear-gradient(transparent 55%,rgba(45,212,191,.38) 55%);color:
 <body>
 <div class="topbar"><div class="in"><span>awicha@codigo:~$ <b>dos saberes, una mirada</b></span><span>La Paz &middot; Bolivia</span></div></div>
 <nav><div class="in">
-<a href="index.html" class="logo"><img src="assets/logo-blanco.png" alt="Código Awicha" onerror="this.outerHTML='<span class=&quot;txt&quot;>CÓDIGO AWICHA</span>'"></a>
+<a href="index.html" class="logo"><img src="assets/logo-horizontal-sin-frase.png" alt="Código Awicha" onerror="this.outerHTML='<span class=&quot;txt&quot;>CÓDIGO AWICHA</span>'"></a>
 <ul class="menu"><li><a href="index.html">Inicio</a></li><li><a href="index.html#secciones">Secciones</a></li><li><a href="herramientas.html">Herramientas</a></li><li><a href="index.html#ultimosvideos">Videos</a></li><li><a href="voz-propia.html">Blog</a></li><li><a href="quien.html" class="activo">Quién está detrás</a></li></ul>
 </div></nav>
 
@@ -103,8 +104,9 @@ mark{background:linear-gradient(transparent 55%,rgba(45,212,191,.38) 55%);color:
 </div></main>
 
 <footer><div class="in">
-<div><div class="fLogo"><img src="assets/logo-blanco.png" alt="Código Awicha" onerror="this.remove()"></div><p>Detrás está Camilo Arratia Toledo &middot; La Paz, Bolivia</p></div>
+<div><div class="fLogo"><img src="assets/logo-color-sin-frase.png" alt="Código Awicha" onerror="this.remove()"></div><p>Detrás está Camilo Arratia Toledo &middot; La Paz, Bolivia</p></div>
 <div class="social"><a href="https://www.instagram.com/codigoawicha" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@codigoawicha" target="_blank" rel="noopener">TikTok</a></div>
 </div></footer>
+<script src="assets/circuitos.js"></script>
 </body>
 </html>

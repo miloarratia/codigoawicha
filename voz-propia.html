@@ -24,14 +24,14 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--turquesa);outline-o
 nav{border-bottom:1px solid var(--linea);position:sticky;top:0;background:rgba(27,22,38,.92);backdrop-filter:blur(8px);z-index:10}
 nav .in{max-width:1100px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 nav .logo{text-decoration:none}
-nav .logo img{height:54px;width:auto;display:block}
+nav .logo img{height:42px;width:auto;display:block}
 nav .logo .txt{font-family:'Orbitron',sans-serif;font-weight:900;color:var(--texto);font-size:18px;letter-spacing:.04em}
 .menu{display:flex;gap:24px;list-style:none;font-size:14px;font-weight:500;flex-wrap:wrap}
 .menu a{text-decoration:none;color:var(--muted);transition:color .2s}
 .menu a:hover,.menu a.activo{color:var(--turquesa)}
 footer{background:var(--noche);border-top:1px solid var(--linea);padding:44px 0}
 footer .in{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
-footer .fLogo img{height:74px;width:auto;margin-bottom:10px}
+footer .fLogo img{height:80px;width:auto;margin-bottom:10px}
 footer p{color:var(--muted);font-size:13px}
 footer .social{display:flex;gap:18px;font-size:14px}
 footer .social a{color:var(--turquesa);text-decoration:none;font-weight:500}
@@ -41,7 +41,8 @@ footer .social a{color:var(--turquesa);text-decoration:none;font-weight:500}
 .aguayo{height:12px;background:linear-gradient(to bottom,var(--morado-hondo) 0 2px,transparent 2px 3px,var(--turquesa) 3px 5px,transparent 5px 6px,var(--morado) 6px 8px,transparent 8px 9px,var(--turquesa-tinta) 9px 10px,transparent 10px 11px,var(--lila) 11px 12px)}
 
 /* Cabecera */
-.head{padding:56px 0 30px}
+.head{position:relative;overflow:hidden;padding:56px 0 30px}
+.head .wrap{position:relative;z-index:2}
 .head .cat{font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:.12em;color:var(--morado);font-weight:700}
 .head h1{font-family:'Orbitron',sans-serif;font-size:clamp(30px,5.5vw,48px);font-weight:900;line-height:1.1;margin:18px 0 14px}
 .head .desc{font-size:18px;color:var(--muted);max-width:560px}
@@ -97,7 +98,7 @@ footer .social a{color:var(--turquesa);text-decoration:none;font-weight:500}
 <body>
 <div class="topbar"><div class="in"><span>awicha@codigo:~$ <b>dos saberes, una mirada</b></span><span>La Paz &middot; Bolivia</span></div></div>
 <nav><div class="in">
-<a href="index.html" class="logo"><img src="assets/logo-blanco.png" alt="C&oacute;digo Awicha" onerror="this.outerHTML='<span class=&quot;txt&quot;>C&Oacute;DIGO AWICHA</span>'"></a>
+<a href="index.html" class="logo"><img src="assets/logo-horizontal-sin-frase.png" alt="C&oacute;digo Awicha" onerror="this.outerHTML='<span class=&quot;txt&quot;>C&Oacute;DIGO AWICHA</span>'"></a>
 <ul class="menu"><li><a href="index.html">Inicio</a></li><li><a href="index.html#secciones">Secciones</a></li><li><a href="herramientas.html">Herramientas</a></li><li><a href="index.html#ultimosvideos">Videos</a></li><li><a href="voz-propia.html" class="activo">Blog</a></li><li><a href="quien.html">Qui&eacute;n est&aacute; detr&aacute;s</a></li></ul>
 </div></nav>
 
@@ -181,7 +182,7 @@ footer .social a{color:var(--turquesa);text-decoration:none;font-weight:500}
 </div></section>
 
 <footer><div class="in">
-<div><div class="fLogo"><img src="assets/logo-blanco.png" alt="C&oacute;digo Awicha" onerror="this.remove()"></div><p>Detr&aacute;s est&aacute; Camilo Arratia Toledo &middot; La Paz, Bolivia</p></div>
+<div><div class="fLogo"><img src="assets/logo-color-sin-frase.png" alt="C&oacute;digo Awicha" onerror="this.remove()"></div><p>Detr&aacute;s est&aacute; Camilo Arratia Toledo &middot; La Paz, Bolivia</p></div>
 <div class="social"><a href="https://www.instagram.com/codigoawicha" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@codigoawicha" target="_blank" rel="noopener">TikTok</a></div>
 </div></footer>
 
@@ -195,5 +196,6 @@ document.querySelectorAll('.libro .tapa').forEach(function(tapa){
   });
 });
 </script>
+<script src="assets/circuitos.js"></script>
 </body>
 </html>
