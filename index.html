@@ -166,7 +166,12 @@ footer .social a{color:var(--turquesa);text-decoration:none;font-weight:500}
 .costado.der{right:0;transform:scaleX(-1)}
 .costado div{animation:subir 45s linear infinite;will-change:transform}
 @keyframes subir{to{transform:translateY(var(--vuelta))}}
-@media (prefers-reduced-motion:reduce){.costado div{animation:none}}
+.faja{display:none;height:17px;overflow:hidden;opacity:.85}
+.faja div{height:17px;width:calc(100% + 48px);background-size:48px 17px;image-rendering:pixelated;animation:correr 9s linear infinite}
+@keyframes correr{to{transform:translateX(-48px)}}
+@media(max-width:1231px){.costado{display:none}.faja{display:block}.hero{border-bottom:0}}
+@media(max-width:600px){.topbar .wrap span:last-child{display:none}}
+@media (prefers-reduced-motion:reduce){.costado div,.faja div{animation:none}}
 </style>
 </head>
 <body>
@@ -315,13 +320,15 @@ fetch('voz-propia.html')
 <script>
 /* =====================================================
    COSTADOS DE LA PORTADA: circuitos a la izquierda, aguayo a la derecha
+   En celular y tablet no hay costados: queda una faja de aguayo horizontal
    (los circuitos que siguen el mouse están en assets/circuitos.js)
    ===================================================== */
 
 (function(){
   // Lo que puedes cambiar:
   var SEGUNDOS = 45;       // cuánto tarda en subir cada onda (más = más lento)
-  var INTENSIDAD = 0.7;    // de 0 a 1
+  var INTENSIDAD = 0.6;    // de 0 a 1
+  var ANCHO = 30;          // ancho de la cinta de aguayo
   var TURQUESA = '#2dd4bf', FONDO = '#1b1626';
   var TEJIDO = {o:'#2b1756', m:'#9d5be0', c:'#c084fc', b:'#f2edfb', t:'#2dd4bf'};
 
@@ -349,28 +356,36 @@ fetch('voz-propia.html')
   });
   var ultimo = 0;
 
+  // Faja horizontal para celular y tablet (el CSS la esconde en pantallas grandes)
+  var hero = document.querySelector('.hero');
+  if (hero) {
+    var faja = document.createElement('div'), hilo0 = document.createElement('div');
+    faja.className = 'faja'; faja.setAttribute('aria-hidden', 'true');
+    hilo0.style.backgroundImage = 'url(' + tela.toDataURL() + ')';
+    faja.appendChild(hilo0); hero.insertAdjacentElement('afterend', faja);
+  }
+
   // Dibuja una onda completa de cada lado; el CSS la repite y la mueve
   function tejer(){
     var W = document.documentElement.clientWidth;
     var libre = Math.max(24, (W - 1100) / 2 + 24);  // espacio al costado del contenido
     libre = Math.min(libre, 210);
-    if (libre === ultimo) return;
+    if (libre < 90 || libre === ultimo) return;
     ultimo = libre;
-    var angosto = libre < 90;   // celular y tablet: franjas finitas pegadas al borde
-    var s = angosto ? Math.min(.7, libre / 68) : Math.min(.95, libre / 2 / 88);
-    var cx = angosto ? libre * .4 : libre / 2, P = Math.round(560 * s), d = Math.max(2, Math.min(window.devicePixelRatio || 1, 3));
+    var s = Math.min(.95, libre / 2 / 88);
+    var cx = libre / 2, P = Math.round(560 * s), d = Math.max(2, Math.min(window.devicePixelRatio || 1, 3));
     var x;
     function lienzo(){
       var c = document.createElement('canvas'); x = c.getContext('2d');
       c.width = Math.round(libre * d); c.height = P * d; x.scale(d, d); x.lineJoin = 'round';
       return c;
     }
-    var N = P, w = 6.28318 / P, amp = (angosto ? 10 : 22) * s, i, largo = 0;
+    var N = P, w = 6.28318 / P, amp = 16 * s, i, largo = 0;
     function X(y, l){ return cx + l * amp * Math.sin(y * w); }
     function ang(y, l){ return Math.atan2(1, l * amp * w * Math.cos(y * w)); }
     var arco = [0];
     for (i = 0; i < N * 2; i++) { largo += Math.hypot(.5, X((i + 1) / 2, 1) - X(i / 2, 1)); arco.push(largo); }
-    var celda = largo / (48 * Math.max(1, Math.round(largo / (48 * 44 * s / 17)))), an = celda * 17;
+    var celda = largo / (48 * Math.max(1, Math.round(largo / (48 * ANCHO * s / 17)))), an = celda * 17;
 
     function cinta(a, b){
       x.imageSmoothingEnabled = celda * d < 1.5;
@@ -388,23 +403,22 @@ fetch('voz-propia.html')
       x.stroke();
     }
     function circuito(a, b){
-      var sep = 8 * s, j;
-      for (j = -2; j <= 2; j++) {
-        x.strokeStyle = x.fillStyle = TURQUESA; x.lineWidth = Math.max(1, 2 * s);
+      var sep = 9 * s, j;
+      for (j = -1; j <= 1; j++) {
+        x.strokeStyle = x.fillStyle = TURQUESA; x.lineWidth = 1.5;
         hilo(a - .5, b + .5, j * sep);
         var y0 = a + (b - a) * (.2 + ((j + 2) * .37) % .6), p = punto(y0, j * sep);
         x.beginPath(); x.arc(p[0], p[1], 3.2 * s, 0, 6.3); x.fill();
-        x.strokeStyle = '#f2edfb'; x.lineWidth = Math.max(1, 2.2 * s);
-        if (j % 2 === 0) hilo(y0 + 24 * s, y0 + 52 * s, j * sep);
+        x.strokeStyle = '#f2edfb'; x.lineWidth = 1.6;
+        if (j === 0) hilo(y0 + 24 * s, y0 + 52 * s, j * sep);
       }
-      if (angosto) return;
       // Ramas con su terminal, como en las letras del logo
-      [[.12, 1], [.34, -1], [.58, 1], [.82, -1]].forEach(function(r){
-        var y = a + (b - a) * r[0], t = ang(y, -1), o = r[1] * 2 * sep, p = punto(y, o), q = punto(y, o + r[1] * 13 * s);
+      [[.2, 1], [.68, -1]].forEach(function(r){
+        var y = a + (b - a) * r[0], t = ang(y, -1), o = r[1] * sep, p = punto(y, o), q = punto(y, o + r[1] * 13 * s);
         var tx = Math.cos(t), ty = Math.sin(t), x1 = q[0] + tx * 13 * s, y1 = q[1] + ty * 13 * s, x2 = x1 + tx * 24 * s, y2 = y1 + ty * 24 * s;
-        x.strokeStyle = TURQUESA; x.lineWidth = 2 * s; x.fillStyle = FONDO;
+        x.strokeStyle = TURQUESA; x.lineWidth = 1.5; x.fillStyle = FONDO;
         x.beginPath(); x.moveTo(p[0], p[1]); x.lineTo(x1, y1); x.lineTo(x2, y2); x.stroke();
-        x.beginPath(); x.arc(x2, y2, 4.5 * s, 0, 6.3); x.fill(); x.stroke();
+        x.beginPath(); x.arc(x2, y2, 4 * s, 0, 6.3); x.fill(); x.stroke();
       });
     }
     // Se dibuja también antes y después, para que las repeticiones calcen sin corte
